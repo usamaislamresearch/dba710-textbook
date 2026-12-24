@@ -47,3 +47,11 @@ video.guided-video { display: block; box-sizing: border-box; width: 100%; height
 .answers-row .form-control { flex: 1 1 12rem; max-width: 18rem; }
 .answers-message { color: #a12622; min-height: 1.5em; margin: .2rem 0; }
 .answers-note { font-size: .92rem; margin: 0; overflow-wrap: anywhere; }
+
+/* everyday stories and puzzles, made by tools/build_stories.py */
+.story { border-left: 4px solid #d9822b; background: #fdf6ee; padding: .9rem 1.1rem .8rem; margin: 1.2rem 0 1.6rem; border-radius: 4px; }
+.story p { margin-bottom: .7rem; }
+.story p:last-child { margin-bottom: 0; }
+.story-title { display: block; font-size: 1.12rem; font-weight: 700; color: #7a3e06; }
+.story-point { display: block; font-weight: 600; color: #7a3e06; }
+@media print { .story { break-inside: avoid; } }

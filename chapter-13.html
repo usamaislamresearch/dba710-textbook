@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -462,6 +469,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="causal-reasoning-and-dags" class="level2">
 <h2 class="anchored" data-anchor-id="causal-reasoning-and-dags">13.1 Causal reasoning and DAGs</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The rooster who raised the sun</span></p>
+<p>Every morning the rooster crows, and every morning the sun comes up. Never the other way around. The rooster has perfect data, a flawless track record and a very high opinion of himself.</p>
+<p>There’s a simple way to find out: keep the rooster quiet for one morning. That’s the difference between <em>seeing</em> two things go together and <em>changing</em> one to see what happens to the other.</p>
+<p><span class="story-point">Ask what would happen if you silenced the rooster.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Regression “controls for” variables, but <strong>which</strong> variables to control for depends on how they are causally related to the predictor and the outcome. A <strong>directed acyclic graph (DAG)</strong> draws those assumptions as arrows. Three structures matter most:</p>
@@ -504,6 +519,14 @@ window.Quarto = {
 <p>Section 13.5 works through a confounder in detail. Controlling for a mediator or a collider is a <strong>bad control</strong>: it answers a different question or invents a relationship. Causal claims from observational data need <strong>assumptions</strong> (no unmeasured confounders) that you should state openly. Stronger designs (randomized experiments, Chapter 15; natural experiments; difference-in-differences) need fewer assumptions.</p>
 <p>The <strong>Bradford Hill</strong>-style questions help judge a causal claim: Is the association strong? Consistent across studies? Does the cause come before the effect? Is there a dose-response pattern? Is there a plausible mechanism? Have alternative explanations been ruled out?</p>
 <p><strong>Why it matters.</strong> Managers act on causal claims (“training raises performance, so fund more training”). Your job is to know when the data support that and to choose controls that answer the right question. Reviewers of DBA dissertations ask exactly this.</p>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Does the training make them good, or are the good ones training?</span></p>
+<p>Employees who use the training portal most have the best ratings. Rafi writes, “Training improves performance.” His supervisor draws the arrow the other way: perhaps the best people are simply the ones who go looking for training. This is <strong>reverse causality</strong>, and the data would look the same in both cases.</p>
+<p>If the second arrow is true, making everyone log in changes nothing except the number of logins.</p>
+<p><span class="story-point">For every arrow you draw, draw it backward too, and see whether the story still makes sense.</span></p>
+</div>
+<!-- /story -->
 </section>
 <section id="b.-examples" class="level3">
 <h3 class="anchored" data-anchor-id="b.-examples">B. Examples</h3>
@@ -754,6 +777,14 @@ within 2185 [79.0, 4290.0] 0.042</code></pre>
 </section>
 <section id="the-bootstrap" class="level2">
 <h2 class="anchored" data-anchor-id="the-bootstrap">13.2 The bootstrap</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">One jar of candy</span></p>
+<p>You have one jar of 100 candies from a huge factory, and you want to know how much jars differ. You can’t afford more jars. So you take out a candy, write down its color, <em>put it back</em>, and repeat 100 times. That’s a new pretend jar. Do that 5,000 times and you’ll see how much the share of red ones jumps around.</p>
+<p>That’s the <strong>bootstrap</strong>: your sample plays the part of the factory.</p>
+<p><span class="story-point">You can learn how uncertain you are from one jar. You can’t learn about candies that never got into it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>Most confidence intervals rely on formulas that assume normality or a large sample. The <strong>bootstrap</strong> gets the uncertainty from the data instead:</p>
@@ -1021,6 +1052,14 @@ ConfidenceInterval(low=np.float64(0.46920421497048886), high=np.float64(0.610326
 </section>
 <section id="robust-methods" class="level2">
 <h2 class="anchored" data-anchor-id="robust-methods">13.3 Robust methods</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Why diving judges lose their extremes</span></p>
+<p>Seven judges score a dive. One of them went to school with the diver’s mother. Another had a bad breakfast. So the highest and lowest scores are thrown out, for <em>everybody</em>, by a rule that was fixed before the first splash.</p>
+<p>Robust statistics works like that. It keeps a few extreme values from deciding the medal. And because the rule is set in advance, nobody can accuse you of throwing out the scores you didn’t like.</p>
+<p><span class="story-point">A fair rule made beforehand protects you from extremes, and from yourself.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>Means, standard deviations, t-tests and OLS regression can be pulled around by a few extreme cases or broken by unequal variances. <strong>Robust methods</strong> keep working when that happens:</p>
@@ -1370,6 +1409,14 @@ tenure_years   769.5770    140.584      5.474      0.000     493.183    1045.971
 </section>
 <section id="bayesian-thinking" class="level2">
 <h2 class="anchored" data-anchor-id="bayesian-thinking">13.4 Bayesian thinking</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Where are my keys?</span></p>
+<p>Your keys are gone. You don’t search the house at random. You start where you usually leave them, by the door: that’s your <strong>prior</strong>. Not there. Hmm. Then you remember coming in with groceries, so the kitchen now looks much more likely: you’ve <strong>updated</strong>. You look, and there they are, next to the milk.</p>
+<p>You’ve been a Bayesian all your life. Statistics only adds the arithmetic.</p>
+<p><span class="story-point">Start with what you know, let the evidence move you, and be ready to end up somewhere new.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>A p-value answers: “If there were no effect, how surprising would data like these be?” It cannot say how likely the hypothesis is, and a non-significant p-value cannot show there is <em>no</em> effect. <strong>Bayesian</strong> analysis answers more direct questions.</p>
@@ -1685,6 +1732,14 @@ T_test  6.772255  1.395481e-10  5.566e+07</code></pre>
 </section>
 <section id="confounding-variables-the-hidden-third-factor" class="level2">
 <h2 class="anchored" data-anchor-id="confounding-variables-the-hidden-third-factor">13.5 Confounding variables: the hidden third factor</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Fire the firefighters?</span></p>
+<p>A city council notices that places with more firefighters have more fires. Someone proposes the obvious solution: fewer firefighters.</p>
+<p>Wait. Big cities have more people, more kitchens, more candles, and so more fires. They also hire more firefighters. The size of the city is the <strong>confounder</strong>, quietly pulling both strings. Compare fires <em>per 1,000 people</em> and the scandal disappears.</p>
+<p><span class="story-point">When two things rise together, look for the third one holding both strings.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p><strong>What it is.</strong> A <strong>confounding variable</strong> (a <strong>confounder</strong>) is a third variable that affects <strong>both</strong> the predictor and the outcome. Because it moves both of them, it creates or distorts an association between them, so the predictor looks more (or less) important than it really is.</p>
@@ -2085,7 +2140,13 @@ clustered SE 0.67</code></pre>
 <li>BF₁₀ = 0.25. Interpret it.</li>
 <li>Customers who use the loyalty app spend 40% more. Name a likely confounder and say how you would check it.</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="J93gA5r5+uG3Jh2nv6IkLw==" data-iv="MoyesSWwLb689iKz" data-answers="rFX1RQwkr+OFZ+csaQ4SFmXkMMq3K6eaZZ/Cj5hzjg4xjzqmXbYFBjM7U6yVVZjdJ2zT6pskTvHr6I0R/W2N6Zb/JaWvmXIdE9nqJIctUGJyxqINb5YlZsASisEcCNf1Gmc21vxB0BoXCD8+yJzds39Q240u83y+IDpGRdiIM35cV9Tr4CDvpm88LG0eRGP1foBrm7czqwmbBNjeIL22ZpeazSu1dIq8UUAgV61aZ3uec+kpbrnkZ5j6MK+rCXuRem5kWkATgR2ifzZUWh5vYFWwP0hW7GU1SGX/oKuOyg7LWSXIc6al+fOqtNGQ8QA3CpXtq/xjjZ8CCZ8Zr4bSBznTgijCJIpnD8xmWU/4KvBHcU4RDn1V1de9jFixPG88A8CE3IBMi4rym8n4Vfi+vn79xfdp6+OCuCOOp0ZVqpdNv8Whr70aC4BpYbC5iu6MKcqK1I0yiE1YaTf369jg8pqfOhnqY1k5q5TD+J7vkdBNciPnt7L5jCoFD6RHjuunlTG1h9hzoqAv6ifYgQ3LmxAmgKBFbhiOtP3A3afQMixHe3o0GjO4/Nl81XEGvNqNCaBeHEscwGxyrO7zZQuKi9NMU2Aig+Y9GrElzg+xWR3+C9zqfy2U1RU3J6Kn4w8NyuJTN511I8+RX36BeBZdGajN8QQLOXSpLcQ7PVrv82npB7bAxWFplICzafbBIeaYKdLoZnoN4v3+qJxZUcVfdRCqiDpWMU962hK+JRbR46V2lHbOAizuPM9zkse2Yponm8mk3KcQAIVtEFXl+phAt03p5jIgxJukym8DGao0TUTBO/a5MbINxB0kASQI8q5z/yUbYH4uKI8bsCDbBWCcJsOlZNjaF6bcIdK5I+BfJR/LC+F9Iqd6tEcPSM6wcqVGKy0QTmUcwQl7epuiukuRdhgfLzJlIXapzEcDDSpX2NS3FbFdLPibjz3Vm70O3B9vKvbu6+YYgIDFUOpHHi6ZEqw3shPegzo7PP6KC+NI/+oQN4UkHScFr2uYzQ=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? More girls in school, fewer child marriages</span></p>
+<p>In a set of districts, the more girls attend school, the fewer marry as children: r = −.70. Rafi writes: “49% of child marriage is caused by a lack of schooling. Build schools, and it will fall by half.” His supervisor puts down her tea. What’s wrong with that sentence?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="UVbmhI6wIod4HavKArB0Nw==" data-iv="XvB/lE8a+K/08Py3" data-answers="A0l04/6u0TX3RBhygEQkMZlB8KzqZpmSTxk8NzXF6wNxi3svKcuRf/MPgJ64NqoACr+0osfifvgCayfYkcaM531t9hOVCg2VmGXSr9JKN0jI3DfazdYHnhFGeSXnliZ9ALg6dxU7UTGZF03XwoRvemzECRNxtUc5ZLFbGWwm5JYk8lT0yiCz9/Qys5CEObSoPJg9FUcF5hMnOYmXpYnl4asaCAxFtM1ItJiK2alOImNTagdHDuG1AD8j2JrSIk0QGEpuyrkzpNyAj3cBx9bmvEgi7bPHTNP/CCstrbnk2+Mv6Dj+lDPFUjqbIDs9wgoQZbNkOwq7uJZs7ykNQgNkMGzI/elUKA6XxCLMRqrY+e+jU+bMl1gTvdQEhI9OMErUN08gVZXZAzPkhc6WdH5BxBqcJ3ihP3JT3g6Uiszn/VeKnGyM/1XaWi6kwTYGr0r5DCpLL8zMCxmbEyj/Bd1oZKdpE48nYl9jwEpy0D98VzLGEWDXcgjkY/RFefkDcn+d3GKaEnOeSkJWh29rEhFIJT8/viwvZhTzUQ5eaUKeLxP9mNEOz18nw7xA+RaizSAqC9CXXspCM9mRycv24RNV9oQxZOVziuDfwZGb8wKN1gTT635eX9AxXC++j5MhqX8zSV9nxzuMA+fHqudJCWQlIX413XLHN0wHYeOp1va+i/k73A/ANsfb6QRMcTtCtqdl/QGKeAMGxx1lCRpr0ldGMacq8EHgpijNTPzQyUQ4ZSgI4mIkz+psxpwDRh2MGm2MWf8oMdNY4V7ZyA5mOLJOhbolsOrns4lRyIFKumq2GFDUDZt5bRJhJisOx/OK+zbeCJ01pzQCDpRav5Krv4T4D8jgcGgSGYOZ5QcamAyfjFMMPj9OFnpWkl6VOBHn/jMhWj8xAI3s9VIAGV8QoT4S8dv8UX2E0T8ww3kjjONyk+/CbjNAbjob6pWCKi7nHyZszW9cfTvEZNjjuUpJHFUThtgQDTurSGhakSF2kGVp6s0b7b3wSmd5o1Wtda8M6su4dzS1/5JKq/GmKL/ZwlipFd9UqHvj/VmBtMXxd/ShKq/KPGHkohnCnsrWHi/wQEGg82zE7d36a9yoyaGxBL0h02Oc/v5mbctQaIFHdWj0lpDTSdyqtcx6SQRhls5p4GXRU4axIxnglx8YkB4OlvAoBON42mJE7A4kgtL2iRcfWQ+Bg8N1/zjzMdgCagaXv0FpqZ0J9RxI4PEn6dYF3tlHzNeWPxY2IT6YwFSDavaoOpxbJzVVIBshv05hNlvh/6WEEWT/VSXVKhhyr67WIILNiuBJx+cj4BzTUKYx3oQbtEzE5e4I3gC4LAfe0XpgtwBXPY09g30zEPldG1SpuTQkFKY1fiNWw3tFhOB4U9veavovZXEAETah1ygluGpq4OJ3DZi1CCiGWw/RBSW/BvjddNXMUN7qiM5qIeST8ahSY3/ngcnELHlDp2P0ANH3tBRRTE8HU/pMujiJNjrA2aWWnBmTfDqGdBpSCy+tSEo5QrnXF3QsxxplX/N+4qOMfXcT4uvAu/ovskjrftwulGpqrwPjGl3KwbE0ib4AZBHkuFfgvYyTV7SKJMTVJdbqeJyEEXHARcPWu5rfqPefs1e/hsMZ62lTRfNQmv2zhup4/ck2hoymFQd8spcr31ISG+uRdlP+24aIOAqRrwjH02/27z6JnoUAE1Rf+kNLdSqZO9tULdWNX9GS6TnWFww7wyYtIR9+SztWn7FO1CUGEk70zSWBqhJWarFgvVh7i6qiBiVQmfBXix8nqDU7ge/eKwv3hi9CH1kwoNzQDpsY"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2600,6 +2661,12 @@ clustered SE 0.67</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

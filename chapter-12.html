@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -460,6 +467,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="confirmatory-factor-analysis-cfa" class="level2">
 <h2 class="anchored" data-anchor-id="confirmatory-factor-analysis-cfa">12.1 Confirmatory factor analysis (CFA)</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The seating plan</span></p>
+<p>For a wedding you make a seating plan: family here, colleagues there, school friends by the band. <em>Before</em> anyone arrives, you’ve said who belongs with whom.</p>
+<p>Then the guests come. If everyone chats happily at their table, your plan fits. If half of “family” keeps drifting over to “colleagues”, your idea of who belongs together was wrong. <strong>Exploratory</strong> analysis watches where people sit. <strong>Confirmatory</strong> analysis tests your seating plan.</p>
+<p><span class="story-point">Say first, check second. That’s what makes it confirmatory.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>In <strong>EFA</strong> the data decide which items load on which factor. In <strong>CFA</strong> you <strong>specify the structure in advance</strong> (each item loads only on its own construct) and test whether the data fit it. CFA is how researchers show that their survey measures what they claim before testing any hypothesis.</p>
@@ -826,6 +841,14 @@ AIC            56.661183
 </section>
 <section id="convergent-and-discriminant-validity" class="level2">
 <h2 class="anchored" data-anchor-id="convergent-and-discriminant-validity">12.2 Convergent and discriminant validity</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Two business cards, one person</span></p>
+<p>At a conference you meet “Alex, Head of Trust”. Later you meet “Alex, Head of Satisfaction”. Same shoes, same laugh, same phone number. You begin to suspect something.</p>
+<p>Some surveys do this. They measure <em>trust</em> and <em>satisfaction</em> and announce that trust leads to satisfaction, but the two scores rise and fall together almost perfectly. You haven’t found a cause. You’ve met Alex twice. <strong>Discriminant validity</strong> checks the shoes.</p>
+<p><span class="story-point">Two names don’t make two constructs. Show that people answer them differently.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>Good fit is not enough. The paper must also show:</p>
@@ -1109,6 +1132,14 @@ OC CR 0.76 AVE 0.44 sqrtAVE 0.66
 </section>
 <section id="structural-equation-modeling-sem" class="level2">
 <h2 class="anchored" data-anchor-id="structural-equation-modeling-sem">12.3 Structural equation modeling (SEM)</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">A line of dominoes</span></p>
+<p>Good service leads to happy customers. Happy customers come back. Customers who come back spend more. It’s a line of dominoes, and most managers have only ever tested whether the last one falls.</p>
+<p><strong>Structural equation modeling</strong> looks at the whole line. If the first domino barely touches the second, you know where to work. One warning: <em>you</em> decided the order of the dominoes. The software only tells you whether they could have fallen that way.</p>
+<p><span class="story-point">Test the chain, not only its ends, and remember who drew it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p><strong>SEM</strong> combines the measurement model (CFA) with a <strong>structural model</strong>: regression-like paths between the latent constructs. Because the constructs are latent, the paths are corrected for measurement error (Chapter 6’s attenuation problem disappears). Report fit for the whole model (same indices as CFA), the <strong>standardized path coefficients</strong> with p-values, and the <strong>R²</strong> of each endogenous (predicted) construct.</p>
@@ -1385,6 +1416,14 @@ RMSEA   0.000000
 </section>
 <section id="pls-sem-concepts" class="level2">
 <h2 class="anchored" data-anchor-id="pls-sem-concepts">12.4 PLS-SEM (concepts)</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The forecaster and the physicist</span></p>
+<p>Two people study the weather. The physicist wants to know <em>why</em> storms form and rejects any theory that doesn’t match the evidence. The forecaster wants to know whether you’ll need a coat tomorrow, and uses whatever predicts best.</p>
+<p>You need both, but don’t confuse them. <strong>CB-SEM</strong> is the physicist: does the theory fit? <strong>PLS-SEM</strong> is the forecaster: how well can we predict the outcome?</p>
+<p><span class="story-point">Ask what the study was for before you ask which SEM it used.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p><strong>PLS-SEM</strong> (partial least squares SEM, run in SmartPLS or R’s seminr) estimates the same kind of path model differently: it builds weighted composites of the items and maximizes the explained variance (R²) of the outcome constructs. Compared with CB-SEM:</p>
@@ -1525,6 +1564,14 @@ RMSEA   0.000000
 </section>
 <section id="cluster-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="cluster-analysis">12.5 Cluster analysis</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Laundry day</span></p>
+<p>Nobody hands you a rule book for sorting laundry. You look at the pile and make groups: whites, colors, delicates. Someone else would sort by owner. A third person would sort by “can wait until next week”. All of them are right, depending on what they want.</p>
+<p><strong>Cluster analysis</strong> sorts customers the way you sort laundry. Tell it to make three piles and it will make three piles, even if there were really two, or none.</p>
+<p><span class="story-point">A computer always finds clusters. The question is whether you’d wash them differently.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p><strong>Cluster analysis</strong> groups <strong>cases</strong> (people, customers, stores) so that members of a cluster are similar to each other and different from other clusters. Unlike everything else in this course, there is no outcome and no test: it is a <strong>discovery</strong> tool.</p>
@@ -1856,7 +1903,13 @@ Name: count, dtype: int64 silhouette 0.197</code></pre>
 <li>In the SEM, engagement correlates with commitment (.35) but its path is .04. How can both be true?</li>
 <li>Why does cluster analysis have no p-value?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="KcNvbe1dr0m/l8CytPQAeg==" data-iv="Y0sJyNHKGljcT1n+" data-answers="nRRhzKfjHpg+9rdhGIeZ3lQ0JNwTetioDzCyAUThgLPkrVdx1duE6BpKbyFumm8fmSHswwSkARioarRr/e3YAUqLOxESDUa4El/m8ZPsQUbrhjX2+GyPUcRx75x7bNv+y1D0T2BZWRoCAD3eCcIdGspE1MojCgACgJwGPz8URiR1+Ft2rc5LmAAGw9QhIbX2z/Dth5tpEWzAMS0ig9dGzDI5KXZV5Hxj4ekMdlao8yFiw0x05DzXnuCBFgdpXdzl3Kc5je3H1Tm8gQiFIyQ8uhufxJ5VsuH9YSubkEYM8DxDgvNx3QOFAihCOv0V6PhVsUbZ+x2m+oCOnxOuc4rZOhuf0aAKWXMGUqBWIzv2UWQ2dBq2YN5sOjYPBW52Fh47oxR56yuUOZZCtAEEfgMH19YwRXtiqTDE8luVxncClPrw+n/2KKsFByWu7LEdjp4T9ObgJTSIvPMw6BeW4OshKa0/I0SP2UIizBYTcmE9roI0oBe/TDzTh5v8/PV3C/0+oLlpKXHz41qfqptxu2kffLf02fZZrrt/4wD1Ow+ZDcAtLtZ8d3Ir4FRCLFr2nKUW49NxCnN/QhlmT4aqcxK5fwUR1oDnRxJmi5nw9LdInnuagr64kJTRtEJen9DiYVEG+oSRy9TZ6UfAmhUDp63zmwmXDl1btzhsgFFL9UPLUoCkm5FNfCBMYuMWsX+HcmHMLygk3OqtZKDxeNCFVeBEEdbt+j4Vv4IhxKHgeNp+/jISxYWgAE2/Zvh3YeB6Y0/nH/zw1CHqWdHPUt49ukLrbLraFq7t01Ns7Iswz4NpZSRz/hf+G1QzrEYfoteqGfXgyw+aXIAiUGPlKtBqMX2IazeVCegvVyu1MDraxZgEwl4bd7uJRRCtftt2pEhtO0kmRnXmyL4ljfPdHxTkD/JEYNLLUoMWzWEpC8iCGqOzVndt/+hB04LDy0/Z8Os7UAyECxSESWRYPE9k"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? A beautiful diagram</span></p>
+<p>A paper shows that “team spirit” leads to “cooperation” (β = .91). The model fits well. HTMT between the two is .96. The authors recommend investing in team spirit to improve cooperation. Would you?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="qj9eWPDYcs6GmqdpZ+fnXg==" data-iv="eByiAkTP4tt0SS/j" data-answers="O2J0xXv9AikShvR2PmVVQ/ESZBxWrW4bEN05i3UNvVxDiWUjWTFNeuEsdw3x+3g2AqWxCPQHo6yeju1zrnAEfL3prgBAcHxC/3GklYJ4Dy0ad4J0n7+2f7cIHcZowcz6d+JO7T2NX0JpW4IHzAmw2yk8g7GFvtNrs3ZxYYYNat+qM60yZMEU3PvnFkHAqjH5/2ZfKB7cpjqYFJcXtw7OQzjDavSjf8LTDOslpy/PyFiUorrdkm6niPXMB3zaSQaoE28tsoYRr7++TGHsSZJ7ELIK8S91fdOrZRBep19K/Jz/+Y5VLofdRqF2hcX3G4l1pgOihTmjFb8rmT66cHEIISNlNyLZs/EH1vrJ8VSDKQtEbrePVSftjehBfmlXYm1Qt4IW5tEl+oW6AQ3C684IzugKJNRipNYdpducda24SSrtuO5bw2wYA2D2RqcomVII6lQl2Wo1RwayvxDfYpCXAYQbIz59drCUc+OIyFHAZWf44VS2cN6fWuX8iScMmTC8Spx3Pi/BR4Nw8jeZRepQzPB96LbGo6aGqx92Kn+yEL8XsUKMx1Wpniq/on9jma1aPslGuIfMyFc546PWyNtJdbaqxICj0SlfbOwsDK/9QtlJPSfz1lFgF84mmPRBypvCp19NE+r01+PCv2XucRWKzVp9BMGCrj1PcASniI6SsAmjWWPTxJiJLZm3QijyKtH0VqQDcBZ+1BoK3qNXVkN/nPw5eMhEitoFV8W/ztJKbu7DIwCa1mGqEIJhmeCz5CMClc1cMIjGyBoQAFsMTIAq6PdHqIfMkzTLB9oSEz2Fp/G92a0rGk8tXznjlszObQVKeG9sMf1UPwD1+0zqGDhwE+Yzz6/wj2GSLbMpmwiAQ92mUo87q5FOzEhIF/UUxs+tL1X4NwScZzPwvNhb4RCg5UOjY0L6A+tBKS6K52SMVkIuWx7As64YNjsJ79lY9CbYDH5gYbBOWPp/q+lV29BEBMOTYE7mPDARGQoI+4H5IXOUwC4WPEzPmF6kdwNVA+ZMECKlB6BhsmbmR8qYq9NfHcSK+bfCaksJDbwnVB6kotQS5BmZun4Dv228nPfW80Dm454eY0xFt/xRxLtSaceDtC8meAEhWKHseEmX7If8UGHVloE16XJT5JU5SODkjmTsBTzVcstty5lO2Rd6QcqcZYqes0E/i/DvikrkCwzLYqcV4q5bbTaOGJkB2A/RaqjaqFabeYA0kjHKvFOTaB4Lv1BavIjfO7DnFmwiqv2T7H1e7HrlJWvfEe817yEs7B+xkBTDQPi7y1Nx0kCXDREyILji3fRkLpZxgSXLTH35t3B7FJ+t5WjwGW82VpxEfRukb1c9ka9USFCebWNGIHPTmZOtvi33zFLOywimYRYLxVpwm1grY8J1Y/Wv1Z5WrAWxJzmFVEVoTwD9LGo+KbO2BR0JLS2vWSwbj0CsRoB8ix4e/Cm9+DYdS/ljckW+Ud2Z3Ak1dzDDUNGnTXP7ERPULIWgOfJPOTgpn0K7b5Zw5lHqcXAhpw9ww+GCXrALkGTbLVECGfTLY3M="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2371,6 +2424,12 @@ Name: count, dtype: int64 silhouette 0.197</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

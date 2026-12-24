@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -158,6 +159,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -433,6 +440,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="constructs-variables-and-indicators" class="level2">
 <h2 class="anchored" data-anchor-id="constructs-variables-and-indicators">1.1 Constructs, variables and indicators</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">How do you measure love?</span></p>
+<p>Rafi’s friend has a theory: “You can measure how much someone loves you by how many texts they send.” By that measure, his most devoted admirer is the phone company.</p>
+<p>Love is real, but you can’t put a ruler on it. All you can do is look for signs, and every sign is imperfect. It’s the same with trust, engagement and loyalty at work.</p>
+<p><span class="story-point">First decide what you mean. Then decide what you’ll count. Mix up the two, and you end up managing text messages.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Business research is usually about ideas that cannot be observed directly: job satisfaction, brand loyalty, service quality, trust in a manager. These ideas are <strong>constructs</strong>. To study one, you measure it through <strong>indicators</strong>, observable items such as a survey question (“I am satisfied with my work”, rated 1–5). A <strong>variable</strong> is anything recorded that varies across cases: a single indicator, or a combination such as the average of five items.</p>
@@ -678,6 +693,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="scales-of-measurement" class="level2">
 <h2 class="anchored" data-anchor-id="scales-of-measurement">1.2 Scales of measurement</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">One race, four kinds of numbers</span></p>
+<p>Three friends run a race. Their <strong>names</strong> tell you who is who, and nothing about speed: that’s <em>nominal</em>. Their <strong>places</strong>, first, second, third, tell you the order but not the gaps. The winner may have won by a mile or by a nose: <em>ordinal</em>. The <strong>temperature</strong> on the track has equal steps but no true zero: <em>interval</em>. And their <strong>times</strong>, 13.4, 14.1 and 15.2 seconds, start from a real zero, so 26.8 seconds is exactly twice as long as 13.4: <em>ratio</em>.</p>
+<p><span class="story-point">One race, four kinds of information. Ask what a number is allowed to say before you do arithmetic with it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>The <strong>scale of measurement</strong> decides which summaries and charts make sense. Ask these questions in order:</p>
@@ -733,6 +755,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>jamovi has four <strong>measure types</strong>: <strong>Nominal</strong>, <strong>Ordinal</strong>, <strong>Continuous</strong> (interval or ratio) and <strong>ID</strong> (an identifier such as <code>employee_id</code>, which is never analyzed). It guesses a type when it opens a file, and the guess is often wrong: a 0/1 code such as <code>promoted</code> arrives as Nominal but without labels, a count such as <code>absences</code> also arrives as Nominal, and <code>education</code> arrives as Nominal in alphabetical order.</p>
 <p><strong>Why it matters.</strong> jamovi chooses which analyses and plots it offers from the measure type. A 0/1 variable left as Continuous gets averaged; an education variable left alphabetical produces charts in the order “Associate, Bachelor, Doctorate, High school, Master”, which makes no sense to a board.</p>
 <p><strong>More reading:</strong> UCLA Office of Advanced Research Computing, <a href="https://stats.oarc.ucla.edu/other/mult-pkg/whatstat/what-is-the-difference-between-categorical-ordinal-and-interval-variables/">What is the difference between categorical, ordinal and interval variables?</a></p>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Is 40°C really twice as hot as 20°C?</span></p>
+<p>It’s 40°C in Dhaka and 20°C in Melbourne. “Twice as hot!” says Rafi. His supervisor converts both to Fahrenheit: 104 and 68. Now it’s only 1.5 times as hot. Nobody touched the weather.</p>
+<p>Try the same with weight. A bag of 40 kg against one of 20 kg is about 88 pounds against 44. Still twice as heavy, in any unit.</p>
+<p><span class="story-point">If “twice as much” disappears when you change the unit, it was never true.</span></p>
+</div>
+<!-- /story -->
 </section>
 <section id="b.-examples-1" class="level3">
 <h3 class="anchored" data-anchor-id="b.-examples-1">B. Examples</h3>
@@ -996,6 +1026,14 @@ dtype: object</code></pre>
 </section>
 <section id="frequency-tables-and-bar-charts" class="level2">
 <h2 class="anchored" data-anchor-id="frequency-tables-and-bar-charts">1.3 Frequency tables and bar charts</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The answer hiding in “Other”</span></p>
+<p>A shop asks customers why they send clothes back. The choices are <em>too expensive</em>, <em>poor quality</em>, <em>changed my mind</em> and <em>other</em>. When the results come in, the tallest bar is “Other”.</p>
+<p>Someone finally reads the notes people typed. Again and again: “I couldn’t understand your size chart.” The most important reason wasn’t on the list.</p>
+<p><span class="story-point">Count first. When “Other” wins, your categories are the problem.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>For a categorical variable, the basic summary is a <strong>frequency table</strong>: the count (n) in each category, the percentage, and, for <strong>ordinal</strong> variables only, the <strong>cumulative percentage</strong> (“what share has a Bachelor’s degree or less?”). For a nominal variable the cumulative percentage is meaningless, because the categories have no order.</p>
@@ -1288,6 +1326,14 @@ Doctorate      8      2.0</code></pre>
 </section>
 <section id="histograms-and-the-shape-of-a-distribution" class="level2">
 <h2 class="anchored" data-anchor-id="histograms-and-the-shape-of-a-distribution">1.4 Histograms and the shape of a distribution</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The crowded train with empty cars</span></p>
+<p>You squeeze into a packed metro car, face against the glass. As the train pulls out, you see that the cars farther along are nearly empty. Why did everybody choose the same door?</p>
+<p>Look at the platform. It has two staircases, and people crowd wherever they come down. Plot passengers along the platform and you get <strong>two humps</strong>, one at each staircase. The “average position” lies between them, where almost nobody stands.</p>
+<p><span class="story-point">An average can point to a place where there’s no one. Look at the shape before you trust it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>A numeric variable has too many distinct values to give each its own bar. A <strong>histogram</strong> groups values into equal-width <strong>bins</strong> and draws a bar for each, with <strong>no gaps</strong>, because the number line is continuous. A <strong>density curve</strong> is a smoothed outline of the histogram. Read any histogram for four things:</p>
@@ -1543,6 +1589,14 @@ Doctorate      8      2.0</code></pre>
 </section>
 <section id="probability-mass-and-probability-density" class="level2">
 <h2 class="anchored" data-anchor-id="probability-mass-and-probability-density">1.5 Probability mass and probability density</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">What’s the chance of waiting exactly five minutes?</span></p>
+<p>Rafi bets that his coffee will take <em>exactly</em> five minutes. His supervisor takes the bet with a smile. Exactly? Not 5.01 minutes, not 4.999? Measure finely enough and exactly five never happens.</p>
+<p>“Between four and six minutes” is another matter. For that you can work out a chance. But if he bets on <em>exactly two people</em> ahead of him in line, he can win, because people come in whole numbers.</p>
+<p><span class="story-point">For things you count, a single value has a chance. For things you measure, only a range does.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p>This idea sits under every test in the course.</p>
@@ -1817,7 +1871,13 @@ Name: proportion, dtype: float64
 <li>What is the probability that a randomly chosen employee had 2 or fewer absences?</li>
 <li>Why can’t you ask for the probability that a salary is exactly $55,000?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="iryD6fJVmXX6ujA+Vlp2eQ==" data-iv="4idUwhthhEAJtQp2" data-answers="+n0VgfzL8MNbRcQ9Ma+YDFDOi/vUt5F8WpXei8p/pYdbTSKs/xIg1w2uXx4rdq8Xlt263r7gOBWAtSZxE5CQvSvIxQy80uC/b9rlihPiHDVjhzwAFUbkBXKbk3cH5GswfXzSZAC3UoRb58LpAnBxeaM0E/3tTg2ThPXvX1tl97XKNvU+p5pdja0yIEuBhl4eLCE4qSQRa7NRX+6JqOrL+uYS/3GIUZJTElrJp2Up3TP8eW6aZZ1n/QC8H5vJ3N1rWRy0rb9K7eqwt6sxOJNcy2tk7qQ/gP/eDkPaZP+Hhwi6aiP34slOaWfxGsrRKTHltKJaLooLTd2WhlY8Yh9k0aWbTIafLECIQoOXVIyn99lE1w53dXVFRsv7RoXVhw+LthP5TuMQrOlfrSlc1r30B9oqXZPZ9oZpj9/qsc1C0V8VP4TBQY50GXDCu2c1WmTUkMehHjeVF+PUWtCOdZMFSYrRhTsjpHmx8r4FrWVYSshmPf2yoGeJ13UbHnhCNu0IcVG2mt6wA42QXVOoe3p1BaBcDe2XBkURX9GYn5CiFDHyDbs2ioDt3NxR5U1XQWNSO082YlVaWny8qv7wWl2nKXrCVsmrVWTg0GkwoyZFRGmNK0Oycrt2GofMogOHETraqMcFORBoyZ9Ahg+w4355a+iJe8G5EpEUXpaCtwKp0gliOwUUK2DPtTIgZBUdV6e7HQQsIIMQrG3SD4Zt2Oo+35vAKj5qMsE0Tt4WI2EXVDCq0kLNxMnDzktRtENYlj6mEO1F+bfwcz/l2SzCjqtZoOndQtm7ztcX5L+wdjUsSFQnYY9JvQ=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The hotel’s proud headline</span></p>
+<p>A hotel’s guests rate their stay as poor (1), fair (2), good (3) or excellent (4). The average went from 1.5 to 3.0. The manager wants to print: “Guests are twice as satisfied!” In the same period, the average stay went from 3 nights to 6. May the manager say “twice” for either one?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="sSs5cM3yKgA2MsGYl7z+jQ==" data-iv="YQYYEnd04CH2YRA3" data-answers="SCWbQjyuJk2aHFkWKHvjU+2xzmJ7iiq/KN4ZYcmqfGFeXBmLV1p/qpdWEzo10uYF9CNBYBAMqrJW7Hmy7ocsh6BnojDI9m9Ybufnl4oJVMhxtdR0vEEdcsjz7oJ0GWYNiXfSla1gjFD0sQMJ28wxsTXd3J4nKFOP50uHA4FuYIfGjwx4jqvOvHDzzY/ArZ4sI8wV1zTQeYrSzwmb9luzKNtQDzPqxyjn0rZDeOOLLsTlPHpFw7MvVEJIQwYbW9i3B0Y46x405WUPMsXWkBx+gF4KyjOxodqsP6S0fFG9w4QLVfQbyeuHEDis4IB8WGL1Wm57N/reQ6n7VHXrkstxNdJP0ooM6e8oLxAIAP7JmYiCUVXk50ddXaEVMB0u3oZRgY9IGl91/tdAC6DA7p3XQmv8SIm74xdsCE2LMShk6JnoVSBTqCNR+TtKKsj5kZ9F4V510It0KaworXC6kZPof7AA7PiugoJ8rrpo7+43gc/+vUfeusmvLllD0dcdHy1RcbMO0cYoyAoRB+6VzMAZfmy+r9fkCzDWyey5Z9MzEhBYPMaQTbnpP2PO6fZx+HHkRpvT/GXls3S6ET66R0w7VUk5Hnc0a1+Eo8AbOdw4WvJ0z9qTf9T8alp/CWTu59h6afNnunVtn8gQqqvEY3mnnF0hA6QOHi5/ozz49+0Uu8u/sz4PZLVXd1F9FvByP6yEW/NTQ0RFXi5y37Z8itpw5GIsEy4E9J1i6Sc3bfRABfTr972i84OZ7Txz6bORU1h6x8PeZj+mUfqvhd7Z5HXaV70CXdo6u86KfnmzDKUmYLqTDl9CEuMnWreSHpg/yBgj/+A6etq0pi8iEZaaLZgPfdAcNbyegqUB5QBmQM+iKBdcBr6XokekIJ3Ndvs0lTu1ThiV3NwX+2IX+qYeVNaRP9y8LVh6G1mEmBysSZvGUdLEyEyqOGEGBndDOwkVxpufYnKVz2UU95+9QsboK+ifF2w0Bo1YDdS9pc64zTb4aoADXVCGaOeZc/iyZVxGaW0mc7IBioRzkuifitBeDALDOpst4VxFltyBfPuW5nyLA+wPnSQVw+G6JxgCtXJdhhl/YKlTJXvZwi9b1t7CRxtBTS2ojvSvL+Lwvny3wxU6U5RCcuK//B/TqRwAAd8UDrI8kk+6wnvVJszGA0X6pITPA2WvHN+/zvYhABxrCzsuPtu9JTmCyq6e3myEia4fnaHKRPQ6ZPeRVsru/3czwEGUkBkACJQc0RYQd95rz57Nu5YAaJw2DExOXX9tzwI5DM+qtZTu2kDC7pPOatN+T3vhjPj7McvbhrJnEoUIE01PumMLaaAigWUsL2Zd06ZP+CJk7P/Pj/oPu26xj9fGko6xd1J8nWTROm1OQ/XPb+eNShNNr7rIKkottikZ"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2332,6 +2392,12 @@ Name: proportion, dtype: float64
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -158,6 +159,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -446,6 +453,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="research-design-and-experiments" class="level2">
 <h2 class="anchored" data-anchor-id="research-design-and-experiments">15.1 Research design and experiments</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Two gardens and a coin</span></p>
+<p>Your neighbor swears by her new fertilizer: “Look at my roses!” But her garden gets more sun, she waters every day, and she talks to the roses. Which of those did it?</p>
+<p>Now take twenty rose bushes and flip a coin for each: heads, fertilizer; tails, none. The coin doesn’t know about sun, water or conversation, so those things end up about evenly on both sides. If one side blooms better, the fertilizer has earned your trust.</p>
+<p><span class="story-point">A coin is the only assistant with no favorites.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p><strong>What each design can claim:</strong></p>
@@ -842,6 +857,14 @@ T_test  2.709471   19   two-sided  ...  0.313612  0.265547  3.898
 </section>
 <section id="mediation-and-moderation" class="level2">
 <h2 class="anchored" data-anchor-id="mediation-and-moderation">15.2 Mediation and moderation</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The light switch</span></p>
+<p>You flip a switch and the lamp goes on. <em>Does it work?</em> Yes. <em>How?</em> The switch closes a circuit, and the current heats up the bulb. The current is the <strong>mediator</strong>: the thing in the middle that carries the effect.</p>
+<p><em>Does it always work?</em> Only if the lamp is plugged in. The plug carries nothing by itself, but it decides whether the switch matters. That’s a <strong>moderator</strong>.</p>
+<p><span class="story-point">A mediator is how it works. A moderator is when, or for whom.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <table class="caption-top table">
@@ -1262,6 +1285,14 @@ Sales 571 [199.0, 944.0]
 </section>
 <section id="multilevel-mixed-effects-models" class="level2">
 <h2 class="anchored" data-anchor-id="multilevel-mixed-effects-models">15.3 Multilevel (mixed-effects) models</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">A thousand orders, three warehouses</span></p>
+<p>A company tests two warehouse layouts and proudly reports 1,000 orders per layout. Two thousand cases! Then someone asks how many <em>warehouses</em> there were. Three.</p>
+<p>Orders from the same warehouse share the same manager, the same forklift and the same broken scanner. They aren’t a thousand strangers. For a question about warehouses, you have something much closer to three cases than to two thousand. A <strong>multilevel model</strong> knows who belongs to whom.</p>
+<p><span class="story-point">Count the independent things, not the rows.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>Data are often <strong>nested</strong>: employees in stores, months within stores, days within people. Observations in the same group share a manager, a location, a culture, so they are not independent. Ignoring this gives the wrong standard errors and mixes up <strong>between-group</strong> and <strong>within-group</strong> effects. The standard errors are too small for predictors that are the same for the whole group (such as store size), and usually too large for predictors that change within a group (such as promotions), because the differences between groups are left in the noise.</p>
@@ -1569,6 +1600,14 @@ dtype: float64</code></pre>
 </section>
 <section id="trustworthy-research-holdout-validation-and-preregistration" class="level2">
 <h2 class="anchored" data-anchor-id="trustworthy-research-holdout-validation-and-preregistration">15.4 Trustworthy research: holdout validation and preregistration</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The student who knew last year’s exam</span></p>
+<p>Tariq gets hold of last year’s exam and learns every answer by heart. On last year’s questions he scores 100%. Then the real exam arrives, with new questions. We don’t talk about the result.</p>
+<p>A model that is fitted too closely has done what Tariq did: it learned the <em>answers</em>, not the <em>subject</em>. So keep part of your data in a sealed envelope and open it only for the final test.</p>
+<p><span class="story-point">Anyone can predict the past. Show me the sealed envelope.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <ul>
@@ -1850,6 +1889,14 @@ RMSEA          0.000000</code></pre>
 </section>
 <section id="judging-statistics-in-published-research" class="level2">
 <h2 class="anchored" data-anchor-id="judging-statistics-in-published-research">15.5 Judging statistics in published research</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The trailer and the movie</span></p>
+<p>The trailer has explosions, a kiss and the only three jokes in the film. You buy a ticket. The movie is two hours of people walking through a field.</p>
+<p>An abstract is a trailer. “X <em>drives</em> Y!” Then you read the paper: a one-time survey, 90 students, a small effect. It may still be a decent paper. But judge it by the methods and the results tables, not by the trailer.</p>
+<p><span class="story-point">Never cite a movie you know only from its trailer.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p>Your April 24 presentation explains the statistics of a paper from an ABDC A*/A information systems journal. Use this checklist to judge it:</p>
@@ -2024,7 +2071,13 @@ RMSEA          0.000000</code></pre>
 <li>An ordinary regression gives a larger ad-spend effect than the mixed model. Why?</li>
 <li>What does a holdout CFA add to an EFA?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="e2wLn9lpPF+1De7QQQDp2g==" data-iv="NveJSUP9iOy1XHdh" data-answers="hlKhIUq9rbWRIaNXFnB4BVtNK2F40gfPWXr59ZFGWtzMS/Zs6QAZN28kSpanIR2i39PTodBcNcWrlTkE5QZfMTLqbGllXGUkcSeYOlkG8BwnM+P8bH/rEA8i1mPXJIMVzvB8FdOP2bQjRzd8Pm7/zz4PeUnbeD4Gtv5Oq5m7+5IfysWR9ZGNI+3BogMLqfhlFGgnWugBn7niKZzpMT3eire/0kcJE6cTaeHrT3jleRDhVoEOdZ9+6J970R4jMidsffhZXgC4ppAQt5XXeq7M0bf8DqZYsdc9kphe4l9emlWJ5AfFb890iEiJuRSrJtYfpXvmiZUUrntVha6mYJXbeSK2CLIL+Agt//Q0AvRWb1+IZx1+4m5+AeIrTDrvg8q2eP4NDiTJSTbJBRg3XyqHtxTa+PAbUky/zlWIa7nduOnodvzQrO7xzwq2irRU2v4ObAq1RfDA79wk0xuQzQHm3ZEUmPWyawCUb0xquy6W/TCxI0OZ44lFqU31udBp/j7herV/WO9XTWoD2hYbBVnnftamnh73rNAVMkV/z0qJ3cKlHWv0jAFKCnasHG8F9K5kdkjL5m6UwishL2c1fSnNwx+QSxE0+9TKomAJCWjgmRsSHV9k5WGp98Q7S5yK5N2ipUQMvaCQDnF03QXKCBMLGC9zwE/SW8vyc4VZnc68hHd9uD5vpKE8KIcjfuRffiwErncWSYhhHDtiWtdrR5ULPHJ7jHfTluTlNGhKaQOF4oi45fPSC7I1nzYM0idqahRMIYrFGa6asUjBERIbZqVsPcBpk4QI+DocLehoA0wcmqm2QApYg1QajoqY+uo6gD1WBy0I7QptXDa3f0fBLy4/X6/lQgrC54DvTVcn7ZDlJG6dT5I7TIOavZk2egUwpmLU/YMJZd+mgMl1soAO1x9l2EnKSUuBlb4i2LW1lhN9V9WoicmQ14hse62Fhd5dNLE="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The CEO’s simple question</span></p>
+<p>The CEO of a retail chain asks: “Does employee training make our customers happier?” You have training hours, satisfaction scores and locations for 60 stores. You could have an answer in five minutes. What would you do instead?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="4U5I+R5HZK26HhQ7zZSwrA==" data-iv="nW8NhH9jlCzVOuh+" data-answers="LtGedWr6TZex2q3jHdTwDWpQoGRihp0uA6rnHWKKwgCJtOjTfXI1nd2M6G30lIZmgRnFR5jSrLeTtsmbOrlYqeYDSMMKXleSDjm4VzU/Frczo67eJDwQggB+fuoA0fjtl+IQ6Q555+u/Dtbtd8mxE6Xsin1Bw9Tdg/R/jYtJk4TqS34PxP8UwB4WvfOsAznAVjCS7VQQPNMtn6qJfDzs4W1+T5dBu6NDr4Ygn2nnz4Tvv5myzSx60L3LpjEhfjBfBIk23Dd28u6sBH6lGpoLvJg9eJ9ZAOHXdNeXthsdX4fo2xqh0mZtw2LJYWHJ5HexYiV9zW2NngaiGfXQbTrxgBdERQEES1jiQ62qoXeTjW6HxTyvMBgWrlOTzNzjAhdYvJ/7sbQkml00a1iAhrj3WrShkWmhiM+FEsYZVZjLFk7BIBQ5KNSuJ22OJaUpuIF3c/taxaCJzp7awMk7zrbcZPA/u/9/glaQTiB5djBAoDUIQQV/0YMqLosyXD+CRYz5QT+1kUwrOArLkcuHqALFh4GW7Jg15xgKjBCXGu7okNsn+vujrwpSIfsg0qgYChEY31nqW0Dgmcg3xraRhXwK68hRDT088RjiDksvdNBUYSDuLnwg65MhFPPDD5E8EG2M1jMKWu+3Qab0ksmIgSvS7kwmfpZ6+iAV+Mg5//UcnbEFZPSLVy2vBCRnMwRw/PyK7PbunVT/3U74P8eFCMqpJBMCX7yzoWuE7bBbnShKuMFVS6V/77Eoh7Z5Q/0nj/3rR/65H3yrQ1f9yLQZKcHLt/rcUwzBfM+nmOwflMwPyHG1xHsvdo2rqOUmyJkDSIKMJUjJtxvVwkTjySr0Y1l/bgEJdSMbfcuU1uQPzfmF4Wn+viJUvkz1HzgD85pRE2sOomVfinNFerNQQJ6yWagzle08rHtarVWrLFMnMCI97cIDDTPmfz+U/6fwqn37Jwi3srn4DhADteWqFFckIfef/C1xCEyxS1Bz4X8S0kVTf31n/Rc8bo/sxxD/zD24r+o68nVfnugHY6lV1m8HPzHugSn9I9Ss88KBkVUcUzrLw4aAoaknPj5MQnYFrjmOX38LrIw3THQVuHARkgPq4jxjEkROuphjXjXWtv2BzwY8rDBY6hPYLHxNWKFk3S5ppu+yhAFiSja/ExTaFuK395szCaZleuk13CsWjCPJMgsTQgp1ZqHw80wcfwMnulXb2cVDmoPwkSEhppLFfp0Hcnwvvz7XALXJMpovw71lLA6N1A1jobi6cCc4vMyJ1QWYhzMuGpm/VHq5JWbmdn7DHqzZcoD4nOSoV3f6lX2mV/UmoqW/jbaau3yJzCRs28HUldCRRk4JSBUhNSeXscFyiCOn+WM9ENzyx6BUgfvIB1AjyNwXO0W3RjcfNxF4bmMNN7lHxnmzU4+5OnAzBYmRfW3kMt1RuDYwbC+3ygZiVYy3Tj8qHWoz90JJnV7/ZnPtt23yZQ5oVVh5AF77DHKKn9erNpPCrXkYalbeL0UWFGv2j+vnD3NK1XoDG5s0YdIonnnFCEe2iBDu4OOTGdY1++deos+tqT01iIUlSynvlWP5xPZJ7ieL0cBDiuYxANPhgCtq4b6omC1UcENBUGmnmCJMeznXeUsfRq4f3WpqF9UD+0V4x937DBcgEpKrwNF4CM2h4VYhC3OdxhlDGVanx2IfUx6zwyRJOA3E41Y2ZbPuIjZ+/DUvtcAujpmYSQSh2abjCRxyXigR3wf8Uagv3a8cFYOUTTh/qHn2NALi6R5B3p26ORMHE8K+hO9u390LW1c3lc5POZGBs+0/JbeeblkOfPoym9Z6kRvjacUfxGkbEHzEuPAqXu3Urvya7Yy5/EUZBULknBUnv1m2ReiexI4D4l2M7UQxVKjwAwsY/t8ThNfWdNqkV67d4EDMq3xRVCJyCW0eF4DGBUoK6rB4207GZyrolFokLsxm"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2539,6 +2592,12 @@ RMSEA          0.000000</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

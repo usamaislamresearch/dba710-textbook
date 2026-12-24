@@ -115,6 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -158,6 +159,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -417,6 +424,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="pca-or-efa" class="level2">
 <h2 class="anchored" data-anchor-id="pca-or-efa">7.1 PCA or EFA?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Packing a suitcase, or solving a mystery?</span></p>
+<p>You have forty things and one small suitcase. You fold, squeeze and leave out what you can, and keep as much as possible. That’s <strong>PCA</strong>: fewer items, most of the content.</p>
+<p>A detective walks into a room with forty clues and asks something else: <em>who</em> left them? Three people, perhaps, each with their own habits. That’s <strong>factor analysis</strong>: hidden causes behind what you see.</p>
+<p><span class="story-point">PCA packs. Factor analysis investigates. Decide whether you’re traveling or solving a case.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Both methods summarize many correlated variables with a few new ones, but they answer different questions:</p>
@@ -652,6 +667,14 @@ Cumulative Proportion  0.89497 0.92407 0.95166 0.97642 1.00000</code></pre>
 </section>
 <section id="running-an-efa-suitability-number-of-factors-and-rotation" class="level2">
 <h2 class="anchored" data-anchor-id="running-an-efa-suitability-number-of-factors-and-rotation">7.2 Running an EFA: suitability, number of factors and rotation</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Who stands with whom at the party?</span></p>
+<p>You arrive at a party where you know nobody. After ten minutes, though, you see it: that group by the window laughs at the same jokes, those three always walk to the kitchen together, and the quiet ones share the sofa. Nobody wore a sign, but you’d bet there are three circles of friends.</p>
+<p>Factor analysis does this with survey questions. It watches which answers move together and tells you how many circles there seem to be. Then <em>you</em> have to work out what each circle has in common.</p>
+<p><span class="story-point">The software finds the groups. The names are your idea, and you have to defend them.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p><strong>Step 1: Is factor analysis sensible?</strong></p>
@@ -1062,6 +1085,14 @@ OC4         0.68
 </section>
 <section id="from-factors-to-scale-scores" class="level2">
 <h2 class="anchored" data-anchor-id="from-factors-to-scale-scores">7.3 From factors to scale scores</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Five answers about the new system</span></p>
+<p>A company switches to new software and asks staff five questions about how confident they feel. One employee answers 5, 4, 4, 3 and 4. Average: 4.0. One neat number.</p>
+<p>Then someone rereads question four: “The system is <em>unnecessarily complicated</em>.” Agreeing with that isn’t confidence, it’s a cry for help. Flip it (on a 1–5 scale, 6 minus the answer) <em>before</em> averaging. And check that the five questions belong together in the first place.</p>
+<p><span class="story-point">Any spreadsheet can average ten questions. Whether it should is a different matter.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>Once the structure is clear, create one score per factor. Two options:</p>
@@ -1315,7 +1346,13 @@ OC4         0.68
 <li>An item loads .38 on Factor 1 and .35 on Factor 2. What is the problem?</li>
 <li>Why is oblimin usually preferred to varimax for business constructs?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="hs16HNX9zXDrz8IvCY3HTg==" data-iv="0X4wo5z4sgcrmFlM" data-answers="U1FOKq4oTK2EWNXhA4V+8xdGOigmeWX8EnP7bVsWKchtzVqATfOB0/zuRUIZL+/P8qtmCSqpkWow8Cj+H+GjPPFcvUdvHSOg09bdPK9jmp2+Ivz2PhbDXVgprCORwStktYG6xeMLJcI7dpABx/9yglDRGKvgT+L50A9VI9JdpDYHpFPUNj25ePibcRbdjim4SqVLhh+E4p5LzfzQGSB7icUjeoWGmfoPnf6nnuQx77J5KP84bJBsWYwlm4zUxvsL6XGK+tipg5HHbOWnAJYn4WjxkiPtBezHWvhyxXz47tbAa7F3gQHb3nNBNd/f7Tx1i3+9GyKuWLV0l6psqLewC+S7Fj7IfF9b3gKMkseyBOR5fabxuTc4JKXr3wQbv90ar+IhfPl7mbFgxI8163Bkl0b2kCvRhO4gj620ZrsuwhnzFi+VY8s2w0SaO5nfjZeQ0evk30U1W2iBW4ck/xup+Tpo7ymZQeE/cVJpIvVt3r53oPetfRKEG8NPUZfv/ZbUiNZtQrJLrCZ1XbntuBRuonl+FmhVEuoqblkMjQ2bplZFXxGRPPN3viJ8iMfYV9xSGfn4H4Yycjia1oZ1JT8vtW3ieWkEAEvmEQSwQuiETP164HUOsK7hOjKUYAWPQbcNKCvNvmFZ+RW06praC3IRtHTVnmAmwvmZwFWH9B/wJo02XVU+/V+4Dmr6Q32IJ7W9eXlr8G/KN8an9V9ChAucFMilOOGthYWKl4LoT/rmEtt2PlOHqS3kfR5claPP0iVpPNZLqfTULjykqt1OQQ/gxSsYjpPJKSGWtLPz/Ek+/2O46wsTGuOdP9XItCNdNHrn6nclNxGg4lMvFWBth4WqmojnUc3QZJpbJu//e6SlPschbqORY6vCoIVzG6nxH61XnXYChE3VhP7lXbh12nuTQ4QeeURwhlHGHOWcvkMyHeP8m9qpPiuYEe4MKrkspQbXHCxmUpLNxWEhYEx0eYVj"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The question nobody understood</span></p>
+<p>Your factor analysis of 12 questions gives three clear groups. One question, “My manager is open and the office is bright”, doesn’t fit well anywhere. A teammate wants to keep it, “because it’s an important topic”. What do you do?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="YLseeNjPcKX+bRpo5aBLtQ==" data-iv="D4WsIg8YD4yFPicH" data-answers="yfbbKkjwXbpKH4BNUcDBupV3SwWxOrD+c9KoLlcLOkdhmnd163f8K+/Iv60/wLvdgmBDVS+MNCDcEAMgzlFUUYT5CM5oX9CQpS2/MHc9ch4Bs22G8TwRJaTT78EXXy9e3JLCTnB7khdZPlxeuidDgp+SyJthZJ1SEdMw/t+h75cmWpOxI1nx9Ps0ZFGxkXGTXlwwOM0G/zfJCpohv/EQ26Jyrgn3g6kNUpMEJcNiGxy7B4+GbfIYCCLWoIViLJI8Tn9zXt9gmfRMop0bVkUT9szU5yfgHsDlloT/Fu7BPngZ5ndW6xNFdJVQyNQku3TJXuavM0cl65sDMxuJlIRq6vu+F2dd5ymG1mOmawy6CA7iaw+jRB4Hpok/MtHPnpY4GUliuO3jOi7EQwyyPmnhcv+EnkyXQA+aDWljTZW2oB3emS8bMs07h73yoNRu4Q1ryWvkhFhSMnTcL4PINcZ+3FdwsKjkbIVDNMyTV+WAjbR+fbHKxms/KWYTYvVxidldWbcDvOGhlvlm3pLl07b5GO2UMYNiGiZ2ZJiiNbtsBihDepY2x007b8biJUK/cboahMdU9dT92VZa48Kapo6brre5Jh8E3xJcm8D9FnS1o1WZ5A4a7F2O5u59WfrIUesgDfjN3K/0FFurV7a7mqMIegHGvTp0aDzUy0GfJiabBg898bFcCSn9iXIql06fYur0ydj6Q+D1/Kg3NeGayN8UudXhFmtdbBmox9iKTT86ITXo9BpTkSBbyydHP2fzq5ivz9vmq7I1sZPCQxVCdqEcs/yR73K7SRPVlQ8tmDq1RIGtjkHoGxczqJs94xt1u6vWtkfuVGFuuNIWar2LzQuv3S704033g4MgwGciOYTcwIuXHBTQ7xc9s/u8nGMtw/Ew/rVXryBzZa2hZMsYqmr0tj4TqcpSsio6ICGsOY/mC7CN97HXJFTXo4ceojPLYmWjDBzauBmQ9WlE5c/DEP0gCVAW2E4AQUPfBF3CPt+CSatGv0XuWu20N0n0PKHxKO9OIyuWIk6ehaorWUiKYAeMd8YtxKdtJc/DbQiM+82yEq/sxOWhaDXU7xpFDJKaMXcTDQ4f0X6KvF0YHDm3kFs4GxyhHv5rfHLcPgmmkKAf+z0Ys/Z16F6rDszHWeh1MBjHAKaHpwkP6TQPEoAJUIJrabUiDZod8l4Xno2mnl0vmcEv2cQOcNizG3ZD50ir1bkelKmaqA2UMpGgZTXpDZ8s5B6X81eetyf1wY+EO8u9i61X7Frq8RzXyNZIwgLoJ1UMLc2uNRXdGtlz3t1mIaoCrJNB3WsQMbGMPCicK/shCqGlw/rVdNfR+L8X7cCy56PHLCKq0h2HisKEXagTgVJs/GiIC4VqCfhv73SUkfaZue7IdbuwfB0rUDuM3bfR8rJCKWGKDOETkh9W4cIfZp3Sp+j0x0XIuJWUD1UccfAEhG/rhWY/4Q2KR3PHsH/m"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -1830,6 +1867,12 @@ OC4         0.68
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

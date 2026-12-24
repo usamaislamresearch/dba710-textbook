@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -454,6 +461,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="simple-regression" class="level2">
 <h2 class="anchored" data-anchor-id="simple-regression">9.1 Simple regression</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Every taxi meter is a regression</span></p>
+<p>You get into a taxi. The meter shows $4 before you’ve gone anywhere: that’s the <strong>intercept</strong>. Then it adds $2.50 for every mile: that’s the <strong>slope</strong>. Ten miles? $4 + 10 × $2.50 = $29. You’ve just made a prediction with a regression line.</p>
+<p>Real life adds noise: traffic, detours, a chatty driver. So the line gives you the <em>expected</em> fare, and the residual is the part that surprises you when you pay.</p>
+<p><span class="story-point">The intercept is what you pay for sitting down. The slope is what you pay for each mile.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Simple regression fits the straight line that best predicts an outcome Y from one predictor X:</p>
@@ -760,6 +775,14 @@ SE of estimate 6.762563654753191</code></pre>
 </section>
 <section id="multiple-regression" class="level2">
 <h2 class="anchored" data-anchor-id="multiple-regression">9.2 Multiple regression</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Does coffee make people productive?</span></p>
+<p>In Rafi’s office, the people who drink the most coffee get the most done. He’s ready to buy a bigger machine. But look who they are: the senior staff on the early shift, with the heaviest workload. Is it the coffee, the experience or the shift?</p>
+<p><strong>Multiple regression</strong> compares people with the <em>same</em> job and the <em>same</em> shift who differ in coffee. If the gap disappears, the coffee was only standing next to the real reason.</p>
+<p><span class="story-point">Regression asks, “And if everything else were the same?” It can only do that for the things you measured.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>Multiple regression uses several predictors at once:</p>
@@ -1101,6 +1124,14 @@ dtype: float64</code></pre>
 </section>
 <section id="checking-the-assumptions" class="level2">
 <h2 class="anchored" data-anchor-id="checking-the-assumptions">9.3 Checking the assumptions</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The small print</span></p>
+<p>You find p = .001 and celebrate. Then someone reads the small print. <em>Valid only if the observations are independent, the relationship is straight, the spread is even and no single case is running the show.</em> Oh.</p>
+<p>Assumptions are the small print of a statistical test. Most of the time you’re fine. But when you aren’t, the software doesn’t refund you. It prints the same three stars.</p>
+<p><span class="story-point">A tiny p-value can’t rescue a model that broke its own rules. Read the small print first.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>Regression’s estimates and p-values rely on assumptions about the <strong>residuals</strong> (the prediction errors):</p>
@@ -1408,6 +1439,14 @@ Durbin-Watson 2.0605100424572123</code></pre>
 </section>
 <section id="comparing-models-δr²-aic-and-bic" class="level2">
 <h2 class="anchored" data-anchor-id="comparing-models-δr²-aic-and-bic">9.4 Comparing models: ΔR², AIC and BIC</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Is the new phone worth it?</span></p>
+<p>Your phone works. The new one costs $1,000 and has a slightly better camera. The question isn’t “Is the new phone good?” It’s “How much better is it <em>than the one I have</em>, and is that worth $1,000?”</p>
+<p>Comparing models is the same. The old model already explains part of sales. A new predictor will always add <em>something</em>. <strong>ΔR²</strong> tells you how much; <strong>AIC</strong> and <strong>BIC</strong> ask whether it was worth the extra complexity.</p>
+<p><span class="story-point">Everything looks useful on its own. Ask what it adds to what you already have.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p><strong>Hierarchical regression</strong> adds predictors in blocks, chosen by theory, and asks whether each block adds explanation. Typically block 1 holds <strong>controls</strong> (tenure, work arrangement) and block 2 the <strong>predictors of interest</strong>. Compare the models with:</p>
@@ -1701,7 +1740,13 @@ R2 0.471  AIC 1293.4  BIC 1309.9  RMSE 5.99</code></pre>
 <li>Model A has AIC 812, Model B 809. Which do you prefer, and how strongly?</li>
 <li>Why should controls usually go in the first block?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="Ngshp2HG7i97FyPi2lq2lg==" data-iv="jf6jbCOAT96X9TZ0" data-answers="WuDgOEkLBDlMoouIinJdEVfgiEu2FjS5V12XdJ6igdKNWp7+8f5JRxfl1lfIm50HHXLRLpmXjGmBQEe8Sdwuq/MBOIDR5RLaqdP1R9xn9BKhW5/LkDyYRcbFF9Wid4+6GKXkzWsT/aFfyNThIQnXouPGeL93vXn+UBwiJWJ6oLPoLh+E1xgUfpdBPSxAwPTG4zoMDADvcNgxfj31YbD2+87FWxvXBNCD9lI5hJQY8aViC3r4scGox9H4h04FxZ5mQ1ibY1l8hi8g5YfqOFDAck52IclZiVzgH4BZho0nJgEc2DC2ugaudznUQgTpbj6bXVezp1gCQV5u8eBh3BQK7JTG1tkGI2PvKaR7TiakwPtk0DqcPG7uD40S/4Tz8wqI+hQgzW1fSzhj/N6mp/rMVGeQgcyhlp4+HuOqWQJ5ZvBRErjfPL5ilDZCuNNpDyNbP8SlimOzTcSnS9EWVrYT1MFk7SDRnTVy6wsU1pIrNCzmtEeQ8AbJgILrGJFcrlahhmsr/MhdysrNQsToVXd7hzQpMiukfCbNoZ8+wgGeEp/F/Rq/pOdfaBjic24QENtTJuXYc/dM4f4C3p1ANRM7i1wvRIavfuv5Bfl3UpiYqNOTW7tf2psCYqwNt4SAygnzpkrY22M9sH+PznOUzr10scYZLe/az035V1qdj+cOju5dqJWRMwOa8LpaHIjetSKVoZtte5qW+xUcQi/mz+0pkBCBlSasdZXA34Z8emqd/7CGC3D5fsS/r9B3+7l/I0r9gy9zGSo5EruvPBvwKIOIo8/e3VbIZvHQxytTfNifcXJQXknG2BOjDX0INH98E7/me8gIhdt7tA0UTJWk4bsSmkkHdQJvnP6ek9dpmPjTkEG4drzNNS3EsJO4oGJ95UTAfy8ZgcnB8UPr/0jXzxFM1PDUtZled7lnuk1xZMIgdfrAYzkSujkCksUseBl8FbdFzNo8+hsFPqD0ZP7Sd1OjP5XwE4J08+5r9SCXufd2Ytjmm1FoNHxU2QGzaFRh0eo+pYZEzjcpLkrUjy0JzlzhNQ=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The magic of 1,000 hours</span></p>
+<p>Your regression, based on employees with 5 to 40 hours of training, says that each extra hour goes with 0.4 more performance points. The CEO multiplies: “So 1,000 hours gives us 400 extra points! Book it.” What do you say?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="um8R4GbdqjrTXpDQcEsnaw==" data-iv="u9eevh33NXRyRIQE" data-answers="HusFNYZ9V3Re2+Unnb15kRr2tot+d7PhY4veoehPJZKd2WP7v/LsQprpDW+6v6nvQf7372W9+KQV2MXS/HVuYpjyjhUgym7abSUfXth3EO+WPwdR4DdnpYspx8xNLDBpjtD7c7DNAdp1J3IL9jf4thWJxZNDtjQiijM0mngfbKXXfVXOzSSiUg4Xh09+GZambCuenAV18ne3wq7nto42kJwKqH7dgg2t67IN1bt9lZJbnoPekk1ONnGQa8Q9AbBlZaq4KH07kDjg1Eq/W3ph0LGJHOsfDltUGxLKzupeIQoX0YCd1l7Xlq0H/9qAs2RJ8GcxmrIza9FJXKDh2EcFqsBi5c1sqy52dd2TAnQRudr4kL81oYPmLyzw34OhV10efB2XzYw/x4BvrCG0JtvTQrJQKb9mpRNzc1L09u4IaSmB36zD9s1rvtjxeCwzTiH31A5sdMM3407LknHMATPqkCkGGf2Yx9X+FbWEfte2cZFJMEVnmP7eql6daucvKIuee6ctCRunw4/ubH0zEZlr60CSEefbTjBqSi9oqRx2VWZnGLqJD0TcH7fB0KDh6FGe79WgUxoIrH2APsMu0KdncUmqT5Vz1d6Hv9W1YFwelAreTAHhkqRXMRXS4jKFsFseXlOKj/QOcV3lJpt73A92MveBOH0bkCXg0245K7u7BfdwuStwi8n69QgEY9vjFeY3GWia44fBleX/JlJApUYflzYQNFgucTgFfsmTsrLjsbKcfHFM9/Hssp01gJRrrnjFGfhNfZy5Jmt6jqf9nVyzDQ2Wuu1uJUFB1kwFYby4r61RvKqumkOcK4WB8+8WVg9Lp2DSSZ6mKeRawM7gHm7WgU5oK6+kpqwvRA+1u9tgZNQXoQTdGBBhFDskmFNEvsB5W6c6tXVDAU2A84F1JHtHfP8ZL0GLqL6EcAdZHVBjaAXSo6VGx8RTksnG0WyM5xGtEy6tYszSc9+hvT5bBI5DmH6Fi91FxceaCpRZR2bwRzgiduA5RB4jTKK2yYJy3UMgbMF/sZP8RP3Inf0nmzh5i6skOA5bcsfzX4X7TkSFBA+dSNO7R0mSxvp3EjUjL8ExJ4IWixg9valCRu0vgqBj6UUpFuWyHUdQkf59ekLAseK0zAZkuXRxnWU17BSZHcliMUitgX1yITNVBVkI0IM6Y6qVU8lPyk5R4vDf5WX2LJOOlpKv7YK3RlPVPwMdxgDu3XpJBI1CMlbh1MojfCmlARN8dlsjJN+HDh/HYatOzl2db9RvyVg56lEXX7z36jvWYJXkIfw1C4n0joTGYGxbEOdscgpTZ6Fta7PSJb9WrkaGD2NovV68NL0WLzhcIcA3j4wbRdunzScMAGyWrdjsuTsc9Ii3xzWr4vg24J44c1SKztoEdWilr35LtRnX3NbkqC+PbHu2ZCq+FGICBJfeShsEwshBOPhVreFJ3bJWcZZ5zdSqJcqYpCAvf5KeiXLy3+SfI7OLYPMPECeg8s68n2Nl751Nu6ZJR1ykVbs5Z3qZ1ZQINEpITKNNqZyvJErfzevYthQvLubAQZ1Cqrc1ayN9fn5N+hS0dVi/C85NlkgPMSIuf8vEZAxditc8jHF4GEIb59MSY2GK5R20hz/jQaQ1qfzXn94="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2216,6 +2261,12 @@ R2 0.471  AIC 1293.4  BIC 1309.9  RMSE 5.99</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

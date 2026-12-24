@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -446,6 +453,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="center-three-ways-to-say-typical" class="level2">
 <h2 class="anchored" data-anchor-id="center-three-ways-to-say-typical">2.1 Center: three ways to say “typical”</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The average nobody earns</span></p>
+<p>Ten students report what they earn each month from part-time work. Nine earn between 3,000 and 12,000 taka. The tenth works in the family business and earns 200,000.</p>
+<p>The average comes to 26,400 taka. Look around the room: <em>nobody</em> earns anything close to that. Nine are far below it, and one is far above it. The median, 7,000, describes a student you could actually meet.</p>
+<p><span class="story-point">The mean isn’t lying. It’s answering a different question from the one you asked.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <table class="caption-top table">
@@ -724,6 +739,14 @@ absences             3.219451      3.00      3.00</code></pre>
 </section>
 <section id="spread-how-different-are-the-values" class="level2">
 <h2 class="anchored" data-anchor-id="spread-how-different-are-the-values">2.2 Spread: how different are the values?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Two coffee shops, one average</span></p>
+<p>Five customers time their wait at Shop A: 4, 5, 5, 5 and 6 minutes. At Shop B, five others wait 1, 2, 5, 8 and 9 minutes. Both shops average <strong>exactly 5 minutes</strong>, and both put “5-minute coffee!” on the door.</p>
+<p>You have a ten-minute break and a meeting afterward. Where do you go? Shop A, of course. Its standard deviation is 0.7 minutes; Shop B’s is 3.5.</p>
+<p><span class="story-point">The average tells you what to expect. The standard deviation tells you whether to believe it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>Two departments can have the same average salary but very different pay structures. Spread measures how far values sit from the center:</p>
@@ -774,6 +797,14 @@ s = \sqrt{\frac{\sum (x - \bar{x})^2}{n - 1}}
 \]</span></p>
 <p>Pair the measures: <strong>mean with SD</strong>, <strong>median with IQR</strong>. A <strong>box plot</strong> shows the median, the IQR (the box), the whiskers and outliers in one picture, and is the best chart for comparing groups.</p>
 <p><strong>Why it matters.</strong> Variation is often the business problem: inconsistent service, unequal pay, unpredictable delivery times. Spread also sets how hard it is to detect an effect (Chapter 5): the noisier the data, the larger the sample you need.</p>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Why square it? Because the pluses eat the minuses</span></p>
+<p>Five heights: 65, 68, 70, 72 and 75 inches. The average is 70. How far are they from it? −5, −2, 0, +2, +5. Add those up and you get zero, as if everyone were the same height!</p>
+<p>So we square the distances first: 25, 4, 0, 4, 25. Now nothing cancels. That gives the <em>variance</em>, but in “square inches”, and nobody is that kind of tall. Take the square root and you’re back in inches: the <strong>standard deviation</strong>, about 3.8.</p>
+<p><span class="story-point">Square so that nothing cancels, then take the root so that it makes sense again.</span></p>
+</div>
+<!-- /story -->
 </section>
 <section id="b.-examples-1" class="level3">
 <h3 class="anchored" data-anchor-id="b.-examples-1">B. Examples</h3>
@@ -1078,6 +1109,14 @@ sales          1.0  68600.0      NaN  ...  68600.0  68600.0   68600.0
 </section>
 <section id="populations-samples-and-uncertainty" class="level2">
 <h2 class="anchored" data-anchor-id="populations-samples-and-uncertainty">2.3 Populations, samples and uncertainty</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">A million happy customers, and one missing group</span></p>
+<p>A store asks one million customers, “Are you happy with our app?” and 95% say yes. Champagne! Then an intern asks where the question appeared. On the thank-you page, <em>after</em> a successful purchase.</p>
+<p>Everyone who gave up because the app was slow or confusing never saw it. A million answers, and the most important people weren’t asked.</p>
+<p><span class="story-point">A bigger sample of the wrong people only makes you more certain of the wrong answer.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>The <strong>population</strong> is everyone you want to draw conclusions about (all Prairie Ridge employees, all customers this year). A <strong>sample</strong> is the part you actually measured. A number computed from a sample, such as a sample mean, is a <strong>statistic</strong>; it estimates the population’s <strong>parameter</strong>.</p>
@@ -1087,6 +1126,14 @@ SE = \frac{s}{\sqrt{n}}
 \]</span></p>
 <p>The SE shrinks as n grows, but slowly: to halve it you need four times the sample. A <strong>95% confidence interval</strong> is the mean ± about 2 SEs (more exactly, t × SE). Its meaning: if you repeated the study many times, 95% of the intervals built this way would contain the true population mean. In practice, read it as the range of plausible values for the population mean.</p>
 <p><strong>Why it matters.</strong> Every survey result, A/B test and market study is a sample. The confidence interval tells a decision-maker how much to trust the number: a narrow interval supports action, a wide one says “collect more data.”</p>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">“I’ll be there at 6:10”</span></p>
+<p>One friend texts, “I’ll be there at 6:10.” The other texts, “Somewhere between 6 and 6:20, traffic is bad.” The first sounds better. The second is more useful, because you know whether you have time for a coffee.</p>
+<p>A single number from a survey is the first friend. A <strong>confidence interval</strong> is the second. If the range is so wide that you can’t plan anything, that’s worth knowing too.</p>
+<p><span class="story-point">An honest range beats a confident guess.</span></p>
+</div>
+<!-- /story -->
 </section>
 <section id="b.-examples-2" class="level3">
 <h3 class="anchored" data-anchor-id="b.-examples-2">B. Examples</h3>
@@ -1349,7 +1396,13 @@ absences: mean 3.22, SE 0.09, 95% CI [3.04, 3.40]</code></pre>
 <li>Why does the sample variance divide by n − 1?</li>
 <li>A manager says, “The 95% CI for engagement is 4.46–4.68, so 95% of our employees score in that range.” Correct the statement.</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="o1CLqsSet4vGItxRaUud+g==" data-iv="4lMVFTRLR5K6s3L3" data-answers="vaNiVbfIwU0r8L4cXjJ2Io7GTjDbobtq90kxF0Y5ojnzlPqWrSlkOpGHCM9SSRmif0fqN49mdE3vy7jnO4Ddvb3omebg1wHuNFg1tB1X8h8MeUqURvzfDCkrCaAIP+8STwW3kg9JekpNS9Q1gCxKcm+PLVtaJmqAkcb8B1TYgsXjPK7AoHsqHwF8G8SEzo4rXLEHBfWfrWuDqExOpAKSt5go1SvILcwU9WnTqxd0HxNQkc43oOkUQnopolUmp4IJCSwkNnWx64qo2lM8dSM3un1WLyZvDNHK96/sbWNg1zzZuthxl2Uz5mO0MgsYtAtgjlJ8+GLt9h9wyRlz3nSVBACuo2RQV3E3AOeuVUVcsdiU1psf7UXqPLiXnm/f5uYru2Ly4pb/5cbwkMbvCOvmBmHW3msyu4oynNyF7/3CIDWtFrvNrgpEZFbQL8P+3gDrkb1RtFuSOCWtn3FKaYzE1kLKG0DJ08AAWLPK+axsdi7WxUTjuQaYWdPn6NskI2mlZmJF4ARkRScxTOLPeDhE0R9FvQzpK7NFPx4ltNs3LPfIIMptihgTwwXUGYoYZqDyeGS8VG/4naFv84tLLX88Xy4wAoEfIMmos15xc51WgfLJXDOPL3f6xWCMcTN1C/lNuCe/lEmeIGIHNKOUn8u+rO4s8pODB4FpiKnnpDrNzVRzo+msqPMeEdtRXYOIxavj/EivMqs/kSrqD9bw+bUyYoWA4KCQqyQVeLDmPa44SbEiWUE+Lk7u97zaPMZaIIUvDdExwXe2jppsTsca242EsaJFfTGusRYN1EK80nTgzEyXt/YhLDqZCuazj0CPY52/JOZYKDFziDapbt7Rd2BnjUckTDCZ0+bQL2GWOQ/mCt+/B1RrrWfdRONMoDFHDjsOIYmFtucF38qnoNlFH6ndQisWiUeVBtUPHYTMQhItXiEfM+ZrsWd+lvt2g6y9qFBQdyGqFo5kcZG5Y4B1b3suM13iFPJHvhUrkOaR4XLqeZJw/tS/8h12BbQlVdSiR+HQClY6QF1v9WY0GuWX8FwE9JNgIdTl"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? Same sales, different headaches</span></p>
+<p>Over three days, Store A sells 9, 10 and 11 (in hundreds of dollars). Store B sells 5, 10 and 15. The owner says, “They’re the same store. Same average!” You have to decide how much stock and staff each one needs. Are they the same?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="pbSSTlL0ul2ap2lWwaOJ5A==" data-iv="1AYiyXlWQw3CdNsS" data-answers="cmABpNS8b5lwKmQl5T/IW2bGJ7Lw2iZ16s9GBhIrL32HDaSPrBbDtUhSc/UfuTwDt9JEuR+pCe06c6EYGWOXGrDwxa6Om316Ta7x9RAnZBYz1Tl2IEMfkxgVUlx1I8yzWMXjN1iwJ8Gr0n4a7Wd8In6G8U6YtGA6Bcn352UhN2UR9KzBzcPcHC0NI766geQBQyxjwYvgSTfzx/NCpax45bTMdlt+ddZ5AA+cyITRKCnucqXTsJwrv+eiec1l8GLpOCU/IBTlOp3cnHLgk7WKlQQ1loRUuwYjGaxmPEW1nxEfn2E77SUupsHFGhjS20bAv6M8LtUyT5qdQxlOfbv+j57MOyx7OmORh9vzZoPVQ2pB/xKYJjGjKCVCCtUfpcwZq0IqZ7T2f3HbSvGPxbO7KhDZaMBMmzIKcMTFQ4l7wJ4rouXSMVWvsKHHO7ekLva40HdbMLAesQqu8VmxIKecjbX+Xgq9adQ4X9N/pSVZb/Yr5iLV3q1oey0WrCCmpNzQ8MkNIaLF36Sj89TU5vSxvY5hxef877x1TB31RXMrn+334jx71tVIst0FKrk95lmxi+u/9rWDn9MBxr1q8nI7/5hKpg7WnmM8g7xyEfRTBcBJzfWwnIigXXzPNC0MCv03E+E5t/Mi5Kbf+8Ld/7rdHbjnoVc+MnfZ7DkGImQflVTfQ1/QIS7ohJykD4HnEyLX8D2I8UEYA1U2TC3caYoIEuIFrri/bPbrYlgRkuDcg+q3XduX6s89A5fXCjIc0mD+3kFrtubG/pl8bdipVsc6VUifh8xbFdZsWOmC3F8JumHpxcTuV9I6CJ4am3B6tiGiGOerCMwvHgcHMKREVK9ApjzPQPEjYA6hixdRqSJ44Y+ZEivz+tlczyRNPUp+Yu1ZnkaBFWiytthFyOv18txhw0ktgiqkSMn64Ygz18mjlwjd1u2zPIJDHqM7CXcn9HCb7/6sRsbs1PxshTKwo+1uJAr/iMKH898OG7exlMOOmMCd2sGYc2H9969UEfcFzrIj+UkNCwbTS8nmo2Lwf5cguFA+vI+f1hbJ/Su2GQKP4lBJjSA8DKWlFkYbO3h/2mgZaJnfY6pA2rLqDhOq1OU4VE0mwBNIvgqTQqivgC6tdagPz582kbED7E79/xm5sD0AVSXumlZSqpAl8N09W9ArIb1P56YVCqZjkcCEcSBeHad8cPfdtB1qqKxcuR0HhXupuwsraBojBl8sAsj8hXHyEDN3Z5kYkZUCM2atSMy5vxgVOjVisUIqJNj1PrGsMJDrWrxFB1Dknf4zaIK+asBAq+Em7GqZ126SiXfL7QrYpKICAMghAqejZ3NjeR4LwfkfVcYJspmoWhE4sPUCAQw/WQ37JfxmzoU8bjLPlUhGBGXuQxceHkgzsQ7Ex0CxuGLAD9E1tKCEYNXbDsHcxdAcDIqP5k1v+PZtnBfBSIG4wJW/QDQmf9nZhVlI3ILzUxlDr1UY3k57UCGn7vkX1q4kTb8UwtF5q2YRB+Th+hgzpq8LhD/SHeQ7A70tHJVU38hMkfxtSDt8w3Z99fh1yFnVFykkrGaPcGur6EbWQtd5FfbLwKF9QXZEzmTWfIZGfjCrHbl0YFWb/Zdd3xvgy4Karibi3baOBx5tBA=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -1864,6 +1917,12 @@ absences: mean 3.22, SE 0.09, 95% CI [3.04, 3.40]</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

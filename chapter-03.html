@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -462,6 +469,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="screening-and-fixing-data" class="level2">
 <h2 class="anchored" data-anchor-id="screening-and-fixing-data">3.1 Screening and fixing data</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The seven-year-old university student</span></p>
+<p>In a list of university students, most are between 18 and 28. Then Rafi sees a 7 and a 70. He marks both as errors and deletes them.</p>
+<p>His supervisor calls the registrar. The 7 was a typing slip for 27. The 70 is Mrs.&nbsp;Rahman, a retired teacher finishing the degree she always wanted. She’s the best student in the class, and Rafi just deleted her.</p>
+<p><span class="story-point">Strange isn’t the same as wrong. Check first, fix second, delete last.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Chapter 0 introduced profiling, duplicates, text fixes, missing codes and validation rules on a messy order export. Here you apply the same habits to the Employee Survey before analyzing it. Screen every variable before analysis, looking for four kinds of problem:</p>
@@ -789,6 +804,14 @@ Name: employee_id, dtype: str
 </section>
 <section id="missing-data" class="level2">
 <h2 class="anchored" data-anchor-id="missing-data">3.2 Missing data</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The loudest answer is silence</span></p>
+<p>A company surveys job satisfaction. The average is a cheerful 4.1 out of 5. “Our people are happy!” But three in ten didn’t answer.</p>
+<p>Who doesn’t answer a satisfaction survey? Some were on vacation. Others had already updated their résumés and didn’t see the point. If the unhappiest people are the quiet ones, 4.1 is the average of those who still care enough to reply.</p>
+<p><span class="story-point">Before you analyze the answers, ask who isn’t in the room.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>How to handle missing values depends on <strong>why</strong> they are missing:</p>
@@ -1116,6 +1139,14 @@ engagement_mean  400        0</code></pre>
 </section>
 <section id="outliers" class="level2">
 <h2 class="anchored" data-anchor-id="outliers">3.3 Outliers</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">“The software told me to”</span></p>
+<p>It’s the big day: Rafi’s defense. “Why did you remove these three cases?” asks the examiner. “The software flagged them as outliers,” says Rafi. Silence. Someone coughs.</p>
+<p>A year later Nadia gets the same question. “I used a rule to flag unusual values. I checked each one against its source, corrected one typing error, kept the two that were real, and ran the analysis with and without them. The conclusion didn’t change.” The examiner writes something down and smiles.</p>
+<p><span class="story-point">Software can point at an outlier. Only you can say what it is.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>An <strong>outlier</strong> is a value far from the rest. Three common ways to flag one:</p>
@@ -1385,6 +1416,14 @@ engagement_mean  400        0</code></pre>
 </section>
 <section id="z-scores-and-the-normal-distribution" class="level2">
 <h2 class="anchored" data-anchor-id="z-scores-and-the-normal-distribution">3.4 z-scores and the normal distribution</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">What the shoe store knows</span></p>
+<p>Walk into a shoe store and ask for the most common size. “Which color?” Ask for a very tiny or a gigantic size. “We may have one pair in the back.” The owner never took a statistics course, but the shelves are a bell curve: many in the middle, few at the ends.</p>
+<p>A <strong>z-score</strong> tells you which part of the shelf you’re on. Near 0, you’re in the crowd. At 3, you’re special-ordering.</p>
+<p><span class="story-point">When many small influences add up, most things end up near the middle, and the extremes get lonely.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>A <strong>z-score</strong> puts any value on a common ruler: how many standard deviations it sits from the mean.</p>
@@ -1634,6 +1673,14 @@ Name: engagement_z, dtype: float64
 </section>
 <section id="is-it-normal-enough" class="level2">
 <h2 class="anchored" data-anchor-id="is-it-normal-enough">3.5 Is it normal enough?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The analyst who quietly changed the question</span></p>
+<p>A manager asks which of two teams handles claims faster <em>on average</em>, because averages decide how many people to hire. A few monster claims take months, so the data are skewed. The analyst sees Shapiro-Wilk p &lt; .05, switches to a rank-based test and sends the result.</p>
+<p>The test is respectable. But it answers a different question: which team <em>tends</em> to be faster, not what the average workload is. Nobody told the manager.</p>
+<p><span class="story-point">A normality test can start a conversation. It shouldn’t end one, and it must never change the question in secret.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p>Tests such as the t-test, ANOVA and regression assume that something is roughly normal (for regression, the residuals; for a t-test, the sampling distribution of the mean, which is helped by large samples). Check normality four ways:</p>
@@ -1962,7 +2009,13 @@ ln salary skew 1.48 Shapiro p 0.0</code></pre>
 <li>Why might the Shapiro-Wilk test be significant for 2,000 cases when the histogram looks fine?</li>
 <li>A store’s sales are three times the chain average. List three possible explanations and what you would do for each.</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="3MCm29U/6DR3oYDqDwUM3g==" data-iv="3j++TdJBkyUnDjpb" data-answers="+vuN6z0AZj8sQ0yjPz8lmorGsm0axt/mbZFgBQhik+BeTefS99S541ADe9W7v0R9dSTsfRnRC/ChGa6IhAjpA8KlQvzH60119/g9KriADs04u8AaJfVsADkdAtst2B4jcyqdFqEZyoYY27pTse3qSuO0Pr3fYzWjCz+5B+x0CdUeq5wGPNECVs1Hy8s4hqPm7lW8iKt/pZwvteJNu5SugztWyVTcymGYjUQ+seI6N5RIybbl4NtO8eWKUtHNdtDJvrBGJY6pszcvw6YCwjNr2z2Jy+B81oDtndUh6NzST5niaj/EE7C/oBhLJNEBxO90sVaYYgvIJF0j/O93xfOebOWByCLXPaNQh9HjhSsylrAJ7nKUSpnGcjMkv65yqKdIqBRkMsTazj9ac6k/IRcBXXSOUHflscrkTGWm/n7dE6hxsIaydh0mNsZJeVXjZSZjw2iRk2qPer5epie0VZmUfTO0x+yA3i0WTKPOLNmZvXo+LPKUiUcYpEK9yyr63ciFfYtdBrdEBPkRcW6Da0OCSniEpVtEJ1RdwC4wmezPMNK5T54yC0UXV6UQUOt9DDhkgwCDMqB64LgOOc1pdri+ye97JymDoI/cNYEFwelAc8W1aHBPMH+2R1nf2VgeA6E4PWrLK2uF653PkfkS20s5CAjanY9okxgfb5tKGfhjWnLjucFthyWC5jlz74cGsFJdFGyLgk8hXvYHQDNE9vsDru5HBeWgyMFxk1rDFmpnsigzzMfjPhuU8FFjSMmVWy3vhP5t1l2CeLmbJAc7s2icD5qkgW9EdUAlbBJuyYTCClMLHhysEb2VTxrQ33iTOM0pvTj0qhdzXzosG+r0Q1ZbH+KK5LIwYluPOp8Np3kxbaoup7JJ/1fpbh7x+SzLA8O/t3HgG2YMCOp6BPPCq7cBiX985z8zXuja9xJJmttXiDtpc3w5dTmmrO9eYp1eWYq+nDDv+jSw9jxgOfg="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The impossible birthday</span></p>
+<p>You’re studying age and height. Some heights are missing, one person is 1,750 cm tall, and one child is taller than most adults. A classmate says, “The data are ugly. Just use Spearman instead of Pearson.” Good idea?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="rwdoXkWhpcL69tBA1+ZxiQ==" data-iv="mu7qs2sDSQyAXJtW" data-answers="aX3SFC+qBoGLVbzCX5mIw0BAo0YqGTGnjkArPBZR4vVXWssq/47JefBa+Ecaz4o73gf5Gb9XIlqF3beNdViJjqf5bAH3wkemG1pKgEwGX75NnO29cm4Qw25HFErS8X64D4RJi6Yg7WgY8S/bG4BgMOo5ie+1mNqp9W4jx2YtHutLv7ZWu9zjcGyCS2ueQIsnivQ1d6KIntQ1T+hR50qMqa+ZhIyKLm66lS4himQuaU/5osXx35xQMUSb93cRTun8JK0VHvIxNbvFokuGyAbIJw5Z7HPT4Nt5MRPKj3iptL8dajEPJj3dJO/1+/3CaiVuvH2hq2K8LYehLzJ49oDr16s55y6X1kkIdiSPKHB3+aPUt+FaENWb4yr8hrjiwFy/WRRkf545h3/g7qnQPtM9SWRJC21aKqIYehAGjQatehq0mCE9/EOyQ1+0L94udmukdH+ab0YUOHyw/Y3a6ubguVOaxTE8WUSxFqzcq5XffvFoqs/fVc4mJIDy4jyaJIkKJc0IjrR80/D/1rHkUAOwQHVKvCQlA5lIX/dP9Y9HaIodTG/UNHkkyOQUSLaTc8u8a8vjuJyP0WTxOTAHil1sz32WsS/CmDDnHwQ5/CHz/5qKWsKmnnhWRvYLZvaLrSzsWTpEhUTqq6GkJ8GlcGqfexII563Icu9F2MAN47GfSl6R1WVLlZspOhPzgKtpK9fnCFdbkBHCPtMyYWLvh3U7At7zakWzOQns/RVgXTK/uILnJLuGxsFB3HQ2YDAQMuAIylqNXB/XqpAZC+lIIDLJUBHzDv+o0yB8GGYGKv4pZOasnKqcBamAT/RkG51vmIVd3Qsdt+c6djI+gqyW7YjaHRbEtJRCPilCss5mbc685O79EkBALqJnoxRuJ6XrfyeKaVwml3jNvtBRyORY7suAIbHbA1nRFT+LX2OrhgIrKVzNeQqhZeY+rYs5809xkqKVbcqeG2Tx9iq/BdCWDEExqG/BvXbeRSp/pxYVKlKaOTZgLt6Abn3RDyIYsRcckaScMssnWrPYnwNwY4qCjfHUaaZbNxD6Zs9ZOjoBFS4EJAGsDvnWkkkCs1B08bandrknhlNV8wloPhbS5jaC7mJ15r691YyGEF6qeh2up7abKf1E8ECa4lXtnwGeYPEyS/U6eFguN9GwPCgkWFrVRpIcb+BQlo0RhHWmQV0apDmWDTtcYYR//a2h6rQZMwOfRQ3TOMUSYpyFa+VKRsxUZckxx7D752fIoWcWjc7VzdOtJeBb8jIq5mG1hx3gRReFRIkkt33eRwR1BLCV3rskEeajOH3jyap1q6Ii+M15UbrL+2ogKhW/D5Zih7mh+upFI4H/ewn8+9tVEwMiYqn3WxC5i8eZjoNR/lLqLOpPmyOKeYPo50c0u6rkf0sASBmk9SNFhCuDQalWYmx9/ASofj0Z9ppQyDSq6B8YRkN0oSelpmEeNapiDc0Nefhabf+bz4Ub1S8y/88Z7TACCtlcp+ZP62DIBjd6kcEn/yGasZNFgG5T2fsZGbJUynTS2GXPlu6ibarR52UskXp563P4p/1O"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2477,6 +2530,12 @@ ln salary skew 1.48 Shapiro p 0.0</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

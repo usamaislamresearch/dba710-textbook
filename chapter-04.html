@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -464,6 +471,15 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="the-logic-of-hypothesis-testing" class="level2">
 <h2 class="anchored" data-anchor-id="the-logic-of-hypothesis-testing">4.1 The logic of hypothesis testing</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Is that student cheating?</span></p>
+<p>You’re watching over an exam. One student keeps glancing at the next desk. Cheating? You can be wrong in two ways: accuse an innocent student (a <strong>Type I error</strong>), or let a cheater go (a <strong>Type II error</strong>).</p>
+<p>So you start like a judge: innocent until the evidence says otherwise. That’s the <strong>null hypothesis</strong>. Then you ask, “If this student were innocent, how often would I see this much looking around?” If the answer is 3 times in 100 (<strong>p = .03</strong>), that’s suspicious. If it’s 25 in 100 (<strong>p = .25</strong>), well, the fan is broken and everyone is looking around.</p>
+<p>Even p = .03 doesn’t mean a 97% chance of cheating. It means “surprising, if innocent”. Before anyone is punished, you’d want real evidence.</p>
+<p><span class="story-point">A p-value measures how strange the data would be in an innocent world. It never tells you who’s guilty.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Any sample is noisy. If you surveyed a different 400 employees you would get slightly different numbers, so a difference you see might be real or might be luck. A <strong>significance test</strong> asks one question: <em>if there were truly no effect, how surprising would data like ours be?</em></p>
@@ -477,6 +493,14 @@ window.Quarto = {
 </ol>
 <p><strong>Why it matters for managers.</strong> Decisions cost money. A test stops you from launching a retention program because of a pattern that was just noise, and the effect size and confidence interval tell you whether a real pattern is big enough to act on. That is why this book always reports three things together: <strong>the test result, the effect size and the confidence interval.</strong></p>
 <p>A <strong>two-tailed</strong> test looks for a difference in either direction; a <strong>one-tailed</strong> test looks in one direction only. Use one-tailed tests only when the other direction truly does not matter and the direction was stated before seeing the data.</p>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The metal detector and the treasure</span></p>
+<p><em>Beep!</em> Your metal detector has found something. A chest of gold, or a rusty bottle cap? The beep is the same.</p>
+<p>A small p-value is the beep: something is probably down there. The <strong>effect size</strong> is what you find when you dig. A company tests an app on 20,000 workers, and the time per task drops from 10.00 to 9.97 minutes, p &lt; .001. Loud beep. Then you do the arithmetic: 1.8 seconds.</p>
+<p><span class="story-point">The p-value tells you to start digging. The effect size tells you whether it was worth it.</span></p>
+</div>
+<!-- /story -->
 </section>
 <section id="b.-examples-the-null-and-alternative-hypotheses-in-business" class="level3">
 <h3 class="anchored" data-anchor-id="b.-examples-the-null-and-alternative-hypotheses-in-business">B. Examples: the null and alternative hypotheses in business</h3>
@@ -694,6 +718,14 @@ TtestResult(statistic=np.float64(-2.9655813413849743), pvalue=np.float64(0.00169
 </section>
 <section id="correlation-do-two-variables-move-together" class="level2">
 <h2 class="anchored" data-anchor-id="correlation-do-two-variables-move-together">4.2 Correlation: do two variables move together?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">How many meetings are too many?</span></p>
+<p>A team with no meetings is chaos: two people fix the same bug and nobody fixes the other one. A team with thirty meetings a week is chaos too, only better documented. The best teams sit somewhere in the middle.</p>
+<p>Rafi computes the correlation between meeting hours and performance and gets nearly zero. “Meetings don’t matter!” Then he draws the scatter plot and sees a perfect hill. Pearson’s r looks for a straight line, and there wasn’t one.</p>
+<p><span class="story-point">Draw the picture before you trust the number. A zero can hide a mountain.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p><strong>Covariance</strong> measures whether two variables rise and fall together: when a case is above average on one, is it also above average on the other? Its size depends on the units (dollars vs thousands of dollars), so it is hard to read on its own. <strong>Pearson’s r</strong> fixes that by dividing the covariance by both standard deviations:</p>
@@ -1081,6 +1113,14 @@ manager_rating                0.09                0.60  ...    0.08            1
 </section>
 <section id="the-χ²-test-of-association-are-two-categories-related" class="level2">
 <h2 class="anchored" data-anchor-id="the-χ²-test-of-association-are-two-categories-related">4.3 The χ² test of association: are two categories related?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Do people who pay later send more back?</span></p>
+<p>An online shop looks at 3,000 orders. Of the customers who paid by card, 8% returned something. Of those who chose <em>buy now, pay later</em>, 15% did. Is that a pattern, or just the luck of the month?</p>
+<p>The <strong>chi-square test</strong> imagines a world in which payment and returns have nothing to do with each other, works out how many returns each group <em>should</em> have had, and compares that with what really happened. The bigger the mismatch, the harder it is to blame luck.</p>
+<p><span class="story-point">Compare what you got with what you’d expect if nothing were going on.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>When both variables are categories (department, work arrangement, stayed or left), you can’t compute a mean or a correlation. Instead you build a <strong>contingency table</strong> (a cross-tab) of counts and ask: <em>are the counts in each cell different from what we would expect if the two variables were unrelated?</em></p>
@@ -1389,6 +1429,14 @@ Remote         10.9    45.1
 </section>
 <section id="tests-for-proportions-one-rate-expected-shares-and-two-rates" class="level2">
 <h2 class="anchored" data-anchor-id="tests-for-proportions-one-rate-expected-shares-and-two-rates">4.4 Tests for proportions: one rate, expected shares and two rates</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">“Cuts lost parcels by 50%!”</span></p>
+<p>A salesperson presents a tracking system that <em>cuts lost parcels in half</em>. Impressive! Then the operations manager asks a small question: “From what to what?” From 2 in 10,000 to 1 in 10,000.</p>
+<p>For this company, that’s one parcel a month. The system costs $4,000 a month. It’s a very well-guarded parcel.</p>
+<p><span class="story-point">Whenever you hear a percentage, ask: “Percent of what?”</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>Many business questions are about <strong>shares</strong>, not averages: the share of employees who leave, of orders returned, of complaints by channel. Three tests cover them.</p>
@@ -1750,6 +1798,14 @@ relative risk 1.012121212121212</code></pre>
 </section>
 <section id="t-tests-and-their-rank-based-twins-comparing-means" class="level2">
 <h2 class="anchored" data-anchor-id="t-tests-and-their-rank-based-twins-comparing-means">4.5 t-tests and their rank-based twins: comparing means</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Two checkouts, one important question</span></p>
+<p>A web shop tests two checkout pages. <em>Version one:</em> 50 customers use the old page and 50 <em>different</em> customers use the new one. <em>Version two:</em> the <em>same</em> 50 customers try both.</p>
+<p>The numbers in the file can look alike, but these are two different studies. In the first, one group might simply have faster typists. In the second, every slow typist is slow on both pages, so typing speed cancels out. First case: independent samples. Second case: paired.</p>
+<p><span class="story-point">Before you ask “which test?”, ask “are these the same people?”</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p>A t-test asks whether a difference in means is larger than the noise would produce. Every t statistic is <strong>signal over noise</strong>: the difference divided by its standard error.</p>
@@ -2164,6 +2220,14 @@ Wilcoxon  3590.5   two-sided  1.466976e-09  0.528342  0.571625
 </section>
 <section id="mcnemars-test-did-the-same-people-change-a-yesno-answer" class="level2">
 <h2 class="anchored" data-anchor-id="mcnemars-test-did-the-same-people-change-a-yesno-answer">4.6 McNemar’s test: did the same people change a yes/no answer?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The people who changed their minds</span></p>
+<p>Before a campaign, 40 of 100 people would recommend your company. Afterward, 50 would. “Ten people changed their minds,” says the report.</p>
+<p>Really? Perhaps 10 switched to yes. Or perhaps 30 switched to yes and 20 went the other way, which is a very different story: your campaign delights some people and annoys others. The total can’t tell you. Only the switchers can, and McNemar’s test looks at nobody else.</p>
+<p><span class="story-point">If you want to know about change, talk to the people who changed.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-5" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-5">A. Theory: what it is and why it matters</h3>
 <p>When the <strong>same people</strong> give a yes/no answer twice (before and after a change), the two answers are paired, so the χ² test of 4.3 is wrong: it treats them as two separate groups. <strong>McNemar’s test</strong> is the paired version. It ignores the people who gave the same answer both times and looks only at those who <strong>switched</strong>: did more people move from “no” to “yes” than from “yes” to “no”?</p>
@@ -2514,7 +2578,13 @@ statistic   12.755102040816327</code></pre>
 <li>In 4.3 work arrangement was not related to turnover (p = .86). What would you tell a manager who concludes “remote work has no effect on retention”?</li>
 <li>Why is Welch’s t-test the safer default for two groups?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="L0Z+VJ1ZYC/diOY7Kwu01g==" data-iv="ntIj7D3tTM7LddQO" data-answers="I0F7Nb3xzXFitZ26zpJNAx7dCRCV4NNswHtyOKuIZCIAYxsJb3PuTfgJw3jiXwWCHhehA82GfZffEC+LJbn8B5YBYYjVx5VH7s5BWXX6Df1zgsUvBdRE76RBUTuDfpouFTxHnwD6hZ7WmH6mQ1qB246TKS6srQ8n/kXTbfWLOFOgIJsCA6VhJO5PONsdFT6qgJDgZJnsgqZ75m6jVeB6XXVA1fX3TgZeySUY4TfVk8OFg+YgAahklS7+wQNFebcr0r3ol+VRoBNMOOY1LaLWsvkHGBC41QbweCtmFD3/jGMBlACIbHg+OxDCyCVYlNb8QJ8iH0poiIbzAo7ZHJXAKl1J8dtex3ITyOhHajlKKHYu2kPnGt6QLJ8p4nVjb7l/s2d5F/9yKWE3PgN7d0h9WIBrqnzUSdM2NH41rh6w7sqQ14EFZckdfPkDqSCDmYnkDgjXsPfaGHXZxQqNRJ9rX6bLwBqRY7sZEtase6EpUmw2GqbXh48YN8V1NaXsLUCaSfwX/q0T8vPEFP6RA14qOQS09QosRSy9KGb9AuwP/ut3YkjPtzlhTwR0q/CX4tsYYKwQqcXDeFTyeiUZc4QJweyZHfZ1GBGCSlIW36aAQWKmVQUrwrCVgJ/EpdZGCrSID5QgFLS9yD7eNNjJVukE5gBRGl34nQ/DqJBCo1nf7eSuVEPxtv+OvHpAgkugBQv7Z9pL9MgLljFhraeB+YI4Lgp0OIIOz4MXY3nkcVOO9hglEq6XXMLtgbrwP6dKOX5NBYhRKrJgedtxA1p4SAG++NCdsf3GUl8HjfFYoO+DrhoC7OT7Lgl7lmSYo/rWxYUq6+idjZXeDwRPHTGNPq5W8zz3Ee1+cYPd/X6bRQa86vTzDvvV41kUmWJLj81xns75lS2Uso+5g4qPpKYwxfitvi8g1j/dXyoMznb7m0w1DLtECvM3SlVPMoXnOwzNiNgNXXJV4/3GmYNfGIPKfdHjaEQuvL920dJCcX/j0KKWiw3eA6HyQI3fHng0ndC3MxGm+96HdTTxXIQPZNUUXVGKnVBeju4JIXh9g7Qnj2dkyJvrRv5Af8a8soN4IwtlyBiNtfWb/kSfnIJNu/cePqR/5tT+ufNouEHVX6AmHkYzTUd3eGpcfcoFBoLF5e3T2NRXqkFQV0ZIufbawquYnGOwO+Mcbe/zQ+UxqEjmV1+xlvLzDnvXpZ2ApsdEZHHH37KaaMFsFtUga35mZONS"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? Two branches, two verdicts</span></p>
+<p>A company tests the same training in two branches. In the first, p = .02. In the second, p = .22. The regional manager concludes, “It works in the first branch and doesn’t work in the second.” Do you agree?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="ixtbICn40DGDJf7kI6f87g==" data-iv="XOOBowdZ14XkzhbG" data-answers="hk0XRryFxovfERWjWnGc7Xp8Pp4XqzXtdm+8b6BsIt8yKC5l3dqW7yfcjWYnQBF0VYxAqpBpqrroKUyagdu0U6IUw8Zn5xpe2Ib1WzhZnpAJjQmOmqNIAWozEqjENb68PWGJfrUCxuK/hzIGJS0XsnrHIkZa8ejr1eFuPjab/2e65a/EVqUMrLikWv1IuMs/hXfKY+N/cUq0Yk0+dJkqP/7UdXQzn1bNFe1bVIcHhZfk9OXMn2pCLUgzKCyIHnrGsUi/1ADDbMdmvvFCYOzPqPf5lsalGxCDyCdmpDY7RqiR2chFJSJeHv7cKeJXx5h3xQEwMrHuUDhYYqGwcA+DEMj1MI2XoxJBSRabpRYUGjzUhCw5wKuTKUa6xyvRWaTDqNYhanoeCbYGNsr1FXYH9dpLhvU1rkdIRsF1woDZcCyX44qHavGEFdeSuV4ZcY7iIA7XtTsA2SMd4AyVUNh78ip2adsKB7cZ/ql3pK3jj1lhTUMMFBm/tDcfzrwNslNQsyOjfO9aFxNbS5HJSQMS3lTb3X0RWi4AhE97wqicIMJ+R79shebeeVvpJR6cWttR05BbqRDS4dOkm84ncfV+wv/RY/Om/qhrVyyJKACFyK07WSqzzDlWsNNcR8EdhtGPwIL89Iv1tj/rWddZsMCdB759gtxil2unYBfdOIZ59srCIbxmUAhMCpBo2XyzRdMk5QfOZz5AT6U4OOPZdhGInYAB8mxHNilrnUSdrJtTTyuKF8cxxiLrJL0UCQLpqASYd3TzrmVtp8zpdaN+ACVDGAgzfKK1ue2VfahyFSERVhkewtdr7t+V3SRw6FcuhoDxsBjVbPQ6seyZiAgkjVbjvpaDrSFUYHakUhILD2iEPPQLl0YIpbps+UtOKeVpgJ4BMopMLUDFZgW7q2BLPZcm0zS9Kl0pT7N4yXbGbGZqsnBDOySrg0WaTkUio1/abLKiE6FMhLDQfgR2p+r/WAVZNkR/AQZ0yuRNqHDQ9TlJQsrQ9G0MQQ9jnxxjLuj2rSbzzIm3qVtG/qbZswPWHoc/jgPZ3l4yjUt9S0BHmhlf4mGr65WDPajLGqwStSzMMnroKNmfuZg5V9XvbYcisFx55h1/mi+zbOShFbFOFbohMw8mfZuHegzfxAB+2LJKuwM7UC8yLNi0G5pPFEoxKdOIJU+yrjCas6ggugKUps7IJe94ARh55my9bTb7/JEwybjVnQVUyntJiHCV/fuvtnf5CWT0/xziovGq5zeoIPdChbfiMqZkc5qg2sfHrHd4187cIpcQz8GjCvBVGAkdv+wenczbxeHuY+iTqaR9bZNVdEpaSiZZSgBbvypeLrbFwTELyOPH0dVOE0tCLqADYbPQx+XLiZA9gejc3DkPJRnpYUtI++MevWJyC1Fb2McMoAHIIbKubA/OHXKql9UWuWT3eHkIpl7mFb1PEKI7dJJ29oFkHVq+Ba0OWjxkcihs3SzwSjtPI4VKh/Z0BU5Q8DhAzbtlZPd1HSB8Yqyuk5qPIWVSEBWD7o8pFqqbTabZqpwvGFSU+Aczrq5RXaQ6Ez2EmaKIgmU5k7kyN+OGBALSl1wcj+fOp5M6rqPxO9PICpBjy/itysu31qkGQXJz0jZhFY1jArnNOj0PXbDpni4Xqw5YwTWxeuFb8Vb8l4/BeFWpUNnPQXS9Tn7y/9iXwKOK7gpYMFvz6G23b3w9rArshsUd0N6iXLKHLIBhIjZKmU6vlQx+GFZE4P5G9GtzbZbOshXjunpOhHhXitqlTJs2xuyyVc4KQzcT7EHBnL55GhQmxaLp5MYbte/t9zZlauLSYKFxiSwRxeItSQkdeOKyS+68uT1H+EBnWMVa6ahTPjIcWgyN6g=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -3029,6 +3099,12 @@ statistic   12.755102040816327</code></pre>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

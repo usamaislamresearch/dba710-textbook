@@ -1,0 +1,75 @@
+/* Professor Usama chat */
+.pu-open { position: fixed; right: 1rem; bottom: 1rem; z-index: 1040; border: 0; border-radius: 999px; padding: .65rem 1.1rem; background: #1a365d; color: #fff; font-weight: 600; box-shadow: 0 2px 10px rgba(0,0,0,.25); }
+.pu-open:hover { background: #2c5f8a; }
+.pu-panel { position: fixed; right: 1rem; bottom: 1rem; z-index: 1050; width: min(420px, calc(100vw - 2rem)); height: min(640px, calc(100dvh - 2rem)); box-shadow: 0 6px 30px rgba(0,0,0,.28); }
+#professor-usama { height: min(640px, 80dvh); margin: 1rem 0 2rem; }
+.pu-chat { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #c6d0da; border-radius: 10px; background: #fff; color: #222; font-size: .95rem; }
+.pu-chat [hidden], .pu-chat[hidden], .pu-open[hidden] { display: none !important; }
+.pu-head { display: flex; align-items: center; gap: .25rem; padding: .55rem .5rem .55rem .9rem; background: #1a365d; color: #fff; }
+.pu-who { flex: 1; min-width: 0; line-height: 1.25; }
+.pu-status { display: block; font-size: .78rem; opacity: .85; }
+.pu-link { border: 0; border-radius: 6px; background: transparent; color: #fff; padding: .35rem .5rem; font-size: .85rem; white-space: nowrap; }
+.pu-link:hover { background: rgba(255,255,255,.16); }
+.pu-close { font-size: 1.35rem; line-height: 1; }
+.pu-view { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.pu-log { flex: 1; min-height: 0; overflow-y: auto; padding: .9rem; background: #f7f9fb; }
+.pu-msg { width: fit-content; max-width: 92%; margin: 0 0 .7rem; padding: .6rem .8rem; border-radius: 10px; overflow-wrap: anywhere; }
+.pu-bot { background: #fff; border: 1px solid #dde4ea; }
+.pu-user { margin-left: auto; background: #2c5f8a; color: #fff; white-space: pre-wrap; }
+.pu-msg p, .pu-msg ul, .pu-msg ol, .pu-msg pre, .pu-table { margin: 0 0 .55rem; }
+.pu-msg > :last-child { margin-bottom: 0; }
+.pu-msg ul, .pu-msg ol { padding-left: 1.2rem; }
+.pu-msg pre { padding: .5rem; overflow-x: auto; background: #f1f4f7; border-radius: 6px; }
+.pu-table { overflow-x: auto; }
+.pu-table th, .pu-table td { padding: .25rem .5rem; border: 1px solid #dde4ea; text-align: left; }
+.pu-choices { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0 0 .9rem; }
+.pu-note { flex-basis: 100%; font-size: .85rem; }
+.pu-copy { width: 100%; height: 6rem; }
+.pu-btn { border: 1px solid #2c5f8a; border-radius: 8px; background: #fff; color: #1a365d; padding: .35rem .7rem; font-size: .88rem; }
+.pu-btn:hover { background: #e8f0f7; }
+.pu-main, .pu-send { background: #1a365d; color: #fff; }
+.pu-main:hover, .pu-send:hover { background: #2c5f8a; color: #fff; }
+.pu-form { display: flex; align-items: flex-end; gap: .5rem; padding: .6rem .7rem .3rem; border-top: 1px solid #dde4ea; }
+.pu-form textarea { flex: 1; min-width: 0; resize: none; max-height: 120px; }
+.pu-form textarea, .pu-field input { padding: .45rem .6rem; border: 1px solid #8a9aab; border-radius: 8px; background: #fff; color: #222; font: inherit; }
+.pu-send { border: 0; border-radius: 8px; padding: .5rem .95rem; font-weight: 600; }
+.pu-fine { margin: 0; padding: 0 .8rem .55rem; font-size: .76rem; color: #55616d; }
+.pu-settings { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
+.pu-settings h4 { margin: 0 0 .7rem; font-size: 1.05rem; }
+.pu-settings p { margin: 0 0 .8rem; font-size: .9rem; }
+.pu-field { display: block; margin: 0 0 .8rem; }
+.pu-field > span { display: block; margin-bottom: .2rem; font-weight: 600; }
+.pu-field input { width: 100%; }
+.pu-field small, .pu-row small { color: #55616d; }
+.pu-check { display: flex; gap: .5rem; align-items: flex-start; margin: 0 0 .6rem; font-size: .9rem; }
+.pu-check input { margin-top: .25rem; flex: none; }
+.pu-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0 0 .8rem; }
+.pu-chat :focus-visible, .pu-open:focus-visible { outline: 3px solid #e0a100; outline-offset: 1px; }
+
+@media (max-width: 480px) { .pu-panel { right: 0; bottom: 0; width: 100vw; height: 100dvh; border-radius: 0; } }
+@media print { .pu-open, .pu-panel, #professor-usama  { display: none !important; } }
+
+/* the FAQ */
+.pu-faq input { width: 100%; margin: 0 0 .8rem; padding: .45rem .6rem; border: 1px solid #8a9aab; border-radius: 8px; background: #fff; color: #222; font: inherit; }
+.pu-faq details { margin: 0 0 .5rem; border: 1px solid #dde4ea; border-radius: 8px; background: #f7f9fb; }
+.pu-faq summary { padding: .5rem .75rem; font-weight: 600; color: #1a365d; cursor: pointer; }
+.pu-faq summary small { font-weight: 400; color: #55616d; }
+.pu-faq ul { margin: 0; padding: 0 .4rem .4rem; list-style: none; }
+.pu-question { display: block; width: 100%; padding: .4rem .5rem; border: 0; border-radius: 6px; background: transparent; color: #1f5a8a; text-align: left; }
+.pu-question:hover { background: #e8f0f7; text-decoration: underline; }
+.pu-faq > .pu-btn { margin-top: .4rem; }
+
+/* Ask the professor */
+.pu-text { padding: 0; border: 0; background: none; color: #1f5a8a; font: inherit; text-decoration: underline; }
+.pu-unhappy { margin: 0 0 .7rem; font-size: .85rem; color: #55616d; }
+.pu-settings .pu-lost { margin: .9rem 0 .4rem; font-weight: 600; }
+.pu-contact textarea { width: 100%; padding: .45rem .6rem; border: 1px solid #8a9aab; border-radius: 8px; background: #fff; color: #222; font: inherit; resize: vertical; }
+.pu-contact .pu-note:empty { display: none; }
+
+/* the two ways to ask: the chatbot, or the professor by email */
+.pu-tabs { display: flex; border-bottom: 1px solid #c6d0da; background: #e8eef4; }
+.pu-tab { flex: 1; min-width: 0; padding: .5rem .5rem .4rem; border: 0; border-bottom: 3px solid transparent; background: transparent; color: #3b4a5a; line-height: 1.25; }
+.pu-tab span { display: block; font-size: .76rem; }
+.pu-tab:hover { background: #f3f7fb; }
+.pu-tab[aria-pressed="true"] { border-bottom-color: #d9822b; background: #fff; color: #1a365d; }
+.pu-chat .pu-tab:focus-visible { outline-offset: -3px; }

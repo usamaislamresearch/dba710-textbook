@@ -72,7 +72,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./chapter-01.html" rel="next">
-<link href="./index.html" rel="prev">
+<link href="./professor-usama.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -472,6 +479,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="profiling-what-is-wrong-with-this-file" class="level2">
 <h2 class="anchored" data-anchor-id="profiling-what-is-wrong-with-this-file">0.1 Profiling: what is wrong with this file?</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The chef who never looked in the fridge</span></p>
+<p>A famous chef arrives, sharpens the knives and lights the stove. Then someone hands over a box of ingredients nobody has checked: milk from last month, sugar in the salt jar, an egg that’s really a ping-pong ball. No recipe can save that dinner.</p>
+<p>Your analysis is the recipe. The data file is the box. Before you cook anything, open the lid and take a good look.</p>
+<p><span class="story-point">Statistical software never sends a dish back to the kitchen. It serves whatever you give it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p><strong>Data profiling</strong> means looking at every column before analyzing anything: its type, its distinct values, its range and its missing values. Common flaws:</p>
@@ -846,6 +861,14 @@ Name: count, dtype: int64
 </section>
 <section id="duplicates" class="level2">
 <h2 class="anchored" data-anchor-id="duplicates">0.2 Duplicates</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Same amount, same day. Same invoice?</span></p>
+<p>Rafi finds two invoices for $1,200, both dated Monday. “A duplicate,” he says, and reaches for the Delete key. His supervisor stops him. “Look at the invoice numbers.” They’re different. The customer simply bought the same thing twice.</p>
+<p>A minute later he finds two survey forms with the same student ID, sent forty seconds apart, with identical answers. <em>That</em> is somebody who clicked Submit twice.</p>
+<p><span class="story-point">Looking alike doesn’t make two rows duplicates. The ID and the time stamp tell you.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>A <strong>duplicate</strong> is the same record entered more than once. <strong>Exact duplicates</strong> match in every column, usually from a double export or a re-submitted form. <strong>Near duplicates</strong> are the same entity with small differences (“Jon Smith” and “John Smith” at the same address) and need judgment. Use a <strong>key</strong> (an ID that should be unique, such as <code>order_id</code>) to detect them: if a key appears twice, investigate before deleting. Keep the first copy of exact duplicates; for near duplicates, decide which version is correct and log the decision.</p>
@@ -1089,6 +1112,14 @@ Name: count, dtype: int64
 </section>
 <section id="text-and-categories" class="level2">
 <h2 class="anchored" data-anchor-id="text-and-categories">0.3 Text and categories</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">One city, four names</span></p>
+<p>Your report says customers come from New York, NYC, New York City and new york. The software proudly shows four markets, each of them small. The marketing director asks why “NYC” is doing so badly.</p>
+<p>To you it’s one city. To the computer, a capital letter or a stray space makes a whole new place. And one more trap: “New York” might also mean the state.</p>
+<p><span class="story-point">The computer compares letters. Knowing what they mean is your job.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>Category columns (state, channel, department, product) must use <strong>one spelling per category</strong>. The fixes, in order:</p>
@@ -1373,6 +1404,14 @@ Name: count, dtype: int64</code></pre>
 </section>
 <section id="numbers-and-dates-stored-as-text" class="level2">
 <h2 class="anchored" data-anchor-id="numbers-and-dates-stored-as-text">0.4 Numbers and dates stored as text</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">How long is 25 years and 3 months?</span></p>
+<p>A survey asks, “How long have you lived in this city?” Someone writes <em>25 years 3 months</em>. Rafi types <code>25.3</code>. Looks fine, right?</p>
+<p>It isn’t. A year has 12 months, not 10, so 3 months is a quarter of a year: <strong>25.25</strong>. The same trap waits in a height of 5 feet 2 inches, which is 5.17 feet, not 5.2. And a call of 1 hour 30 minutes is 1.5 hours, not 1.30.</p>
+<p><span class="story-point">Pick one unit, write it down, and convert everything to it before you calculate.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>A column is only numeric if <strong>every</strong> value is a number. One “$” or “USD” turns the whole column into text. Fix by:</p>
@@ -1646,6 +1685,14 @@ std                           NaN   66.486726    0.070841   28.409303</code></pr
 </section>
 <section id="missing-codes-impossible-values-and-validation-rules" class="level2">
 <h2 class="anchored" data-anchor-id="missing-codes-impossible-values-and-validation-rules">0.5 Missing codes, impossible values and validation rules</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Nothing, zero, and “I’d rather not say”</span></p>
+<p>Four people are asked about their extra income. They say $0, $500 and $1,000, and one leaves it blank. What’s the average?</p>
+<p>Skip the blank and it’s <strong>$500</strong>. Treat the blank as zero and it’s <strong>$375</strong>. Treat it as the old missing-value code 99 and it’s <strong>$399.75</strong>. Same four people, three different answers, and the software won’t say a word about it.</p>
+<p><span class="story-point">Zero is an answer. A blank is the absence of one. Never let them mix.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p><strong>Missing-value codes</strong> are placeholders that mean “no answer”: blank, “N/A”, “-”, “unknown”, 999, −99. Declare them all as missing, so they are not averaged or counted as categories.</p>
@@ -1962,6 +2009,14 @@ Name: count, dtype: int64
 </section>
 <section id="choosing-a-cleaning-tool-and-keeping-a-log" class="level2">
 <h2 class="anchored" data-anchor-id="choosing-a-cleaning-tool-and-keeping-a-log">0.6 Choosing a cleaning tool and keeping a log</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">“What did you do to my data?”</span></p>
+<p>Six months after the project, an auditor calls. “Your file has 392 rows. The original has 400. Where did eight people go?” Rafi remembers deleting <em>something</em>, for a very good reason. He just can’t remember what, or why.</p>
+<p>His colleague Nadia gets the same call. She opens a one-page log: what she changed, the old value, the new value and the reason. The call lasts four minutes.</p>
+<p><span class="story-point">A cleaning log is a letter to the most forgetful person on the project: you, in six months.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-5" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-5">A. Theory: what it is and why it matters</h3>
 <table class="caption-top table">
@@ -2276,7 +2331,13 @@ Rating: missing codes and 2 impossible values set to missing (32 missing)</code>
 <li>Why is Power Query better than Find &amp; Replace for a monthly export?</li>
 <li>What belongs in a cleaning log?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="Dqw7fr5nXZVTXI7VEUW+UA==" data-iv="gSECbg70Pun1REjH" data-answers="EYTfS0S6uxpeV2tAfA/tmLeq5OhQpbKhMTaxclxlK7l7X5v/4UXINW8ZNGkqT7zrwquvLVNdx1Q/UtbJKjuqgIhcPf8/4O3DxzIzuXCeVV29Lvo0LAtWpzm8XGnMTZ4vUmcgKTh/rlD5E5OyB2xV6EcsvFkmh0fR/nb2hyXuPf+V+lBPBe8IsnCuay/XnnAXWdIccJL7j0KJUqRNJcGB14Gsc4MiPWHJRkDpqsgcIHa2b3Y+0J7GaCyK1gUvJyDh3IJABbbb+KtQqGYKGDqStnEFbwhfaXg8iMhhszGyUvLPpsS4eYExGKpYi6KL2BYxvh0pJqVG8Md7CjBJUIJvW2GpCpz0DJ0mzqoQUuZ3OA3db9jNWQ7AH/Dk40zPwPglBr+f+VvtwHfW5YKOn4P2iyCAqF0DGFPAicWZMpPSUDHU7X2pf1vxMq3NTwDk5b/tmYW/0xe6aiv3D1z4zcRk7PXANUvYhvuYuW/VyfEFap/ec2IOOeCFrfEuNEjEUbxhlJ4ylJJ94Evx7ucRu7CzPB2LZ1c05Ti5OuWsfh5SJ3ZLaRJxWedvzngKbvgSTSQltZGoVB28Aejq3j6mhwh32LZqSvBX80E369dq3Sd4wJHwjUHpfJUySmMp8k8y51wYSNrU9dmZ3oFawYTrDPqdtNKY/XcMSFSO71uG2hK60vfdt10ovNeSVzkIsVvgZxbnMzQjjlkhwmyA80AkD8yQBEHOPpn550YBhQczYvVLyaMij1TCTKEwKQ=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The $50,000 coffee order</span></p>
+<p>You’re cleaning a café’s sales file. Almost every order is between $5 and $50. One is $50,000. Your colleague says, “Obviously a typo. Make it $50.00 and let’s go home.” What do you do?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="jH2B6KJhgSHzbB8EjGo+RA==" data-iv="Hixb/SLC4LASzYd8" data-answers="WeC6mSNpcFuDurZbaiKnsWT59UtK/z5MvwyjIsYUPEdW6SzkD/XkEX6GhJqx580QtzjV86xnxl9CTo1+8zUjhFVivc4zx1cfzJGr//4di6krRVxqS2DZmIw56foVXyTAuHtE5twP4As6kvIKT33qxXenO4RZtubEc+upFFwgkhpPCbvTOiJv5sUlfxfwNKVZ8901AYWsllgl+Spulte5gmRCdjGPwU+yOuUm6FAW8y52EuJdmsgIkC0SVzGvHuHr8J0aZx6EeIGeSw9fV+34JGdFTgy5tuKUUSksXnz1+Hcx3cIkNxmsDBYqigMgUV1yGLqs1XztPalPVcsn1+1VEGfP0YV6kKY6smWVvy+1uobMb22k/TtPYlUCgX9CYNcSydxx+XPC9eMAowMs92Mah8JHGAKBqpQXYrf64r4d9AKE2kWyzjjveNQC9y2j7YVpHS0OmuhfD6Fv3C3Ws65+/800INFDEkuw/pv1/HK2YKlcxsJ6wsQxm1ocZIyId0z0JoL1UkwcmbSH1bl7XnBuN0LygkJ+CUuyMFPUil6FAKgfa5R6+QF6TuH2gwiVfsVhH5MKWYFz9Q6csp6fOA4UpRtHCjK7G0HhCrscCNbHmxRfXg4GNbS3P9N71m/IuA2ARGFgV3Lu9L5IuGxO60Iv1CJkoPefZcpPpRixoBvlpNouHlPcLAwkiuvFQcKOWALj+1r+EUk96CAWBo4aHyZS0LDLiT1CRm5M/Qi1NsIRt+KWYdyRNX6Wl+H2JqZmxPiImtd/WRBCBsG9UlnLxDgGawqcP+iM3mQTf7gECwWj2ybnnbwlZ+wbHdavi5YvKPD90SSYvgaV3ZLxOr3KuX46gcEz6H933NXTu2SIhDE84HW3RP1s8gTfYlZ5cH1v6vsWO1J39bIzQbJkoJPzN8q525OIEi7jYrLAiV9RpLjl0ITByLe8l8oUsU0nUhwFmvx0CVNgtHLxQ4LhGaA7Gmsy4TKeC13h9AimQE/w9HeutcRz9KRJXfOvnJ9ucFfI2RYaWtrUqXug4mgtdHlFYz5osgjXhoqVegfEMWwn9opCIVimYd2r9f/3vklUKocL+vG4ArjMuvgXNQCt+83roh2fmkZg3a5AjswTegT4d903JOcUTyzJtTT1uS1RLeOMJB7OXWinP9d3JayTZFWvSFXb22fToxL34qeChBzht+nn3tew5FX3vKIe/Tg2OyB6Uza7cXJip5WsWhG1Bxi/anoa47+Dlo10+Gr33xko1c055xINU3m4q1GBpCEhKdAH+wmk++SfCgiPdIK2w21Snlz6CGRoR1se1WNSCPuwpzYd/I/ikeZzozZCUNy4Oi//7Wmma3PiC5c="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2765,8 +2826,8 @@ Rating: missing codes and 2 impossible values set to missing (32 missing)</code>
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="Welcome">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Welcome</span>
+      <a href="./professor-usama.html" class="pagination-link" aria-label="Ask Professor Usama a Stat Question">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Ask Professor Usama a Stat Question</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -2791,6 +2852,12 @@ Rating: missing codes and 2 impossible values set to missing (32 missing)</code>
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

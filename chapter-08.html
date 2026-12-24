@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -446,6 +453,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="one-model-many-names" class="level2">
 <h2 class="anchored" data-anchor-id="one-model-many-names">8.1 One model, many names</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">It was pizza dough all along</span></p>
+<p>You learn to make pizza. Then focaccia. Then breadsticks. After a while you notice that it’s the same dough, just shaped differently.</p>
+<p>The t-test, ANOVA, correlation and regression are like that. All of them say <em>outcome = the part we can explain + the part we can’t</em>. You haven’t been learning four recipes. You’ve been learning to handle one dough.</p>
+<p><span class="story-point">Learn the dough, and every new test on the menu looks familiar.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>Nearly every test so far fits one equation:</p>
@@ -785,6 +800,14 @@ C(promoted)[T.1]     0.1449      0.145      0.998      0.319      -0.140       0
 </section>
 <section id="ancova-comparing-groups-fairly" class="level2">
 <h2 class="anchored" data-anchor-id="ancova-comparing-groups-fairly">8.2 ANCOVA: comparing groups fairly</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">She won the race. She also started 20 meters ahead.</span></p>
+<p>Two runners reach the finish line. Maya is first. Impressive, until you learn that she started 20 meters in front. Who is the <em>faster</em> runner? You can’t tell from the finish alone.</p>
+<p>Compare two departments’ salaries and you may be doing the same thing. If one team has eight more years of experience, it had a head start. <strong>ANCOVA</strong> lines everyone up at the same starting point, on paper, and then compares.</p>
+<p><span class="story-point">Before you congratulate the winner, check the starting line.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>Groups often differ on more than the grouping variable. If Finance pays more but Finance staff also have longer tenure, a raw comparison mixes the two. <strong>ANCOVA</strong> (analysis of covariance) compares group means <strong>adjusted</strong> for a numeric <strong>covariate</strong>: it asks how the groups would compare if everyone had the same covariate value. The adjusted means are called <strong>estimated marginal means</strong>.</p>
@@ -1108,6 +1131,14 @@ Residual                         5.220383e+10  ...            NaN
 </section>
 <section id="beyond-the-normal-outcome-the-generalized-linear-model" class="level2">
 <h2 class="anchored" data-anchor-id="beyond-the-normal-outcome-the-generalized-linear-model">8.3 Beyond the normal outcome: the generalized linear model</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">The forecast of minus two complaints</span></p>
+<p>Rafi builds a model that predicts how many complaints each store will get next week. It works well until he comes to the best store in the chain. The prediction: <em>minus two complaints</em>. Presumably two customers will call to apologize.</p>
+<p>A straight line doesn’t know that counts stop at zero, or that a chance can’t pass 100%. You have to tell it, by choosing a model that fits the kind of outcome you have.</p>
+<p><span class="story-point">When a model predicts the impossible, don’t laugh at the data. Change the model.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p>The linear model assumes a numeric outcome with roughly normal errors. Many business outcomes are not like that: <strong>yes/no</strong> outcomes (left or stayed, bought or not) and <strong>counts</strong> (returns per week, complaints per month). The <strong>generalized linear model</strong> keeps the same right-hand side (b₀ + b₁X …) but connects it to the outcome through a <strong>link function</strong> and an appropriate error distribution:</p>
@@ -1454,7 +1485,13 @@ C(promotion)[T.1]  1.416098  1.339534  1.497037
 <li>An odds ratio for “manager rating” predicting promotion is 1.8. Interpret it.</li>
 <li>Weekly complaints per store have mean 2 and variance 7. Which model fits, and why?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="uqzadW6CM3HU9imseN/+GA==" data-iv="HSn8NyMUk0lpKzq7" data-answers="KPyuZGwe4xZCTvUWOg+P06L3qTFn79UKz5noKKQt9Y5A7Kl6IRP5I0hsey4JcTIbdW6hWtv4m5jcJO/gkejQQtq+DYblp9YGOpVk/sDtIQmUDbIX48PQabY0C8+ljofanjfXqhL6zCCwHVTSc0gh+284hW/bQOJ9bsF1HlllQrSf7idVrCYTpmzzNpMeN5YsU7eGBhUECYvVP1lQjwhEkrT2KFx1UxRSbOjtDEDeZPXMXUFiNcP/gB/cCueaq0YjQtFUF6ZHiWnezgRgmrDP3Xn6P41PU1FU/hvys0yNkJeWVq1JtPQmm64CpmqmiFk6RQgf1dBODp3c9LwlAhcjsWnDnaUk0j7GUSLIq0p0Xmm9RPIQ4nf41qFaLoqWUCISV+XyHlIjaFVb9EfEaI3b7k0DMmHQJXAkKcju0Uw//aaT3Jo4KWN7DHAJt598KHNHSCAGYfUIUCcaBy7k9LIVvUecHzmS2nLj+jhNnrJ8ETEM0WM0pnHZL8nOPd3M6y/o5BnF5CKT39aS6gW9RRXLf7W8kdsOTcy5fo7SC2BB7NiUe167arw1qIIaKmkWhf4SX/x1vg6XI82d"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? Which region deserves the prize?</span></p>
+<p>Region North sells 20% more per store than Region South. The prize for best region is about to go to North. You notice that the stores in the north are, on average, much larger. What do you suggest?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="kIebSnhKi8czQSZFDj6blQ==" data-iv="zvTRmKn/Qd3271Yg" data-answers="SqQ/0EVZvFh7DVzMSgpk+bPBamolVhxezNlj+3XjTZudxPAK6bI+RbFT60MZOCbqaLN0IU/hbFqYmNA9ooce91HiOj5HG2artnjFxiRQvpgjy7V9Nz8HzDvGaJjbpb6sX4avqwYRlchuRuDrWGQNBDURJavo0YGIMM0dYtuSs3x5NZArP2Lx9JzOnz7OlbiI9NXvdqJXp15X1W//3sYFz4rdpF8H6OeFEOWCr9FvE3B+it/2hbnQTEuPjbxrbX7xbLRttI5qlNx2qpLV/NhFKh2ffCa0oK4/NvI/wmVlrpDY62bV3Xh2IYG8zUVOMu7Lttr2m5bWIPKqbNSLdKdaIpWnbaBxPtPvUI57t258UE47zBi8huGOd3+++Gu7ngwE/ocIDvYq8iyibJCNNoE1HosZJyScmqVdAMq9uXOHbdCY6/hGBUxbgO+wty5WVx7D1lwz90zDPq8U1t4g05T5qAeH0XolVoWKA/7BeloNQZcPuHBPw1JatlVBVQ+0GLMz9KjKUbiFzJE0JmEUCmgcDqB/RgKQ6ZTrJ8jtPmvyRGeoY/h8gdnUrGD/s9rGoBHYMoKmjmOMAmzAJcABHfZb7w6BmuGpSBlR0hDXK2wfhJN7/d/OFJY1+yEmXMUWVpsM/pWGO6KzNceanijwANZ7a+dw1x9lWmwajAHiKUOL5DJdzlqLPOCi8yOlq0Mqj0ugZXoQEkEGQPul9I/sgUZzPHLWbtE955vKBGQGgNICuRJHfsgEcaJop0VuQlKRUsy48DtivGCqrH7qjFFYl3Ci+T7D0iPeIkYBrD0ICi5rXEFN5WdY7q7arEd358d80O26XhPLBZU+W7ZLQwJfRXASXT6l7jbeI18vzQiXykhX6vK1iJEZ6A3QWsx0Ml24953DNzG1i+R6fucL+2FidT+CdnNLMbjBqFEiSLIeu8/o9D6bhNKDIfF5ZJcynsHFsGZO10DjvrFc+wwo0HO+myQVQsPK0utN9WHjpXmOvlr30X+zQ56zK4bTWk6p4ytNzVTuWF6rZ7dV8RQb7dVYf9NdPxkrTdZbCYqU5g0vbYg7xjLX3+ib2mKuE4FnGkqG3uroCLGeECTdvLV1Fci0EqS29l6P6amBLbK9IuzB6swjFuHxn40ppcx4P1USYYEXwhJr5TDi5aDLDYetVIvHujI3/QPA2W0="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -1969,6 +2006,12 @@ C(promotion)[T.1]  1.416098  1.339534  1.497037
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 

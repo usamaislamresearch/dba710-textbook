@@ -144,6 +144,7 @@ window.Quarto = {
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="assets/glossary.css">
+<link rel="stylesheet" href="assets/professor-usama.css">
 </head>
 
 <body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
@@ -187,6 +188,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./professor-usama.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Ask Professor Usama a Stat Question</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -462,6 +469,14 @@ window.Quarto = {
 <p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
 <section id="multiple-logistic-regression" class="level2">
 <h2 class="anchored" data-anchor-id="multiple-logistic-regression">11.1 Multiple logistic regression</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Take an umbrella?</span></p>
+<p>The forecast says a 70% chance of rain. You take the umbrella, and it stays dry. Was the forecast wrong? No.&nbsp;Three days in ten like this one are dry. You got one of the three.</p>
+<p><strong>Logistic regression</strong> is a weather forecast for yes/no questions: will this customer leave, will this loan be repaid? It doesn’t say yes or no. It says 70%, and leaves the umbrella to you.</p>
+<p><span class="story-point">A probability isn’t a promise. It’s a reason to pack an umbrella.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
 <p>When the outcome is binary (left / stayed, bought / didn’t, defaulted / repaid), <strong>logistic regression</strong> models the <strong>log-odds</strong> of the event as a straight-line function of the predictors:</p>
@@ -822,6 +837,14 @@ dtype: float64</code></pre>
 </section>
 <section id="how-good-are-the-predictions-classification-cut-offs-and-auc" class="level2">
 <h2 class="anchored" data-anchor-id="how-good-are-the-predictions-classification-cut-offs-and-auc">11.2 How good are the predictions? Classification, cut-offs and AUC</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">“Your card has been declined”</span></p>
+<p>You’re abroad, it’s your anniversary, and the restaurant’s machine says <em>declined</em>. The bank thought it was fraud. That’s a <strong>false positive</strong>, and you’ll remember it for years. The night before, a real thief bought a television with someone else’s card, and nothing beeped. That’s a <strong>false negative</strong>.</p>
+<p>Make the system stricter and it catches more thieves, and ruins more anniversaries. No formula can tell the bank where to stop.</p>
+<p><span class="story-point">The model gives you a score. Where to draw the line is a decision about money, trust and people.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
 <p>To use the model to <strong>flag</strong> people, you choose a <strong>cut-off</strong>: predict “will leave” when the predicted probability is above it. Then compare predictions with what actually happened in a <strong>classification table</strong>:</p>
@@ -1129,6 +1152,14 @@ AUC 0.7038541168975951</code></pre>
 </section>
 <section id="ordinal-and-multinomial-outcomes" class="level2">
 <h2 class="anchored" data-anchor-id="ordinal-and-multinomial-outcomes">11.3 Ordinal and multinomial outcomes</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Small, medium, large. Or tea?</span></p>
+<p>You’re predicting what people order. If the choice is a small, medium or large coffee, there’s an order: more is more. If the choice is coffee, tea or juice, there isn’t. Nobody thinks juice is “more” than tea.</p>
+<p>Statistics cares about this difference. <strong>Ordinal</strong> regression uses the ladder. <strong>Multinomial</strong> regression treats the choices as separate doors.</p>
+<p><span class="story-point">Ask whether your categories are steps or doors.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
 <p><strong>Ordinal logistic regression</strong> (proportional odds) is for outcomes with <strong>ordered categories</strong>: performance ratings 1–5, satisfaction tiers, credit grades. It estimates one set of coefficients and a series of <strong>thresholds</strong> (cut points) between adjacent categories. An odds ratio of 1.47 means that a one-unit increase in X multiplies the odds of being in a <em>higher</em> category (rather than any lower one) by 1.47. Its key assumption, <strong>proportional odds</strong>, is that the effect is the same at every threshold.</p>
@@ -1476,6 +1507,14 @@ job_sat_mean    -0.4196      0.416     -1.008      0.313      -1.236       0.396
 </section>
 <section id="count-outcomes-poisson-and-negative-binomial" class="level2">
 <h2 class="anchored" data-anchor-id="count-outcomes-poisson-and-negative-binomial">11.4 Count outcomes: Poisson and negative binomial</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">Why soccer scores never look like a bell</span></p>
+<p>Look at the goals per team in a season of soccer. Lots of 0s, 1s and 2s, a few 4s, once in a blue moon a 7, and never, ever a −1. That isn’t a bell. It’s a slide.</p>
+<p>Complaints per day, accidents per month and returns per week all look like that. <strong>Poisson regression</strong> is made for slides. And if one wild team keeps scoring nines, its cousin, the <strong>negative binomial</strong>, copes with that.</p>
+<p><span class="story-point">When you count events, expect a crowd near zero and never anything below it.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
 <p>Counts (returns per week, complaints per month, absences per year) are whole numbers, can’t be negative and are usually skewed. <strong>Poisson regression</strong> models the log of the expected count; each coefficient, exponentiated, is a <strong>rate ratio (IRR)</strong>: how the expected count multiplies per unit of X.</p>
@@ -1756,6 +1795,14 @@ alpha                    1.155  1.120  1.192</code></pre>
 </section>
 <section id="discriminant-analysis" class="level2">
 <h2 class="anchored" data-anchor-id="discriminant-analysis">11.5 Discriminant analysis</h2>
+<!-- story -->
+<div class="story">
+<p><span class="story-title">How the bank sorts your coins</span></p>
+<p>You pour a jar of coins into the machine at the bank. It doesn’t read them. It measures size and weight, and each coin falls into the right tube. Neither measure is perfect alone, but together they sort beautifully.</p>
+<p><strong>Discriminant analysis</strong> builds such a machine. Show it firms that failed and firms that survived, and it finds the <em>mix</em> of measures that separates them best. Then you pour in new firms.</p>
+<p><span class="story-point">You bring the tubes. The method finds the best way of sorting into them.</span></p>
+</div>
+<!-- /story -->
 <section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
 <h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
 <p><strong>Linear discriminant analysis (LDA)</strong> finds the weighted combination of continuous predictors (the <strong>discriminant function</strong>) that best separates known groups, then uses it to classify cases. It answers the same kind of question as logistic regression, from the other direction: “which combination of measures best tells the groups apart?” With k groups there are up to k − 1 functions.</p>
@@ -2031,7 +2078,13 @@ predicted
 <li>Why is a performance rating of 1–5 better modeled with ordinal regression than multinomial?</li>
 <li>A Poisson model has dispersion 2.4. What do you do?</li>
 </ol>
-<div class="answers-lock" data-iter="600000" data-salt="Nzcy9HN4/l9WksxgG2Kbzg==" data-iv="dA29R/MmsQ48D5M+" data-answers="NFL4YJZSPhgUq9POzDWAJ/6gMt7nq7vLl+U93j8lsxgBaFskWudeOj64OU6fGNep45RUzDdWhcIrQ8COUN/yLc579Hdu2mFjAvoQrYlpQDgoLN0bNxl/ArIK61GzbGaIqnugTsltlfN9JyWHH5fbN5Q/nD1mKYFy3J2UZ7hU+0l426jR5qm/rTUh0JfnrPrG4AnOxUdXtSBcGMvX/YJ+Ctt1r/CnF5pipFmGfxTSruyJevMs9kxFv2leYmMuiKm6wCvSjm53WAvROhMAQE0XhafPoJPpqjaZwmWJnj7o04/Hj/G5KOdfat6mHtrLfsCDEedboqPHldVbfpTO3VIC6O4Vsh1ValJGgQ6xbPFGOgJ4dKhh/sXS7WyI7WLfC8vKZWhHnDwKtnpWZ1wwXBPh871WzxaVnCtIfLMdHI/SN2BzaZ+e3enw/S9zn4dewQLut9V84el1kPSXlskykFYMz+JnL6uH7FQKsp1+JXvBtNiQXZjtNUEcb7Ov9O4Aja86wvrUWyi82Y11UhlKZ618DLCWsWoL3KPiNu+Ad+q8ngNAaG2IRdk8nhomXnviKwSNOc6jIG66MTywoeAQfmBsXnLsL4e0H4e9qLfMwXlAJK1SOE+GYnxVsRo83wbxbFdsDSUT1SqMPnjw7bI3pK31iXkbVtihpxM6eKxYsOKGWPIvqJciO4TNy6XE26gHlIlxGcd2Aq/j50AyU2FmBgWxjPAw2hOt"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<!-- story -->
+<div class="story puzzle">
+<p><span class="story-title">What would you do? The 95% accurate fortune-teller</span></p>
+<p>A vendor sells a model that predicts which customers will leave, “with 95% accuracy”. In your company, 5% of customers leave each year. Do you sign?</p>
+</div>
+<!-- /story -->
+<div class="answers-lock" data-iter="600000" data-salt="7g/VAj5KvZwaYlS/dm289w==" data-iv="FbugkkmU62Sck8eO" data-answers="RYXvIeyDB/g9jmGwuMrjqI/KtApvwMFEMx2jE+ocSw2qsKU4zFY7YShK1Gx8ALTqEDMGtIH/Z9txUAPMIGZzZxwNi9Xf9Oz865Q9m1eae+B+N3PGV4+O7v/Gn6T8zxt+LWHtCLpnga6Mm1mizcddr1Msbo2la7zHjRcJxgtlmcHidxbRzlIMnSVUH/eLVYH712XhX+r2gBmd+zPVePct8DGP5f+uggHx7X1jBF8wE/gVvv9vZRRf9ozogJLmbWG1i37rKsZBEgySSs22fdjrrYaDmNeVYSp8F9FUJMFodSR1kk7JU9eAIpQB6tHV7iczkhYyo7kN0HeDoBod9VAsmeoQCw4+gYtg9ModBBe+Ntl9jbIUcIWmWvmLsnQ+6kzGEpbpeMRcfBMn9AhhlbOEqFT2pTHkeTyRon+J5Z6vhs72jN2Elb+gn8/aEA+mcbM09nOkshV0rWMFxR9fXFYN6KLGYfb9PG63cwNsJqdaD8X4+qpecYX18lz5zSenj0YACWR4whagEfpwCT3duis/H09BO7EP73lbDLQyZHBOTo7XlHCGhi+GzP3APiX2dqD0Cfg7ZJOPzVNUSr3gHeKrasBlTDylT64cxr97H9HfL5Q2y4nGJf6sOphN3MbvIumfMqqXngZTd7+JyOmH9ZF0oSjdX4T94hW0XVlfrHsLSs8YwYDeKUrKNu0yurXL/RWphA1ceqCHPEQ4YgRl2le6zYf4oFYAtt0sG7cSxLi48Um8A+N8/hX3jhjfIqeYnb4Wg8A472cScqlcxu54vR88UnFB5pgu5ZqkOd+T5dwJPZylTEf8eNzxnKcCZ9TFa55FKttFrKLHUFcOvkDN1kBObhASCKz68EisxqxQbVT+2v7MCOesou1JvJAHg8OI01nxZ4q1ZaLmp5g0iImBnw+611qfdtmhXS/I2BMsJOc8LvobFEqIriCgrncU5ccYpAi5PIuJs745kQg0WtZnX9NHNGnBv5kyPCwdc6N+azJlBYnQ2l14i4ZxaMZkerDNubJMNKdPpAatN7q9hrxtOmfOMuxKqh2Kz9dkB32dP+SkiL1vvq3AnFklRzS7lWPSTdNUiPo8SKdnA0ju1Isf4PQadLH/aKlw7OqE4hJvZebsj1T4PbJfq4SPDKg7EO2pR/5nfbb5lun+op/QWcC6HmxmcAy9PdGbwzTGe2wEKJLCD3lXsWSS9wh/KhMHzYq0R67Gd72Ce1TcL53E4zGPVtAyS7Ulp7w7KOjkiU94s56G5W/IILrfR+epJ3UGefdvL228p1Cd9pxe64fwZ7PTG27dllT/Y/Svfdbab1VUJCCql/4OAZ0M9ghFP25t72ez3Hfps9qktE6G2BZiji/LiHcFMYbieAoGgw=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
@@ -2546,6 +2599,12 @@ predicted
 </footer>
 <script src="assets/guided-videos.js"></script>
 <script src="assets/glossary-search.js"></script>
+<script src="assets/professor-usama-answers.js"></script>
+<script src="assets/professor-usama-stories.js"></script>
+<script src="assets/professor-usama-ideas.js"></script>
+<script src="assets/professor-usama-guide.js"></script>
+<script src="assets/professor-usama-faq.js"></script>
+<script src="assets/professor-usama.js"></script>
 <script src="assets/answers-lock.js"></script>
 
 
