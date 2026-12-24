@@ -1,0 +1,19 @@
+/* The Glossary page */
+.gloss-tools { position: sticky; top: 0; z-index: 5; padding: .7rem 0 .5rem; background: #fff; border-bottom: 1px solid #dde4ea; }
+.gloss-tools label { display: block; font-weight: 600; }
+#gloss-q { width: 100%; max-width: 32rem; padding: .5rem .7rem; border: 1px solid #8a9aab; border-radius: 8px; }
+#gloss-count { margin: .3rem 0 0; font-size: .88rem; color: #55616d; }
+#gloss-count:empty { display: none; }
+#gloss-az { display: flex; flex-wrap: wrap; gap: .1rem; margin-top: .4rem; }
+#gloss-az a { padding: .1rem .45rem; text-decoration: none; border-radius: 4px; }
+#gloss-az a:hover { background: #e8f0f7; }
+#gloss-az[hidden], .gloss-letter[hidden], .gloss-item[hidden] { display: none !important; }
+.gloss-letter { scroll-margin-top: 8rem; }
+.gloss-item { padding: .55rem 0; border-bottom: 1px solid #eef1f4; scroll-margin-top: 8rem; }
+.gloss-item dt { color: #1a365d; }
+.gloss-item dd { margin: 0; }
+.gloss-ch { white-space: nowrap; font-size: .85rem; }
+.gloss-also { display: block; font-size: .82rem; color: #55616d; }
+
+#gloss-q:focus-visible { outline: 3px solid #e0a100; outline-offset: 1px; }
+@media print { .gloss-tools { display: none !important; } }

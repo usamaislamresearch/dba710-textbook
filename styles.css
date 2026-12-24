@@ -1,0 +1,49 @@
+.screenshot {
+  border: 2px dashed #9aa5b1;
+  border-radius: 6px;
+  background: #f7f9fb;
+  min-height: 220px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+  color: #3b4a5a;
+}
+.screenshot em { color: #8a96a3; }
+table { font-size: 0.92rem; }
+h3 { color: #1a365d; }
+
+/* long inline code wraps instead of overflowing */
+p code, li code, td code { overflow-wrap: anywhere; white-space: normal; }
+
+/* SAC-style guided exercises */
+.guided { border-left: 4px solid #2c5f8a; background: #f3f7fb; padding: .8rem 1.1rem; margin: 1.2rem 0; border-radius: 4px; }
+.guided h4 { margin-top: .2rem; }
+.figcap { font-size: .92rem; font-style: italic; color: #444; margin: -.4rem 0 1.2rem 0; }
+img.shot { border: 1px solid #ccc; border-radius: 4px; max-width: 100%; }
+.expected-plot img, img.expected-plot { max-width: 100%; border: 1px solid #ddd; }
+
+/* names in the first column of a table stay in one piece */
+td:first-child code { overflow-wrap: break-word; }
+
+/* phones: wide tables and formulas scroll inside their own box */
+@media (max-width: 767px) {
+  main table.table { display: block; max-width: 100%; overflow-x: auto; }
+  main mjx-container[display="true"], main .math.display { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+}
+
+/* tables with six or more columns scroll instead of running into the page contents list */
+main table.table:has(th:nth-child(6)) { display: block; max-width: 100%; overflow-x: auto; }
+main table.table:has(th:nth-child(6)) { font-size: .82rem; }
+main table.table:has(th:nth-child(6)) > :not(caption) > * > * { padding: .4rem .3rem; }
+
+/* guided jamovi videos */
+.guided-video-box { margin: 1rem 0 .9rem; scroll-margin-top: 5rem; container-type: inline-size; }
+/* the picture sits at the top; the extra 100px below it is for the player's buttons, so they never cover the caption strip */
+video.guided-video { display: block; box-sizing: border-box; width: 100%; height: calc(100cqw * 1100 / 1236 + 100px); object-fit: contain; object-position: top; background: #1e3a5f; border: 1px solid #ccc; border-radius: 4px; }
+@media print { .guided-video-box { display: none; } }
+
+/* password-protected answers */
+.answers-lock { border: 1px solid #c9d6e2; border-left: 4px solid #2c5f8a; border-radius: 4px; background: #f3f7fb; padding: .8rem 1.1rem; margin: 1.2rem 0; }
+.answers-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .4rem 0; }
+.answers-row .form-control { flex: 1 1 12rem; max-width: 18rem; }
+.answers-message { color: #a12622; min-height: 1.5em; margin: .2rem 0; }
+.answers-note { font-size: .92rem; margin: 0; overflow-wrap: anywhere; }

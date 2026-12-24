@@ -1,0 +1,2224 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 9: Regression – Applied Statistics for Business Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-10.html" rel="next">
+<link href="./chapter-08.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-efec5b6dd8872c6e5757b6f62dc9f8b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/glossary.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-08.html">Modeling</a></li><li class="breadcrumb-item"><a href="./chapter-09.html"><span class="chapter-title">Chapter 9: Regression</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Applied Statistics for Business Research</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/usamaislamresearch/dba710-textbook" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Preparing and describing data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-00.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 0: Data Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Variables, Measurement, and Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Center, Spread, and Uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Clean Data and the Normal Curve</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Testing and measuring</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Association and Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Reliability and Validity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Building Measures and Reducing Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: One Model, Many Tests: the General Linear Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chapter 9: Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: Categorical and Count Outcomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Latent Variables and Segments</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Judging and reporting</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Cause, Robustness and Bayesian Thinking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Telling the Story: Graphics, Tables and Presentations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Statistics in Practice</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./jamovi-modules.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Adding jamovi modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guided-videos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Guided jamovi videos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-chart.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-python.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Python code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./coverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic coverage map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./further-reading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Further reading by chapter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#simple-regression" id="toc-simple-regression" class="nav-link active" data-scroll-target="#simple-regression">9.1 Simple regression</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters" id="toc-a.-theory-what-it-is-and-why-it-matters" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples" id="toc-b.-examples" class="nav-link" data-scroll-target="#b.-examples">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it" id="toc-c.-how-to-do-it" class="nav-link" data-scroll-target="#c.-how-to-do-it">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output" id="toc-d.-reading-the-output" class="nav-link" data-scroll-target="#d.-reading-the-output">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results" id="toc-e.-other-possible-results" class="nav-link" data-scroll-target="#e.-other-possible-results">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#multiple-regression" id="toc-multiple-regression" class="nav-link" data-scroll-target="#multiple-regression">9.2 Multiple regression</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-1" id="toc-a.-theory-what-it-is-and-why-it-matters-1" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-1" id="toc-b.-examples-1" class="nav-link" data-scroll-target="#b.-examples-1">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-1" id="toc-c.-how-to-do-it-1" class="nav-link" data-scroll-target="#c.-how-to-do-it-1">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-1" id="toc-d.-reading-the-output-1" class="nav-link" data-scroll-target="#d.-reading-the-output-1">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-1" id="toc-e.-other-possible-results-1" class="nav-link" data-scroll-target="#e.-other-possible-results-1">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#checking-the-assumptions" id="toc-checking-the-assumptions" class="nav-link" data-scroll-target="#checking-the-assumptions">9.3 Checking the assumptions</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-2" id="toc-a.-theory-what-it-is-and-why-it-matters-2" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-2" id="toc-b.-examples-2" class="nav-link" data-scroll-target="#b.-examples-2">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-2" id="toc-c.-how-to-do-it-2" class="nav-link" data-scroll-target="#c.-how-to-do-it-2">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-2" id="toc-d.-reading-the-output-2" class="nav-link" data-scroll-target="#d.-reading-the-output-2">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-2" id="toc-e.-other-possible-results-2" class="nav-link" data-scroll-target="#e.-other-possible-results-2">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#comparing-models-δr²-aic-and-bic" id="toc-comparing-models-δr²-aic-and-bic" class="nav-link" data-scroll-target="#comparing-models-δr²-aic-and-bic">9.4 Comparing models: ΔR², AIC and BIC</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-3" id="toc-a.-theory-what-it-is-and-why-it-matters-3" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-3" id="toc-b.-examples-3" class="nav-link" data-scroll-target="#b.-examples-3">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-3" id="toc-c.-how-to-do-it-3" class="nav-link" data-scroll-target="#c.-how-to-do-it-3">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-3" id="toc-d.-reading-the-output-3" class="nav-link" data-scroll-target="#d.-reading-the-output-3">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-3" id="toc-e.-other-possible-results-3" class="nav-link" data-scroll-target="#e.-other-possible-results-3">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#chapter-wrap-up" id="toc-chapter-wrap-up" class="nav-link" data-scroll-target="#chapter-wrap-up">9.5 Chapter wrap-up</a>
+  <ul class="collapse">
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes">Common mistakes</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  <li><a href="#key-terms" id="toc-key-terms" class="nav-link" data-scroll-target="#key-terms">Key terms</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-08.html">Modeling</a></li><li class="breadcrumb-item"><a href="./chapter-09.html"><span class="chapter-title">Chapter 9: Regression</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chapter 9: Regression</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Pathway position:</strong> Predict and Associate. Regression answers the most common question in business research: how does an outcome change with several factors at once, holding the others constant? It is the workhorse of dissertations and of the papers you will present.</p>
+<p><strong>After this chapter you will be able to:</strong></p>
+<ol type="1">
+<li>Fit and interpret a simple regression: intercept, slope, R² and the standard error of the estimate.</li>
+<li>Fit a multiple regression and interpret each coefficient “holding the others constant,” with standardized coefficients to compare predictors.</li>
+<li>Check the assumptions: linearity, independence, equal variance, normal residuals, multicollinearity (VIF) and influential cases (Cook’s distance).</li>
+<li>Compare models with ΔR², AIC and BIC, as in hierarchical regression.</li>
+<li>Report a regression in APA style and explain it to an executive.</li>
+</ol>
+<!-- guided-header -->
+<section id="guided-exercise" class="level4 guided">
+<h4 class="anchored" data-anchor-id="guided-exercise">Guided exercise</h4>
+<p><strong>Objective.</strong> Fit, check and compare simple, multiple and hierarchical regression models.</p>
+<p><strong>Data required.</strong> <em>DBA710_Practice_Set.csv</em> (see <a href="./datasets.html">Datasets</a>)</p>
+<p><strong>Software prerequisites.</strong> jamovi with the scatr module (<a href="./jamovi-modules.html">Adding jamovi modules</a>); or R or Python with the packages in <a href="./index.html">Getting started</a></p>
+<p><strong>Deliverable.</strong> Module 9 assignment: the analyses in this chapter, exported as a PDF with your annotations (jamovi: <strong>☰ → Export → PDF</strong>; R or Python: a rendered script or notebook)</p>
+</section>
+<p><strong>The business question.</strong> The CHRO wants to know what drives performance: “Is it training itself, or the confidence (self-efficacy) employees gain? And does it matter whether they work on-site or hybrid, or how long they’ve been here?” This chapter uses the Practice Set, <code>DBA710_Practice_Set.csv</code>: 200 employees with a performance score (0–100), training hours, self-efficacy (1–5), tenure and work arrangement.</p>
+<!-- videos-link -->
+<p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
+<section id="simple-regression" class="level2">
+<h2 class="anchored" data-anchor-id="simple-regression">9.1 Simple regression</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
+<p>Simple regression fits the straight line that best predicts an outcome Y from one predictor X:</p>
+<p><span class="math display">\[
+\hat{Y} = b_0 + b_1 X
+\]</span></p>
+<p>“Best” means <strong>least squares</strong>: the line that makes the sum of squared prediction errors (residuals) as small as possible.</p>
+<ul>
+<li><strong>b₀ (intercept)</strong>: the predicted Y when X = 0 (only meaningful if 0 is a realistic X).</li>
+<li><strong>b₁ (slope)</strong>: how much the predicted Y changes for a one-unit increase in X. Its t-test asks whether the slope differs from zero.</li>
+<li><strong>R²</strong>: the share of the variance in Y explained by X. In simple regression R² = r².</li>
+<li><strong>Standard error of the estimate</strong>: the typical size of a prediction error, in Y’s units. jamovi reports the <strong>RMSE</strong>, a nearly identical measure.</li>
+</ul>
+<p><strong>Why it matters.</strong> A slope turns a correlation into a business number: “each extra training hour goes with 0.4 more performance points” can be costed; “r = .58” cannot.</p>
+</section>
+<section id="b.-examples" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Y</th>
+<th>X</th>
+<th>What the slope means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>How much does performance rise with training?</td>
+<td><code>performance_score</code></td>
+<td><code>training_hours</code></td>
+<td>Points per training hour</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>How much do sales rise with ad spend?</td>
+<td>monthly sales (<span class="math inline">\(k) | ad spend (\)</span>k)</td>
+<td>Sales dollars per ad dollar</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>How does salary rise with tenure?</td>
+<td><code>salary</code></td>
+<td><code>tenure_years</code></td>
+<td>Dollars per year of service</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>How much does foot traffic drive sales?</td>
+<td>sales</td>
+<td>foot traffic</td>
+<td>Sales per extra visitor</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Does checkout wait time lower satisfaction?</td>
+<td>satisfaction</td>
+<td>wait (minutes)</td>
+<td>Points lost per minute</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>How do delivery days affect repeat purchase rates?</td>
+<td>repeat rate (%)</td>
+<td>delivery days</td>
+<td>Percentage points per day</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<ol type="1">
+<li>Open <em>DBA710_Practice_Set.csv</em>. <strong>Analyses → Regression → Linear Regression.</strong> <em>performance_score</em> as <strong>Dependent Variable</strong>, <em>training_hours</em> in <strong>Covariates</strong>.</li>
+</ol>
+<p><img src="images/shots/9.1-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.1-1: The Linear Regression dialog with one covariate.</p>
+</div>
+<ol start="2" type="1">
+<li>Under <strong>Model Fit</strong>, tick <strong>R²</strong>, <strong>Adjusted R²</strong>, <strong>RMSE</strong> and <strong>F test</strong>. Under <strong>Model Coefficients</strong>, tick <strong>Confidence interval</strong> and <strong>Standardized estimate</strong>.</li>
+</ol>
+<p><img src="images/shots/9.1-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.1-2: The Model Fit and Model Coefficients tables for the simple regression.</p>
+</div>
+<ol start="3" type="1">
+<li>For the picture: <strong>Exploration → scatr → Scatterplot</strong>, X = <em>training_hours</em>, Y = <em>performance_score</em>, <strong>Regression line: Linear</strong>.</li>
+</ol>
+<p><img src="images/shots/9.1-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.1-3: The scatterplot with the fitted line.</p>
+</div>
+<!-- expected:jamovi ch09_9.1 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/9.1-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.1-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-9-1">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/9.1.jpg" aria-label="Guided video for Section 9.1">
+<source src="videos/9.1.mp4" type="video/mp4">
+<a href="videos/9.1.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 9.1 (1 min 29 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<!-- code:r ch09_9.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance_score <span class="sc">~</span> training_hours, p)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m)                       <span class="co"># intercept, slope, R², F</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">confint</span>(m)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sigma</span>(m)                         <span class="co"># standard error of the estimate</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(performance_score <span class="sc">~</span> training_hours, p); <span class="fu">abline</span>(m, <span class="at">lwd =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+Call:
+lm(formula = performance_score ~ training_hours, data = p)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-20.296  -4.382   0.437   4.432  21.639 
+
+Coefficients:
+               Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)    68.87064    0.86025  80.059   &lt;2e-16 ***
+training_hours  0.40430    0.04078   9.914   &lt;2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 6.763 on 198 degrees of freedom
+Multiple R-squared:  0.3317,    Adjusted R-squared:  0.3283 
+F-statistic: 98.28 on 1 and 198 DF,  p-value: &lt; 2.2e-16
+
+                   2.5 %     97.5 %
+(Intercept)    67.174207 70.5670712
+training_hours  0.323876  0.4847195
+[1] 6.762564</code></pre>
+<p><img src="images/output/r/ch09_9.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<!-- code:py ch09_9.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt, statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> smf.ols(<span class="st">"performance_score ~ training_hours"</span>, p).fit()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m.summary())                                   <span class="co"># intercept, slope, R², F, CIs</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"SE of estimate"</span>, np.sqrt(m.mse_resid))</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.scatter(p.training_hours, p.performance_score, s<span class="op">=</span><span class="dv">10</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.plot(p.training_hours, m.fittedvalues, color<span class="op">=</span><span class="st">"k"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      performance_score   R-squared:                       0.332
+Model:                            OLS   Adj. R-squared:                  0.328
+Method:                 Least Squares   F-statistic:                     98.28
+Date:                Wed, 23 Dec 2026   Prob (F-statistic):           4.56e-19
+Time:                        13:05:40   Log-Likelihood:                -665.06
+No. Observations:                 200   AIC:                             1334.
+Df Residuals:                     198   BIC:                             1341.
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+==================================================================================
+                     coef    std err          t      P&gt;|t|      [0.025      0.975]
+----------------------------------------------------------------------------------
+Intercept         68.8706      0.860     80.059      0.000      67.174      70.567
+training_hours     0.4043      0.041      9.914      0.000       0.324       0.485
+==============================================================================
+Omnibus:                        1.498   Durbin-Watson:                   1.958
+Prob(Omnibus):                  0.473   Jarque-Bera (JB):                1.205
+Skew:                          -0.008   Prob(JB):                        0.547
+Kurtosis:                       3.380   Cond. No.                         38.0
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+SE of estimate 6.762563654753191</code></pre>
+<p><img src="images/output/py/ch09_9.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td>68.9</td>
+<td>Predicted score with no training</td>
+</tr>
+<tr class="even">
+<td>Slope for training</td>
+<td>0.40 points per hour, t = 9.91, p &lt; .001</td>
+<td>Ten more training hours go with about 4 more points</td>
+</tr>
+<tr class="odd">
+<td>R²</td>
+<td>.33 (r = .58)</td>
+<td>Training alone accounts for a third of the differences in performance</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note on RMSE.</em> jamovi shows an RMSE of 6.73, while R and Python show a standard error of the estimate of 6.76. RMSE divides the sum of squared residuals by N (200); the standard error divides it by the residual degrees of freedom, N − 2 (198). With samples of this size the difference is negligible.</p>
+<p><strong>For executives:</strong> “Employees with more training score higher: about 4 points for every 10 hours. But this alone doesn’t tell us <em>why</em>; that’s the next section.”</p>
+<!-- E 9.1 -->
+</section>
+<section id="e.-other-possible-results" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Slope not significant</td>
+<td>No evidence of a linear relationship; check the scatterplot for a curve.</td>
+</tr>
+<tr class="even">
+<td>R² = .05</td>
+<td>The predictor explains little; individual predictions will be poor.</td>
+</tr>
+<tr class="odd">
+<td>Negative slope</td>
+<td>The outcome falls as the predictor rises.</td>
+</tr>
+<tr class="even">
+<td>Intercept meaningless (X = 0 impossible)</td>
+<td>Interpret only the slope, or center X.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="multiple-regression" class="level2">
+<h2 class="anchored" data-anchor-id="multiple-regression">9.2 Multiple regression</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
+<p>Multiple regression uses several predictors at once:</p>
+<p><span class="math display">\[
+\hat{Y} = b_0 + b_1 X_1 + b_2 X_2 + \dots + b_k X_k
+\]</span></p>
+<p>Each coefficient is now a <strong>partial</strong> effect: the change in Y for a one-unit change in that predictor, <strong>holding the other predictors constant</strong>. That is why a predictor’s slope can shrink, vanish or even flip when others are added: part of its simple relationship was really due to a correlated predictor.</p>
+<ul>
+<li>Categorical predictors enter as <strong>dummies</strong> (Chapter 8): a coefficient compares a group with the reference group.</li>
+<li><strong>Standardized coefficients (β)</strong> put predictors on the same scale (SD units), so you can compare their relative weight.</li>
+<li><strong>Adjusted R²</strong> corrects R² for the number of predictors.</li>
+<li>The overall <strong>F test</strong> asks whether the predictors together explain anything.</li>
+</ul>
+<p>Rules of thumb: at least 10–20 cases per predictor; and remember that “holding constant” is statistical control, not experimental control (Chapter 13).</p>
+<p><strong>Why it matters.</strong> Business outcomes have many causes. Multiple regression separates their contributions: whether training matters <em>beyond</em> the confidence it builds, whether a pay gap remains <em>after</em> role and tenure.</p>
+</section>
+<section id="b.-examples-1" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-1">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Y</th>
+<th>Predictors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Do training and self-efficacy each matter for performance, beyond tenure and work arrangement?</td>
+<td><code>performance_score</code></td>
+<td>tenure, remote status, training hours, self-efficacy</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>What drives monthly store sales?</td>
+<td>sales</td>
+<td>ad spend, foot traffic, promotion, store size</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Is there a gender pay gap after accounting for role, tenure and education?</td>
+<td>salary</td>
+<td>gender, department, tenure, education</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>What predicts customer lifetime value?</td>
+<td>CLV</td>
+<td>tenure, channel, first-order value, support contacts</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Which service features drive satisfaction?</td>
+<td>satisfaction</td>
+<td>wait time, staff knowledge, price fairness</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>What predicts engagement?</td>
+<td><code>engagement_mean</code></td>
+<td>job satisfaction, training, tenure, work arrangement</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-1" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-1">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<ol type="1">
+<li>In the same Linear Regression, put <em>tenure_years</em>, <em>training_hours</em> and <em>self_efficacy</em> in <strong>Covariates</strong> and <em>remote_status</em> in <strong>Factors</strong>.</li>
+</ol>
+<p><img src="images/shots/9.2-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.2-1: The dialog with three covariates and one factor.</p>
+</div>
+<ol start="2" type="1">
+<li>Keep <strong>Confidence interval</strong> and <strong>Standardized estimate</strong> ticked. Open <strong>Reference Levels</strong> and change the reference level of <em>remote_status</em> from <code>Hybrid</code>, which jamovi picks first, to <code>On-site</code>. If you skip this, the intercept is 51.95 and the work arrangement effect is −0.28 instead of 0.28.</li>
+</ol>
+<p><img src="images/shots/9.2-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.2-2: The Model Coefficients table for the multiple regression.</p>
+</div>
+<!-- expected:jamovi ch09_9.2 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/9.2-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.2-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-9-2">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/9.2.jpg" aria-label="Guided video for Section 9.2">
+<source src="videos/9.2.mp4" type="video/mp4">
+<a href="videos/9.2.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 9.2 (59 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<!-- code:r ch09_9.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>p<span class="sc">$</span>remote_status <span class="ot">&lt;-</span> <span class="fu">relevel</span>(<span class="fu">factor</span>(p<span class="sc">$</span>remote_status), <span class="at">ref =</span> <span class="st">"On-site"</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance_score <span class="sc">~</span> tenure_years <span class="sc">+</span> remote_status <span class="sc">+</span> training_hours <span class="sc">+</span> self_efficacy, p)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(m); <span class="fu">confint</span>(m)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardized coefficients (beta)</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>num <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"performance_score"</span>, <span class="st">"tenure_years"</span>, <span class="st">"training_hours"</span>, <span class="st">"self_efficacy"</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> p; ps[num] <span class="ot">&lt;-</span> <span class="fu">scale</span>(ps[num])</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">lm</span>(performance_score <span class="sc">~</span> tenure_years <span class="sc">+</span> remote_status <span class="sc">+</span> training_hours <span class="sc">+</span> self_efficacy, ps))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+Call:
+lm(formula = performance_score ~ tenure_years + remote_status + 
+    training_hours + self_efficacy, data = p)
+
+Residuals:
+     Min       1Q   Median       3Q      Max 
+-20.5478  -3.9350   0.4596   3.6981  19.5111 
+
+Coefficients:
+                    Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)         51.67335    2.64372  19.546  &lt; 2e-16 ***
+tenure_years        -0.03437    0.11325  -0.304    0.762    
+remote_statusHybrid  0.27553    0.86556   0.318    0.751    
+training_hours       0.19351    0.04742   4.081 6.54e-05 ***
+self_efficacy        5.60285    0.78869   7.104 2.22e-11 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+Residual standard error: 6.063 on 195 degrees of freedom
+Multiple R-squared:  0.471, Adjusted R-squared:  0.4601 
+F-statistic:  43.4 on 4 and 195 DF,  p-value: &lt; 2.2e-16
+
+                          2.5 %     97.5 %
+(Intercept)         46.45938605 56.8873073
+tenure_years        -0.25773537  0.1889857
+remote_statusHybrid -1.43153370  1.9825897
+training_hours       0.09998782  0.2870341
+self_efficacy        4.04738984  7.1583047
+        (Intercept)        tenure_years remote_statusHybrid      training_hours       self_efficacy 
+        -0.01586066         -0.01585749          0.03339087          0.27567007          0.47809071</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<!-- code:py ch09_9.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>f <span class="op">=</span> <span class="st">"performance_score ~ tenure_years + C(remote_status, Treatment('On-site')) + training_hours + self_efficacy"</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> smf.ols(f, p).fit()</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(m.summary())</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> [<span class="st">"performance_score"</span>, <span class="st">"tenure_years"</span>, <span class="st">"training_hours"</span>, <span class="st">"self_efficacy"</span>]</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>ps <span class="op">=</span> p.copy()<span class="op">;</span> ps[num] <span class="op">=</span> (ps[num] <span class="op">-</span> ps[num].mean()) <span class="op">/</span> ps[num].std()</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(smf.ols(f, ps).fit().params.<span class="bu">round</span>(<span class="dv">3</span>))          <span class="co"># standardized coefficients (beta)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:      performance_score   R-squared:                       0.471
+Model:                            OLS   Adj. R-squared:                  0.460
+Method:                 Least Squares   F-statistic:                     43.40
+Date:                Wed, 23 Dec 2026   Prob (F-statistic):           5.12e-26
+Time:                        13:05:40   Log-Likelihood:                -641.69
+No. Observations:                 200   AIC:                             1293.
+Df Residuals:                     195   BIC:                             1310.
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+====================================================================================================================
+                                                       coef    std err          t      P&gt;|t|      [0.025      0.975]
+--------------------------------------------------------------------------------------------------------------------
+Intercept                                           51.6733      2.644     19.546      0.000      46.459      56.887
+C(remote_status, Treatment('On-site'))[T.Hybrid]     0.2755      0.866      0.318      0.751      -1.432       1.983
+tenure_years                                        -0.0344      0.113     -0.304      0.762      -0.258       0.189
+training_hours                                       0.1935      0.047      4.081      0.000       0.100       0.287
+self_efficacy                                        5.6028      0.789      7.104      0.000       4.047       7.158
+==============================================================================
+Omnibus:                        1.971   Durbin-Watson:                   2.061
+Prob(Omnibus):                  0.373   Jarque-Bera (JB):                1.665
+Skew:                          -0.107   Prob(JB):                        0.435
+Kurtosis:                       3.392   Cond. No.                         139.
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Intercept                                          -0.016
+C(remote_status, Treatment('On-site'))[T.Hybrid]    0.033
+tenure_years                                       -0.016
+training_hours                                      0.276
+self_efficacy                                       0.478
+dtype: float64</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-1" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-1">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Predictor</th>
+<th>b (95% CI)</th>
+<th>β</th>
+<th>p</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td>51.7</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Tenure (years)</td>
+<td>−0.03 [−0.26, 0.19]</td>
+<td>−.02</td>
+<td>.76</td>
+<td>No evidence of an effect once the others are held constant</td>
+</tr>
+<tr class="odd">
+<td>Hybrid vs on-site</td>
+<td>0.28 [−1.43, 1.98]</td>
+<td>.03</td>
+<td>.75</td>
+<td>No evidence that work arrangement matters</td>
+</tr>
+<tr class="even">
+<td>Training (hours)</td>
+<td>0.19 [0.10, 0.29]</td>
+<td>.28</td>
+<td>&lt; .001</td>
+<td>Still matters, but half its simple slope (0.40)</td>
+</tr>
+<tr class="odd">
+<td>Self-efficacy (1–5)</td>
+<td>5.60 [4.05, 7.16]</td>
+<td>.48</td>
+<td>&lt; .001</td>
+<td>The strongest predictor: one point of self-efficacy ≈ 5.6 performance points</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>R² = .47, adjusted R² = .46, F(4, 195) = 43.4, p &lt; .001</td>
+<td></td>
+<td></td>
+<td>The four predictors explain almost half of the differences in performance</td>
+</tr>
+</tbody>
+</table>
+<p>Training’s slope halved because training and self-efficacy are correlated (r = .63): part of training’s simple link with performance is shared with self-efficacy. One explanation is that training builds confidence, which raises performance; Chapter 15 tests that idea as mediation. This one-time survey cannot rule out others, for example that confident people sign up for more training.</p>
+<p><strong>APA:</strong> “Training hours (b = 0.19, 95% CI [0.10, 0.29], β = .28, p &lt; .001) and self-efficacy (b = 5.60, 95% CI [4.05, 7.16], β = .48, p &lt; .001) predicted performance; tenure and work arrangement did not. The model explained 47% of the variance, F(4, 195) = 43.4, p &lt; .001.”</p>
+<p><strong>For executives:</strong> “Confidence on the job has the strongest link with performance, and training is linked to it too, even among people with the same confidence. We found no evidence that working on-site or hybrid makes a difference. This is a survey, so it shows what goes together, not what causes what.”</p>
+<!-- E 9.2 -->
+</section>
+<section id="e.-other-possible-results-1" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-1">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A predictor significant alone but not in the multiple model</td>
+<td>Its effect overlaps with other predictors.</td>
+</tr>
+<tr class="even">
+<td>A coefficient changes sign when others are added</td>
+<td>Suppression or multicollinearity; check VIF and theory.</td>
+</tr>
+<tr class="odd">
+<td>High R² but no single significant predictor</td>
+<td>Predictors are highly correlated; they share the explanation.</td>
+</tr>
+<tr class="even">
+<td>Standardized β above 1</td>
+<td>Usually a symptom of severe multicollinearity.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="checking-the-assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="checking-the-assumptions">9.3 Checking the assumptions</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
+<p>Regression’s estimates and p-values rely on assumptions about the <strong>residuals</strong> (the prediction errors):</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Assumption</th>
+<th>How to check</th>
+<th>If it fails</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Linearity</strong></td>
+<td>Residuals vs fitted plot shows no curve</td>
+<td>Add a squared term or transform</td>
+</tr>
+<tr class="even">
+<td><strong>Independence</strong></td>
+<td>Study design; Durbin-Watson near 2 for ordered data</td>
+<td>Multilevel models for nested data (Chapter 15)</td>
+</tr>
+<tr class="odd">
+<td><strong>Equal variance</strong> (homoscedasticity)</td>
+<td>Residuals vs fitted: an even band, not a funnel</td>
+<td>Transform Y; robust standard errors (Chapter 13)</td>
+</tr>
+<tr class="even">
+<td><strong>Normal residuals</strong></td>
+<td>Q-Q plot of residuals; Shapiro-Wilk</td>
+<td>Matters little in large samples; bootstrap (Chapter 13)</td>
+</tr>
+<tr class="odd">
+<td><strong>No severe multicollinearity</strong></td>
+<td><strong>VIF</strong> below 5 (some use 10)</td>
+<td>Combine or drop overlapping predictors</td>
+</tr>
+<tr class="even">
+<td><strong>No overly influential cases</strong></td>
+<td><strong>Cook’s distance</strong> above 1 (or far above the rest)</td>
+<td>Check the case; report results with and without it</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Multicollinearity</strong> means predictors overlap so much that the model can’t separate their effects: coefficients get large standard errors and can swing in sign. VIF = 1 ÷ (1 − R²) from predicting one predictor with the others.</p>
+<p><strong>Why it matters.</strong> A regression that violates its assumptions can give confident but wrong answers. Checking takes a few clicks, and reviewers always ask.</p>
+</section>
+<section id="b.-examples-2" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-2">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Diagnostic finding</th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>All VIFs between 1.0 and 1.7</td>
+<td>No multicollinearity problem</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>VIF of 12 for “store sales” when “store revenue” is also in the model</td>
+<td>The two measure the same thing: keep one</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Residual plot fans out at high predicted salaries</td>
+<td>Unequal variance: model log salary</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>One store has Cook’s distance 2.3</td>
+<td>A flagship store drives the result: report with and without it</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Residuals curve: under-predicting at low and high ad spend</td>
+<td>Diminishing returns: add ad spend²</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Monthly data for the same stores, Durbin-Watson 0.9</td>
+<td>Observations are not independent: use a multilevel model</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-2" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-2">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<ol type="1">
+<li>In the multiple regression, open <strong>Assumption Checks</strong> and tick <strong>Collinearity statistics</strong>, <strong>Normality test</strong>, <strong>Q-Q plot of residuals</strong>, <strong>Residual plots</strong>, <strong>Autocorrelation test</strong> and <strong>Cook’s distance</strong>.</li>
+</ol>
+<p><img src="images/shots/9.3-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.3-1: The Assumption Checks options ticked.</p>
+</div>
+<p><img src="images/shots/9.3-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.3-2: The collinearity table and Cook’s distance summary.</p>
+</div>
+<p><img src="images/shots/9.3-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.3-3: The residuals-vs-fitted plot and the Q-Q plot of residuals.</p>
+</div>
+<!-- expected:jamovi ch09_9.3 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/9.3-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.3-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-9-3">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/9.3.jpg" aria-label="Guided video for Section 9.3">
+<source src="videos/9.3.mp4" type="video/mp4">
+<a href="videos/9.3.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 9.3 (49 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<!-- code:r ch09_9.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance_score <span class="sc">~</span> tenure_years <span class="sc">+</span> remote_status <span class="sc">+</span> training_hours <span class="sc">+</span> self_efficacy, p)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">vif</span>(m)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>cd <span class="ot">&lt;-</span> <span class="fu">cooks.distance</span>(m); <span class="fu">max</span>(cd); <span class="fu">sum</span>(cd <span class="sc">&gt;</span> <span class="dv">4</span> <span class="sc">/</span> <span class="fu">nrow</span>(p))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">shapiro.test</span>(<span class="fu">residuals</span>(m))</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">durbinWatsonTest</span>(m)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>)); <span class="fu">plot</span>(m); <span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))   <span class="co"># residual, Q-Q and Cook's plots</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>  tenure_years  remote_status training_hours  self_efficacy 
+      1.006152       1.016520       1.682170       1.669487 
+[1] 0.04672171
+[1] 10
+
+    Shapiro-Wilk normality test
+
+data:  residuals(m)
+W = 0.99213, p-value = 0.3559
+
+ lag Autocorrelation D-W Statistic p-value
+   1     -0.03031887       2.06051   0.626
+ Alternative hypothesis: rho != 0</code></pre>
+<p><img src="images/output/r/ch09_9.3-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
+<!-- code:py ch09_9.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, matplotlib.pyplot <span class="im">as</span> plt, statsmodels.formula.api <span class="im">as</span> smf, statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.outliers_influence <span class="im">import</span> variance_inflation_factor</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.stattools <span class="im">import</span> durbin_watson</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> smf.ols(<span class="st">"performance_score ~ tenure_years + C(remote_status) + training_hours + self_efficacy"</span>, p).fit()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> m.model.exog</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>({n: <span class="bu">round</span>(variance_inflation_factor(X, i), <span class="dv">2</span>) <span class="cf">for</span> i, n <span class="kw">in</span> <span class="bu">enumerate</span>(m.model.exog_names) <span class="cf">if</span> i})</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>cd <span class="op">=</span> m.get_influence().cooks_distance[<span class="dv">0</span>]<span class="op">;</span> <span class="bu">print</span>(<span class="st">"max Cook's"</span>, cd.<span class="bu">max</span>().<span class="bu">round</span>(<span class="dv">3</span>))</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stats.shapiro(m.resid))<span class="op">;</span> <span class="bu">print</span>(<span class="st">"Durbin-Watson"</span>, durbin_watson(m.resid))</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>plt.scatter(m.fittedvalues, m.resid, s<span class="op">=</span><span class="dv">10</span>)<span class="op">;</span> plt.axhline(<span class="dv">0</span>)<span class="op">;</span> plt.show()</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>sm.qqplot(m.resid, line<span class="op">=</span><span class="st">"s"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>{'C(remote_status)[T.On-site]': np.float64(1.02), 'tenure_years': np.float64(1.01), 'training_hours': np.float64(1.68), 'self_efficacy': np.float64(1.67)}
+max Cook's 0.047
+ShapiroResult(statistic=np.float64(0.9921297995711108), pvalue=np.float64(0.35593979453119867))
+Durbin-Watson 2.0605100424572123</code></pre>
+<p><img src="images/output/py/ch09_9.3-1.png" class="expected-plot img-fluid"></p>
+<p><img src="images/output/py/ch09_9.3-2.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-2" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-2">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Our result</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VIF</td>
+<td>1.01 to 1.68</td>
+<td>No multicollinearity concern</td>
+</tr>
+<tr class="even">
+<td>Cook’s distance</td>
+<td>Maximum 0.05</td>
+<td>No influential case</td>
+</tr>
+<tr class="odd">
+<td>Residuals vs fitted</td>
+<td>An even band, no curve or funnel</td>
+<td>Linearity and equal variance hold</td>
+</tr>
+<tr class="even">
+<td>Normality of residuals</td>
+<td>Shapiro-Wilk W = .99, p = .36; Q-Q points on the line</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td>Durbin-Watson</td>
+<td>2.06</td>
+<td>No autocorrelation</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note on the Durbin-Watson p-value.</em> jamovi and R find this p-value by simulation, so it changes slightly from run to run (for example, .69 in jamovi and .63 in R). The statistic itself, 2.06, does not change.</p>
+<p><strong>APA:</strong> “Assumption checks were satisfactory: VIFs ≤ 1.68, maximum Cook’s distance = 0.05, and residuals were approximately normal (Shapiro-Wilk p = .36) with constant variance.”</p>
+<!-- E 9.3 -->
+</section>
+<section id="e.-other-possible-results-2" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-2">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>VIF above 5–10</td>
+<td>Multicollinearity: combine or drop overlapping predictors.</td>
+</tr>
+<tr class="even">
+<td>A funnel in the residual plot</td>
+<td>Unequal variance; use robust standard errors or transform Y.</td>
+</tr>
+<tr class="odd">
+<td>A curve in the residual plot</td>
+<td>The relationship isn’t linear; add a squared term.</td>
+</tr>
+<tr class="even">
+<td>One case with Cook’s distance above 1</td>
+<td>It drives the result; report with and without it.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="comparing-models-δr²-aic-and-bic" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-models-δr²-aic-and-bic">9.4 Comparing models: ΔR², AIC and BIC</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
+<p><strong>Hierarchical regression</strong> adds predictors in blocks, chosen by theory, and asks whether each block adds explanation. Typically block 1 holds <strong>controls</strong> (tenure, work arrangement) and block 2 the <strong>predictors of interest</strong>. Compare the models with:</p>
+<ul>
+<li><strong>ΔR²</strong> and its <strong>F test</strong>: how much more variance the new block explains, and whether that increase is significant (for nested models).</li>
+<li><strong>AIC</strong> and <strong>BIC</strong>: information criteria that reward fit but penalize complexity. <strong>Lower is better</strong>; a difference of more than about 10 is strong evidence. BIC penalizes extra predictors more heavily. Unlike ΔR², AIC and BIC can compare non-nested models (fitted to the same cases).</li>
+</ul>
+<p><strong>Why it matters.</strong> “Does training matter?” really means “does it add anything beyond what we already know?” Model comparison answers that, and it is the standard structure of results sections in business journals.</p>
+</section>
+<section id="b.-examples-3" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-3">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Block 1 (controls)</th>
+<th>Block 2 (interest)</th>
+<th>Question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Tenure, work arrangement</td>
+<td>Training, self-efficacy</td>
+<td>Do skills factors add beyond demographics?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Store size, region</td>
+<td>Ad spend, promotion</td>
+<td>Does marketing add beyond store characteristics?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Role, tenure, education</td>
+<td>Gender</td>
+<td>Is there a pay gap beyond legitimate factors?</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Customer age, income</td>
+<td>Service-quality ratings</td>
+<td>Does service add to predicting loyalty?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Model A: ad spend + traffic; Model B: ad spend + promotion</td>
+<td>(non-nested)</td>
+<td>Which set predicts sales better? Compare AIC</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-3" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-3">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<ol type="1">
+<li>In Linear Regression, open <strong>Model Builder</strong>. jamovi starts with all four predictors in <strong>Block 1</strong>. Select <em>training_hours</em> there and click the arrow to take it out, then do the same with <em>self_efficacy</em>, so that Block 1 holds only <em>tenure_years</em> and <em>remote_status</em>. Click <strong>Add New Block</strong> and add <em>training_hours</em> and <em>self_efficacy</em> to <strong>Block 2</strong>.</li>
+</ol>
+<p><img src="images/shots/9.4-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.4-1: The Model Builder with two blocks.</p>
+</div>
+<ol start="2" type="1">
+<li>Under <strong>Model Fit</strong>, tick <strong>R²</strong>, <strong>Adjusted R²</strong>, <strong>AIC</strong>, <strong>BIC</strong>, <strong>RMSE</strong> and <strong>F test</strong>.</li>
+</ol>
+<p><img src="images/shots/9.4-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.4-2: The Model Fit Measures table and the Model Comparisons table.</p>
+</div>
+<!-- expected:jamovi ch09_9.4 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/9.4-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 9.4-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-9-4">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/9.4.jpg" aria-label="Guided video for Section 9.4">
+<source src="videos/9.4.mp4" type="video/mp4">
+<a href="videos/9.4.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 9.4 (1 min 00 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<!-- code:r ch09_9.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>m1 <span class="ot">&lt;-</span> <span class="fu">lm</span>(performance_score <span class="sc">~</span> tenure_years <span class="sc">+</span> remote_status, p)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>m2 <span class="ot">&lt;-</span> <span class="fu">update</span>(m1, . <span class="sc">~</span> . <span class="sc">+</span> training_hours <span class="sc">+</span> self_efficacy)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(m1, m2)                                     <span class="co"># Delta R² F test</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">R2_1 =</span> <span class="fu">summary</span>(m1)<span class="sc">$</span>r.squared, <span class="at">R2_2 =</span> <span class="fu">summary</span>(m2)<span class="sc">$</span>r.squared)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">AIC</span>(m1, m2); <span class="fu">BIC</span>(m1, m2)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">RMSE_1 =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">residuals</span>(m1)<span class="sc">^</span><span class="dv">2</span>)), <span class="at">RMSE_2 =</span> <span class="fu">sqrt</span>(<span class="fu">mean</span>(<span class="fu">residuals</span>(m2)<span class="sc">^</span><span class="dv">2</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>Analysis of Variance Table
+
+Model 1: performance_score ~ tenure_years + remote_status
+Model 2: performance_score ~ tenure_years + remote_status + training_hours + 
+    self_efficacy
+  Res.Df   RSS Df Sum of Sq      F    Pr(&gt;F)    
+1    197 13517                                  
+2    195  7168  2    6349.1 86.362 &lt; 2.2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+       R2_1        R2_2 
+0.002404515 0.470985871 
+   df      AIC
+m1  4 1418.254
+m2  6 1295.388
+   df      BIC
+m1  4 1431.447
+m2  6 1315.177
+ RMSE_1  RMSE_2 
+8.22104 5.98664</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
+<!-- code:py ch09_9.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, numpy <span class="im">as</span> np, statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.anova <span class="im">import</span> anova_lm</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>m1 <span class="op">=</span> smf.ols(<span class="st">"performance_score ~ tenure_years + C(remote_status)"</span>, p).fit()</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>m2 <span class="op">=</span> smf.ols(<span class="st">"performance_score ~ tenure_years + C(remote_status) + training_hours + self_efficacy"</span>, p).fit()</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(anova_lm(m1, m2))                               <span class="co"># Delta R² F test</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> (m1, m2):</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"R2 </span><span class="sc">{</span>m<span class="sc">.</span>rsquared<span class="sc">:.3f}</span><span class="ss">  AIC </span><span class="sc">{</span>m<span class="sc">.</span>aic<span class="sc">:.1f}</span><span class="ss">  BIC </span><span class="sc">{</span>m<span class="sc">.</span>bic<span class="sc">:.1f}</span><span class="ss">  RMSE </span><span class="sc">{</span>np<span class="sc">.</span>sqrt(np.mean(m.resid<span class="op">**</span><span class="dv">2</span>))<span class="sc">:.2f}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>   df_resid           ssr  df_diff      ss_diff          F        Pr(&gt;F)
+0     197.0  13517.099597      0.0          NaN        NaN           NaN
+1     195.0   7167.972167      2.0  6349.127431  86.361932  1.380377e-27
+R2 0.002  AIC 1416.3  BIC 1426.1  RMSE 8.22
+R2 0.471  AIC 1293.4  BIC 1309.9  RMSE 5.99</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-3" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-3">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Model 1 (controls)</th>
+<th>Model 2 (+ training, self-efficacy)</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R²</td>
+<td>.002</td>
+<td>.471</td>
+<td>Controls explain almost nothing</td>
+</tr>
+<tr class="even">
+<td>ΔR²</td>
+<td></td>
+<td>.469, F(2, 195) = 86.4, p &lt; .001</td>
+<td>The skills block adds 47 percentage points of explained variance</td>
+</tr>
+<tr class="odd">
+<td>AIC</td>
+<td>1,418.3</td>
+<td>1,295.4</td>
+<td>123 points lower: overwhelmingly better</td>
+</tr>
+<tr class="even">
+<td>BIC</td>
+<td>1,431.4</td>
+<td>1,315.2</td>
+<td>Same verdict despite the extra predictors</td>
+</tr>
+<tr class="odd">
+<td>RMSE</td>
+<td>8.2 points</td>
+<td>6.0 points</td>
+<td>Predictions are about 2 points more accurate</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note on AIC and BIC.</em> jamovi rounds these to whole numbers (AIC 1418 and 1295; BIC 1431 and 1315). Python’s values are lower (AIC 1,416.3 and 1,293.4; BIC 1,426.1 and 1,309.9) because it does not count the residual variance as a parameter. The differences between the models are the same, and only the differences matter.</p>
+<p><strong>APA:</strong> “Adding training hours and self-efficacy to tenure and work arrangement increased R² from .002 to .471, ΔR² = .469, F(2, 195) = 86.36, p &lt; .001 (AIC 1,418.3 vs 1,295.4).”</p>
+<p><strong>For executives:</strong> “How long people have been here and where they work tells us almost nothing about performance; training and confidence explain nearly half of it.”</p>
+<!-- E 9.4 -->
+</section>
+<section id="e.-other-possible-results-3" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-3">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ΔR² not significant</td>
+<td>The new block adds nothing beyond the controls.</td>
+</tr>
+<tr class="even">
+<td>ΔR² significant but tiny (.01)</td>
+<td>A real but small contribution; judge practical value.</td>
+</tr>
+<tr class="odd">
+<td>AIC prefers one model, BIC another</td>
+<td>BIC penalizes complexity more; prefer the simpler model if the theory allows.</td>
+</tr>
+<tr class="even">
+<td>Adjusted R² falls when predictors are added</td>
+<td>The new predictors are noise.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="chapter-wrap-up" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-wrap-up">9.5 Chapter wrap-up</h2>
+<section id="common-mistakes" class="level3">
+<h3 class="anchored" data-anchor-id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Interpreting a multiple-regression coefficient without “holding the others constant.”</li>
+<li>Comparing unstandardized coefficients measured in different units.</li>
+<li>Treating a significant coefficient as a causal effect.</li>
+<li>Skipping the residual plots and VIF.</li>
+<li>Adding predictors until something is significant (and reporting only that model).</li>
+<li>Extrapolating the line far beyond the observed range of X.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level3">
+<h3 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h3>
+<ol type="1">
+<li>Training’s slope was 0.40 alone and 0.19 with self-efficacy in the model. Explain the change to a manager.</li>
+<li>A regression has R² = .04 and p &lt; .001 with N = 3,000. Is the model useful?</li>
+<li>Two predictors have VIFs of 14. What is happening, and what would you do?</li>
+<li>Model A has AIC 812, Model B 809. Which do you prefer, and how strongly?</li>
+<li>Why should controls usually go in the first block?</li>
+</ol>
+<div class="answers-lock" data-iter="600000" data-salt="Ngshp2HG7i97FyPi2lq2lg==" data-iv="jf6jbCOAT96X9TZ0" data-answers="WuDgOEkLBDlMoouIinJdEVfgiEu2FjS5V12XdJ6igdKNWp7+8f5JRxfl1lfIm50HHXLRLpmXjGmBQEe8Sdwuq/MBOIDR5RLaqdP1R9xn9BKhW5/LkDyYRcbFF9Wid4+6GKXkzWsT/aFfyNThIQnXouPGeL93vXn+UBwiJWJ6oLPoLh+E1xgUfpdBPSxAwPTG4zoMDADvcNgxfj31YbD2+87FWxvXBNCD9lI5hJQY8aViC3r4scGox9H4h04FxZ5mQ1ibY1l8hi8g5YfqOFDAck52IclZiVzgH4BZho0nJgEc2DC2ugaudznUQgTpbj6bXVezp1gCQV5u8eBh3BQK7JTG1tkGI2PvKaR7TiakwPtk0DqcPG7uD40S/4Tz8wqI+hQgzW1fSzhj/N6mp/rMVGeQgcyhlp4+HuOqWQJ5ZvBRErjfPL5ilDZCuNNpDyNbP8SlimOzTcSnS9EWVrYT1MFk7SDRnTVy6wsU1pIrNCzmtEeQ8AbJgILrGJFcrlahhmsr/MhdysrNQsToVXd7hzQpMiukfCbNoZ8+wgGeEp/F/Rq/pOdfaBjic24QENtTJuXYc/dM4f4C3p1ANRM7i1wvRIavfuv5Bfl3UpiYqNOTW7tf2psCYqwNt4SAygnzpkrY22M9sH+PznOUzr10scYZLe/az035V1qdj+cOju5dqJWRMwOa8LpaHIjetSKVoZtte5qW+xUcQi/mz+0pkBCBlSasdZXA34Z8emqd/7CGC3D5fsS/r9B3+7l/I0r9gy9zGSo5EruvPBvwKIOIo8/e3VbIZvHQxytTfNifcXJQXknG2BOjDX0INH98E7/me8gIhdt7tA0UTJWk4bsSmkkHdQJvnP6ek9dpmPjTkEG4drzNNS3EsJO4oGJ95UTAfy8ZgcnB8UPr/0jXzxFM1PDUtZled7lnuk1xZMIgdfrAYzkSujkCksUseBl8FbdFzNo8+hsFPqD0ZP7Sd1OjP5XwE4J08+5r9SCXufd2Ytjmm1FoNHxU2QGzaFRh0eo+pYZEzjcpLkrUjy0JzlzhNQ=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+</section>
+<section id="key-terms" class="level3">
+<h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
+<p>Least squares, intercept, slope, residual, R², adjusted R², standard error of the estimate, RMSE, partial effect, standardized coefficient (β), dummy predictor, reference level, linearity, independence, homoscedasticity, multicollinearity, VIF, influential case, Cook’s distance, Durbin-Watson, hierarchical regression, ΔR², AIC, BIC.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-08.html" class="pagination-link" aria-label="Chapter 8: One Model, Many Tests: the General Linear Model">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chapter 8: One Model, Many Tests: the General Linear Model</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-10.html" class="pagination-link" aria-label="Chapter 10: Comparing Groups and Coding Categories">
+        <span class="nav-page-text"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Muhammad Usama Islam. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>, except where noted.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="assets/guided-videos.js"></script>
+<script src="assets/glossary-search.js"></script>
+<script src="assets/answers-lock.js"></script>
+
+
+
+
+</body></html>

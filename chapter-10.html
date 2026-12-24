@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 10: Comparing Groups and Coding Categories – Applied Statistics for Business Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-11.html" rel="next">
+<link href="./chapter-09.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-efec5b6dd8872c6e5757b6f62dc9f8b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/glossary.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-08.html">Modeling</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Applied Statistics for Business Research</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/usamaislamresearch/dba710-textbook" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Preparing and describing data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-00.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 0: Data Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Variables, Measurement, and Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Center, Spread, and Uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Clean Data and the Normal Curve</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Testing and measuring</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Association and Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Reliability and Validity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Building Measures and Reducing Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: One Model, Many Tests: the General Linear Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: Categorical and Count Outcomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Latent Variables and Segments</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Judging and reporting</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Cause, Robustness and Bayesian Thinking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Telling the Story: Graphics, Tables and Presentations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Statistics in Practice</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./jamovi-modules.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Adding jamovi modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guided-videos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Guided jamovi videos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-chart.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-python.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Python code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./coverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic coverage map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./further-reading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Further reading by chapter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#one-way-anova-and-post-hoc-tests" id="toc-one-way-anova-and-post-hoc-tests" class="nav-link active" data-scroll-target="#one-way-anova-and-post-hoc-tests">10.1 One-way ANOVA and post hoc tests</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters" id="toc-a.-theory-what-it-is-and-why-it-matters" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples" id="toc-b.-examples" class="nav-link" data-scroll-target="#b.-examples">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it" id="toc-c.-how-to-do-it" class="nav-link" data-scroll-target="#c.-how-to-do-it">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output" id="toc-d.-reading-the-output" class="nav-link" data-scroll-target="#d.-reading-the-output">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results" id="toc-e.-other-possible-results" class="nav-link" data-scroll-target="#e.-other-possible-results">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#factorial-anova-two-factors-and-their-interaction" id="toc-factorial-anova-two-factors-and-their-interaction" class="nav-link" data-scroll-target="#factorial-anova-two-factors-and-their-interaction">10.2 Factorial ANOVA: two factors and their interaction</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-1" id="toc-a.-theory-what-it-is-and-why-it-matters-1" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-1" id="toc-b.-examples-1" class="nav-link" data-scroll-target="#b.-examples-1">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-1" id="toc-c.-how-to-do-it-1" class="nav-link" data-scroll-target="#c.-how-to-do-it-1">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-1" id="toc-d.-reading-the-output-1" class="nav-link" data-scroll-target="#d.-reading-the-output-1">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-1" id="toc-e.-other-possible-results-1" class="nav-link" data-scroll-target="#e.-other-possible-results-1">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#repeated-measures-and-mixed-designs" id="toc-repeated-measures-and-mixed-designs" class="nav-link" data-scroll-target="#repeated-measures-and-mixed-designs">10.3 Repeated measures and mixed designs</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-2" id="toc-a.-theory-what-it-is-and-why-it-matters-2" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-2" id="toc-b.-examples-2" class="nav-link" data-scroll-target="#b.-examples-2">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-2" id="toc-c.-how-to-do-it-2" class="nav-link" data-scroll-target="#c.-how-to-do-it-2">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-2" id="toc-d.-reading-the-output-2" class="nav-link" data-scroll-target="#d.-reading-the-output-2">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-2" id="toc-e.-other-possible-results-2" class="nav-link" data-scroll-target="#e.-other-possible-results-2">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#when-anovas-assumptions-fail-kruskal-wallis" id="toc-when-anovas-assumptions-fail-kruskal-wallis" class="nav-link" data-scroll-target="#when-anovas-assumptions-fail-kruskal-wallis">10.4 When ANOVA’s assumptions fail: Kruskal-Wallis</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-3" id="toc-a.-theory-what-it-is-and-why-it-matters-3" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-3" id="toc-b.-examples-3" class="nav-link" data-scroll-target="#b.-examples-3">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-3" id="toc-c.-how-to-do-it-3" class="nav-link" data-scroll-target="#c.-how-to-do-it-3">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-3" id="toc-d.-reading-the-output-3" class="nav-link" data-scroll-target="#d.-reading-the-output-3">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-3" id="toc-e.-other-possible-results-3" class="nav-link" data-scroll-target="#e.-other-possible-results-3">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#coding-categories-and-manova-concepts" id="toc-coding-categories-and-manova-concepts" class="nav-link" data-scroll-target="#coding-categories-and-manova-concepts">10.5 Coding categories and MANOVA (concepts)</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-4" id="toc-a.-theory-what-it-is-and-why-it-matters-4" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-4" id="toc-b.-examples-4" class="nav-link" data-scroll-target="#b.-examples-4">B. Examples</a></li>
+  <li><a href="#d.-reading-the-output-in-published-papers" id="toc-d.-reading-the-output-in-published-papers" class="nav-link" data-scroll-target="#d.-reading-the-output-in-published-papers">D. Reading the output (in published papers)</a></li>
+  <li><a href="#e.-other-possible-results-4" id="toc-e.-other-possible-results-4" class="nav-link" data-scroll-target="#e.-other-possible-results-4">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#chapter-wrap-up" id="toc-chapter-wrap-up" class="nav-link" data-scroll-target="#chapter-wrap-up">10.6 Chapter wrap-up</a>
+  <ul class="collapse">
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes">Common mistakes</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  <li><a href="#key-terms" id="toc-key-terms" class="nav-link" data-scroll-target="#key-terms">Key terms</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-08.html">Modeling</a></li><li class="breadcrumb-item"><a href="./chapter-10.html"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Pathway position:</strong> Compare. When there are more than two groups, or two grouping factors at once, or the same people measured several times, t-tests are no longer enough. ANOVA and its relatives compare all the groups in one test and then show which differ.</p>
+<p><strong>After this chapter you will be able to:</strong></p>
+<ol type="1">
+<li>Run a one-way ANOVA (Welch’s by default), read the F test and η², and follow up with post hoc tests.</li>
+<li>Run a factorial ANOVA and interpret main effects and interactions.</li>
+<li>Analyze repeated measurements on the same people, including mixed designs, and check sphericity.</li>
+<li>Use the rank-based alternatives (Kruskal-Wallis, Friedman) when ANOVA’s assumptions fail.</li>
+<li>Explain how categorical predictors are coded and what MANOVA adds (concepts only).</li>
+</ol>
+<!-- guided-header -->
+<section id="guided-exercise" class="level4 guided">
+<h4 class="anchored" data-anchor-id="guided-exercise">Guided exercise</h4>
+<p><strong>Objective.</strong> Compare several groups, two factors and repeated measurements, with rank-based alternatives.</p>
+<p><strong>Data required.</strong> <em>DBA710_Employee_Survey_clean.csv</em>, <em>DBA710_Practice_Set.csv</em> (see <a href="./datasets.html">Datasets</a>)</p>
+<p><strong>Software prerequisites.</strong> jamovi; or R or Python with the packages in <a href="./index.html">Getting started</a></p>
+<p><strong>Deliverable.</strong> Module 10 assignment: the analyses in this chapter, exported as a PDF with your annotations (jamovi: <strong>☰ → Export → PDF</strong>; R or Python: a rendered script or notebook)</p>
+</section>
+<p><strong>The business question.</strong> The CFO wants to know how pay differs across departments and education levels. The CHRO asks whether satisfaction rose over the three quarters after the hybrid policy, and whether it rose more for hybrid workers. This chapter uses <code>DBA710_Employee_Survey_clean.csv</code> (with the three executive salaries filtered out: <code>salary &lt; 200000</code>) and <code>DBA710_Practice_Set.csv</code>.</p>
+<!-- videos-link -->
+<p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
+<section id="one-way-anova-and-post-hoc-tests" class="level2">
+<h2 class="anchored" data-anchor-id="one-way-anova-and-post-hoc-tests">10.1 One-way ANOVA and post hoc tests</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
+<p>Comparing five departments with t-tests would take ten tests, and with ten tests at α = .05 the chance of at least one false alarm rises to about 40% (<strong>family-wise error</strong>). One-way <strong>ANOVA</strong> tests all the groups at once: are any of the means different?</p>
+<p>ANOVA splits the variation in the outcome into <strong>between-group</strong> variation (how far group means sit from the overall mean) and <strong>within-group</strong> variation (how far individuals sit from their own group’s mean). The <strong>F ratio</strong> compares the two:</p>
+<p><span class="math display">\[
+F = \frac{\text{variance between groups}}{\text{variance within groups}}
+\]</span></p>
+<p>F near 1 means the group differences are no bigger than the noise. Effect size: <strong>η²</strong> (or the less biased <strong>ω²</strong>), the share of variance explained by the groups: about .01 small, .06 medium, .14 large.</p>
+<p>A significant F says only that <em>some</em> means differ. <strong>Post hoc tests</strong> compare every pair while controlling family-wise error: <strong>Tukey</strong> when variances are equal, <strong>Games-Howell</strong> when they are not. As with two groups, <strong>Welch’s ANOVA</strong> does not assume equal variances and is the safer default; Levene’s test describes how different the spreads are.</p>
+<p><strong>Why it matters.</strong> Most business comparisons involve several groups: regions, stores, product lines, departments. ANOVA plus post hoc tests says which differences are real without the false alarms of many separate t-tests.</p>
+</section>
+<section id="b.-examples" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Outcome</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Does pay differ across the five departments?</td>
+<td><code>salary</code></td>
+<td><code>department</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Do the three work arrangements differ in engagement?</td>
+<td><code>engagement_mean</code></td>
+<td><code>remote_status</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Does customer satisfaction differ across the three store regions?</td>
+<td>satisfaction</td>
+<td>region</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Which of four email subject lines gets the highest open rate per campaign?</td>
+<td>open rate</td>
+<td>subject line</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Do small, medium and large stores differ in monthly sales?</td>
+<td>sales</td>
+<td>store size</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Does training differ across education levels?</td>
+<td><code>training_hours</code></td>
+<td><code>education</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<ol type="1">
+<li>Apply the filter <code>salary &lt; 200000</code> (<strong>Data → Filters</strong>). <strong>Analyses → ANOVA → One-Way ANOVA.</strong> <em>salary</em> in <strong>Dependent Variables</strong>, <em>department</em> in <strong>Grouping Variable</strong>. Tick <strong>Don’t assume equal (Welch’s)</strong> and <strong>Assume equal (Fisher’s)</strong>.</li>
+</ol>
+<p><img src="images/shots/10.1-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.1-1: The One-Way ANOVA dialog with Welch’s and Fisher’s tests ticked.</p>
+</div>
+<ol start="2" type="1">
+<li>Under <strong>Additional Statistics</strong>, tick <strong>Descriptives table</strong> and <strong>Descriptives plots</strong>. Under <strong>Assumption Checks</strong>, tick <strong>Homogeneity test</strong> and <strong>Normality test</strong>.</li>
+<li>Under <strong>Post-Hoc Tests</strong>, choose <strong>Tukey (equal variances)</strong>, or <strong>Games-Howell (unequal variances)</strong>. Games-Howell is the partner of Welch’s ANOVA, so use it when Welch’s F is the test you report, and always when Levene’s test is significant. The figure shows Tukey; run the analysis again with Games-Howell to get the values used in the report below.</li>
+</ol>
+<p><img src="images/shots/10.1-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.1-2: The ANOVA tables, descriptives plot and Tukey post hoc table.</p>
+</div>
+<ol start="4" type="1">
+<li>For η², run the same model in <strong>ANOVA → ANOVA</strong> and tick <strong>η²</strong> and <strong>ω²</strong>.</li>
+</ol>
+<p><img src="images/shots/10.1-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.1-3: The ANOVA → ANOVA table with η² and ω².</p>
+</div>
+<!-- expected:jamovi ch10_10.1 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/10.1-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.1-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-10-1">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/10.1.jpg" aria-label="Guided video for Section 10.1">
+<source src="videos/10.1.mp4" type="video/mp4">
+<a href="videos/10.1.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 10.1 (1 min 56 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<!-- code:r ch10_10.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>))</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">subset</span>(d, salary <span class="sc">&lt;</span> <span class="dv">200000</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">aggregate</span>(salary <span class="sc">~</span> department, s, <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(x), <span class="at">mean =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x)))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">leveneTest</span>(salary <span class="sc">~</span> <span class="fu">factor</span>(department), s)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">aov</span>(salary <span class="sc">~</span> department, s); <span class="fu">summary</span>(a)          <span class="co"># Fisher's ANOVA</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">eta_squared</span>(a); effectsize<span class="sc">::</span><span class="fu">omega_squared</span>(a)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(salary <span class="sc">~</span> department, s)                   <span class="co"># Welch's ANOVA</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(a)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(salary <span class="sc">~</span> department, s, <span class="at">las =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>  department salary.n salary.mean salary.sd
+1    Finance    45.00    65704.44  12316.41
+2         HR    31.00    54141.94  12756.74
+3  Marketing    58.00    61848.28  13594.66
+4 Operations   111.00    51781.08  12027.44
+5      Sales   149.00    53765.10  11889.54
+Levene's Test for Homogeneity of Variance (center = median)
+       Df F value Pr(&gt;F)
+group   4  0.3858 0.8188
+      389               
+             Df    Sum Sq   Mean Sq F value   Pr(&gt;F)    
+department    4 9.031e+09 2.258e+09    14.9 2.42e-11 ***
+Residuals   389 5.893e+10 1.515e+08                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# Effect Size for ANOVA
+
+Parameter  | Eta2 |       95% CI
+--------------------------------
+department | 0.13 | [0.08, 1.00]
+
+- One-sided CIs: upper bound fixed at [1.00].# Effect Size for ANOVA
+
+Parameter  | Omega2 |       95% CI
+----------------------------------
+department |   0.12 | [0.07, 1.00]
+
+- One-sided CIs: upper bound fixed at [1.00].
+    One-way analysis of means (not assuming equal variances)
+
+data:  salary and department
+F = 14.18, num df = 4.00, denom df = 119.22, p-value = 1.701e-09
+
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = salary ~ department, data = s)
+
+$department
+                            diff         lwr       upr     p adj
+HR-Finance           -11562.5090 -19435.5580 -3689.460 0.0006518
+Marketing-Finance     -3856.1686 -10556.8910  2844.554 0.5129592
+Operations-Finance   -13923.3634 -19884.3455 -7962.381 0.0000000
+Sales-Finance        -11939.3438 -17676.8707 -6201.817 0.0000002
+Marketing-HR           7706.3404    201.8116 15210.869 0.0408413
+... (5 more lines)</code></pre>
+<p><img src="images/output/r/ch10_10.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<!-- code:py ch10_10.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, pingouin <span class="im">as</span> pg</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> d[d[<span class="st">"salary"</span>] <span class="op">&lt;</span> <span class="dv">200000</span>]</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(s.groupby(<span class="st">"department"</span>)[<span class="st">"salary"</span>].agg([<span class="st">"count"</span>, <span class="st">"mean"</span>, <span class="st">"std"</span>]).<span class="bu">round</span>(<span class="dv">0</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.homoscedasticity(s, dv<span class="op">=</span><span class="st">"salary"</span>, group<span class="op">=</span><span class="st">"department"</span>))   <span class="co"># Levene</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.anova(s, dv<span class="op">=</span><span class="st">"salary"</span>, between<span class="op">=</span><span class="st">"department"</span>, detailed<span class="op">=</span><span class="va">True</span>))   <span class="co"># Fisher's, with eta2</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.welch_anova(s, dv<span class="op">=</span><span class="st">"salary"</span>, between<span class="op">=</span><span class="st">"department"</span>))</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.pairwise_tukey(s, dv<span class="op">=</span><span class="st">"salary"</span>, between<span class="op">=</span><span class="st">"department"</span>))</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>s.boxplot(column<span class="op">=</span><span class="st">"salary"</span>, by<span class="op">=</span><span class="st">"department"</span>, rot<span class="op">=</span><span class="dv">45</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>            count     mean      std
+department                         
+Finance        45  65704.0  12316.0
+HR             31  54142.0  12757.0
+Marketing      58  61848.0  13595.0
+Operations    111  51781.0  12027.0
+Sales         149  53765.0  11890.0
+               W      pval  equal_var
+levene  0.385843  0.818771       True
+       Source            SS   DF  ...          F         p_unc       np2
+0  department  9.031147e+09    4  ...  14.905031  2.419353e-11  0.132897
+1      Within  5.892501e+10  389  ...        NaN           NaN       NaN
+
+[2 rows x 7 columns]
+       Source  ddof1       ddof2          F         p_unc       np2
+0  department      4  119.217553  14.180015  1.701115e-09  0.132897
+            A           B        mean_A  ...         T       p_tukey    hedges
+0     Finance          HR  65704.444444  ...  4.024921  6.518070e-04  0.915829
+1     Finance   Marketing  65704.444444  ...  1.577185  5.129592e-01  0.293220
+2     Finance  Operations  65704.444444  ...  6.401394  4.432463e-09  1.144065
+3     Finance       Sales  65704.444444  ...  5.703008  2.323652e-07  0.991987
+4          HR   Marketing  54141.935484  ... -2.814317  4.084133e-02 -0.573910
+5          HR  Operations  54141.935484  ...  0.944262  8.793725e-01  0.192673
+6          HR       Sales  54141.935484  ...  0.155101  9.998697e-01  0.031166
+7   Marketing  Operations  61848.275862  ...  5.048537  6.778755e-06  0.796381
+8   Marketing       Sales  61848.275862  ...  4.243546  2.654339e-04  0.650151
+9  Operations       Sales  51781.081081  ... -1.285698  7.002095e-01 -0.165564
+
+[10 rows x 9 columns]</code></pre>
+<p><img src="images/output/py/ch10_10.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Group means</td>
+<td>Finance $65,704; Marketing $61,848; HR $54,142; Sales $53,765; Operations $51,781</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Levene’s test</td>
+<td>F(4, 389) = 0.47, p = .76</td>
+<td>Similar spread in every department</td>
+</tr>
+<tr class="odd">
+<td>Normality test</td>
+<td>Shapiro-Wilk W = .97, p &lt; .001</td>
+<td>The residuals are not perfectly normal, but with 394 people the ANOVA is still trustworthy (see the note below)</td>
+</tr>
+<tr class="even">
+<td>Fisher’s ANOVA</td>
+<td>F(4, 389) = 14.91, p &lt; .001, η² = .13</td>
+<td>Departments differ; department explains 13% of pay differences (a large effect)</td>
+</tr>
+<tr class="odd">
+<td>Welch’s ANOVA</td>
+<td>F(4, 119.2) = 14.18, p &lt; .001</td>
+<td>Same conclusion without assuming equal variances</td>
+</tr>
+<tr class="even">
+<td>Tukey post hoc</td>
+<td>Finance and Marketing each pay more than HR, Sales and Operations (p ≤ .04); Finance vs Marketing p = .51; no significant differences among HR, Sales and Operations</td>
+<td>Goes with Fisher’s ANOVA, because both assume equal variances</td>
+</tr>
+<tr class="odd">
+<td>Games-Howell post hoc</td>
+<td>Finance pays more than HR (p = .002), Sales and Operations (p &lt; .001); Marketing pays more than Sales (p = .001) and Operations (p &lt; .001); Marketing vs HR p = .073; Finance vs Marketing p = .56</td>
+<td>Goes with Welch’s ANOVA. One pair changes: the Marketing–HR gap is no longer significant, partly because HR has only 31 people</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note on Levene’s test.</em> R and Python show F = 0.39, p = .82. They measure each group’s spread around its median, while jamovi measures it around the mean. The conclusion is the same.</p>
+<p><em>Note on normality.</em> jamovi warns that a low p-value suggests a violation of normality. In large samples this test flags even small departures, and ANOVA tolerates them when every group has about 30 people or more, as here (the smallest, HR, has 31). With small or badly skewed groups, use the Kruskal-Wallis test (section 10.4).</p>
+<p><strong>APA:</strong> “Salary differed across departments, Welch’s F(4, 119.2) = 14.18, p &lt; .001, η² = .13. Games-Howell tests showed that Finance (M = $65,704) paid more than HR (M = $54,142), Sales (M = $53,765) and Operations (M = $51,781), and that Marketing (M = $61,848) paid more than Sales and Operations; the Marketing–HR difference was not significant, p = .073.”</p>
+<p><em>Note on software.</em> For Games-Howell, use <code>jmv::anovaOneW(..., phMethod = "gamesHowell")</code> in R (package <em>jmv</em>) and <code>pg.pairwise_gameshowell(...)</code> in Python.</p>
+<p><strong>For executives:</strong> “Finance pays the most: about $12,000–$14,000 more than HR, Sales and Operations. Marketing pays about $8,000–$10,000 more than Sales and Operations; its lead over HR is less certain.”</p>
+<!-- E 10.1 -->
+</section>
+<section id="e.-other-possible-results" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F significant but no Tukey pair significant</td>
+<td>Can happen with borderline results; report the omnibus effect and the largest differences.</td>
+</tr>
+<tr class="even">
+<td>Levene significant</td>
+<td>Use Welch’s ANOVA and Games-Howell.</td>
+</tr>
+<tr class="odd">
+<td>η² = .01</td>
+<td>Groups differ only trivially.</td>
+</tr>
+<tr class="even">
+<td>All groups differ from each other</td>
+<td>A clear ordering; report it with the means.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="factorial-anova-two-factors-and-their-interaction" class="level2">
+<h2 class="anchored" data-anchor-id="factorial-anova-two-factors-and-their-interaction">10.2 Factorial ANOVA: two factors and their interaction</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
+<p>A <strong>factorial ANOVA</strong> studies two (or more) grouping factors at once. It tests:</p>
+<ul>
+<li>A <strong>main effect</strong> for each factor: does it matter, averaging over the other factor?</li>
+<li>The <strong>interaction</strong>: does the effect of one factor <em>depend on</em> the level of the other? In a plot of means, non-parallel lines suggest an interaction.</li>
+</ul>
+<p>If the interaction is significant, interpret the main effects with care, and describe the <strong>simple effects</strong> (the effect of one factor at each level of the other). Effect size: <strong>partial η²</strong>.</p>
+<p><strong>Why it matters.</strong> “It depends” is often the real business answer: a promotion may lift sales in large stores but not small ones; a training program may help new hires more than veterans. Only an interaction test can show that.</p>
+</section>
+<section id="b.-examples-1" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-1">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Factor A</th>
+<th>Factor B</th>
+<th>Interaction question</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Do department and having a degree both affect pay?</td>
+<td><code>department</code></td>
+<td>degree (yes/no)</td>
+<td>Is the degree premium the same in every department?</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Do promotion and store size affect sales?</td>
+<td>promotion</td>
+<td>store size</td>
+<td>Does promotion work better in large stores?</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Do work arrangement and gender affect engagement?</td>
+<td><code>remote_status</code></td>
+<td><code>gender</code></td>
+<td>Does hybrid work suit one group more?</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Do price and packaging affect purchase intent in an experiment?</td>
+<td>price level</td>
+<td>package design</td>
+<td>Does the premium package justify a higher price?</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Do new layout and region affect customer satisfaction?</td>
+<td>layout</td>
+<td>region</td>
+<td>Does the layout work everywhere?</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-1" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-1">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<ol type="1">
+<li>Create a degree variable: <strong>Data → Transform</strong> on <em>education</em>: <code>if $source == "Bachelor" or $source == "Master" or $source == "Doctorate" use "Degree"</code>, <code>else use "No degree"</code>. Name it <em>degree</em>.</li>
+</ol>
+<p><img src="images/shots/10.2-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.2-1: The Transform rules creating <em>degree</em>.</p>
+</div>
+<ol start="2" type="1">
+<li><strong>ANOVA → ANOVA.</strong> <em>salary</em> as <strong>Dependent Variable</strong>, <em>department</em> and <em>degree</em> in <strong>Fixed Factors</strong>. Tick <strong>partial η²</strong>. jamovi includes the interaction automatically.</li>
+</ol>
+<p><img src="images/shots/10.2-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.2-2: The factorial ANOVA table with the interaction row.</p>
+</div>
+<ol start="3" type="1">
+<li>Under <strong>Estimated Marginal Means</strong>, add <em>department</em> and <em>degree</em> as one term to plot the cell means. For the mean salary with and without a degree, run <strong>Exploration → Descriptives</strong> with <em>salary</em> in <strong>Variables</strong> and <em>degree</em> in <strong>Split by</strong>.</li>
+</ol>
+<p><img src="images/shots/10.2-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.2-3: The marginal means plot: one line per degree group across departments.</p>
+</div>
+<!-- expected:jamovi ch10_10.2 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/10.2-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.2-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-10-2">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/10.2.jpg" aria-label="Guided video for Section 10.2">
+<source src="videos/10.2.mp4" type="video/mp4">
+<a href="videos/10.2.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 10.2 (2 min 12 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<!-- code:r ch10_10.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(car)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>))</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>s <span class="ot">&lt;-</span> <span class="fu">subset</span>(d, salary <span class="sc">&lt;</span> <span class="dv">200000</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>s<span class="sc">$</span>degree <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(s<span class="sc">$</span>education <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Bachelor"</span>, <span class="st">"Master"</span>, <span class="st">"Doctorate"</span>), <span class="st">"Degree"</span>, <span class="st">"No degree"</span>)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">lm</span>(salary <span class="sc">~</span> department <span class="sc">*</span> degree, s,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">contrasts =</span> <span class="fu">list</span>(<span class="at">department =</span> contr.sum, <span class="at">degree =</span> contr.sum))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="fu">Anova</span>(m, <span class="at">type =</span> <span class="dv">3</span>)</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>effectsize<span class="sc">::</span><span class="fu">eta_squared</span>(<span class="fu">Anova</span>(m, <span class="at">type =</span> <span class="dv">3</span>), <span class="at">partial =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(s, <span class="fu">interaction.plot</span>(department, degree, salary, <span class="at">las =</span> <span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>Anova Table (Type III tests)
+
+Response: salary
+                      Sum Sq  Df   F value    Pr(&gt;F)    
+(Intercept)       8.5064e+11   1 6720.1349 &lt; 2.2e-16 ***
+department        6.8858e+09   4   13.5996 2.227e-10 ***
+degree            8.0871e+09   1   63.8887 1.559e-14 ***
+department:degree 8.5598e+07   4    0.1691    0.9541    
+Residuals         4.8607e+10 384                        
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+# Effect Size for ANOVA (Type III)
+
+Parameter         | Eta2 (partial) |       95% CI
+-------------------------------------------------
+department        |           0.12 | [0.07, 1.00]
+degree            |           0.14 | [0.09, 1.00]
+department:degree |       1.76e-03 | [0.00, 1.00]
+
+- One-sided CIs: upper bound fixed at [1.00].</code></pre>
+<p><img src="images/output/r/ch10_10.2-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<!-- code:py ch10_10.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, statsmodels.formula.api <span class="im">as</span> smf, statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>s <span class="op">=</span> d[d[<span class="st">"salary"</span>] <span class="op">&lt;</span> <span class="dv">200000</span>].copy()</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>s[<span class="st">"degree"</span>] <span class="op">=</span> s[<span class="st">"education"</span>].isin([<span class="st">"Bachelor"</span>, <span class="st">"Master"</span>, <span class="st">"Doctorate"</span>]).<span class="bu">map</span>({<span class="va">True</span>: <span class="st">"Degree"</span>, <span class="va">False</span>: <span class="st">"No degree"</span>})</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>m <span class="op">=</span> smf.ols(<span class="st">"salary ~ C(department, Sum) * C(degree, Sum)"</span>, s).fit()</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> sm.stats.anova_lm(m, typ<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>a[<span class="st">"partial_eta2"</span>] <span class="op">=</span> a[<span class="st">"sum_sq"</span>] <span class="op">/</span> (a[<span class="st">"sum_sq"</span>] <span class="op">+</span> a.loc[<span class="st">"Residual"</span>, <span class="st">"sum_sq"</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(a)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>s.groupby([<span class="st">"department"</span>, <span class="st">"degree"</span>])[<span class="st">"salary"</span>].mean().unstack().plot(marker<span class="op">=</span><span class="st">"o"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>                                         sum_sq  ...  partial_eta2
+Intercept                          8.506418e+11  ...      0.945947
+C(department, Sum)                 6.885789e+09  ...      0.124084
+C(degree, Sum)                     8.087098e+09  ...      0.142644
+C(department, Sum):C(degree, Sum)  8.559765e+07  ...      0.001758
+Residual                           4.860713e+10  ...      0.500000
+
+[5 rows x 5 columns]</code></pre>
+<p><img src="images/output/py/ch10_10.2-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-1" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-1">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Department main effect</td>
+<td>F(4, 384) = 13.60, p &lt; .001, partial η² = .12</td>
+<td>Departments differ in pay, as in 10.1</td>
+</tr>
+<tr class="even">
+<td>Degree main effect</td>
+<td>F(1, 384) = 63.89, p &lt; .001, partial η² = .14; means $60,182 (degree) vs $49,228 (no degree)</td>
+<td>A degree goes with about $11,000 more pay</td>
+</tr>
+<tr class="odd">
+<td>Interaction</td>
+<td>F(4, 384) = 0.17, p = .95, partial η² &lt; .01</td>
+<td>No evidence that the degree premium differs between departments: the lines in the plot are close to parallel</td>
+</tr>
+</tbody>
+</table>
+<p><strong>APA:</strong> “A 5 (department) × 2 (degree) ANOVA showed main effects of department, F(4, 384) = 13.60, p &lt; .001, partial η² = .12, and degree, F(1, 384) = 63.89, p &lt; .001, partial η² = .14, with no significant interaction, F(4, 384) = 0.17, p = .95, partial η² &lt; .01.”</p>
+<p><strong>For executives:</strong> “Employees with a degree earn about $11,000 more, and we see no sign that this gap differs between departments.”</p>
+<!-- E 10.2 -->
+</section>
+<section id="e.-other-possible-results-1" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-1">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Significant interaction</td>
+<td>The effect of one factor depends on the other; describe simple effects.</td>
+</tr>
+<tr class="even">
+<td>Interaction plus main effects</td>
+<td>Interpret main effects cautiously; they average over different patterns.</td>
+</tr>
+<tr class="odd">
+<td>Crossing lines</td>
+<td>The effect reverses between groups: the main effect can be misleading.</td>
+</tr>
+<tr class="even">
+<td>No effects at all</td>
+<td>Neither factor relates to the outcome in this sample.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="repeated-measures-and-mixed-designs" class="level2">
+<h2 class="anchored" data-anchor-id="repeated-measures-and-mixed-designs">10.3 Repeated measures and mixed designs</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
+<p>When the <strong>same people</strong> are measured three or more times (quarterly surveys, before-during-after), use <strong>repeated-measures ANOVA</strong>, the extension of the paired t-test. It removes stable differences between people, so it is powerful. A <strong>mixed design</strong> adds a <strong>between-subjects</strong> factor (for example on-site vs hybrid), and its key question is the <strong>interaction</strong>: did the change over time differ between groups?</p>
+<p>Repeated-measures ANOVA assumes <strong>sphericity</strong>: the variances of the differences between every pair of time points are equal. Check it with Mauchly’s test; if it fails, use the <strong>Greenhouse-Geisser</strong> correction (jamovi applies it with a tick). The rank-based alternative for one group measured several times is the <strong>Friedman test</strong>. Mixed (multilevel) models (Chapter 15) handle missing waves and unequal timing better.</p>
+<p><strong>Why it matters.</strong> Change over time is how managers judge programs: did satisfaction climb after the policy, did sales hold after the promotion ended? Treating repeated measures as independent groups wastes power and misstates the uncertainty.</p>
+</section>
+<section id="b.-examples-2" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-2">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Within (time)</th>
+<th>Between</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Did satisfaction change over three quarters, and differently for hybrid workers?</td>
+<td>Q1, Q2, Q3</td>
+<td><code>remote_status</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Did the same stores’ sales change before, during and after a campaign?</td>
+<td>3 periods</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Did trainees’ skill scores rise across three assessments?</td>
+<td>3 assessments</td>
+<td>training format</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Do customers rate three package designs differently (each customer sees all three)?</td>
+<td>3 designs</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Did monthly engagement change after a manager change?</td>
+<td>6 months</td>
+<td>team</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-2" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-2">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<ol type="1">
+<li>Open <em>DBA710_Practice_Set.csv</em>. <strong>ANOVA → Repeated Measures ANOVA.</strong> In <strong>Repeated Measures Factors</strong>, rename the factor <em>quarter</em> with levels Q1, Q2, Q3. Drag <em>sat_q1</em>, <em>sat_q2</em>, <em>sat_q3</em> into <strong>Repeated Measures Cells</strong>, and <em>remote_status</em> into <strong>Between Subject Factors</strong>.</li>
+</ol>
+<p><img src="images/shots/10.3-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.3-1: The Repeated Measures ANOVA dialog with the quarter factor and remote status.</p>
+</div>
+<ol start="2" type="1">
+<li>Tick <strong>partial η²</strong>. Under <strong>Assumption Checks</strong>, tick <strong>Sphericity tests</strong> and <strong>Sphericity corrections: Greenhouse-Geisser</strong>.</li>
+<li>Under <strong>Estimated Marginal Means</strong>, add <em>quarter</em> and <em>remote_status</em> as one term to plot the lines. Tick <strong>Marginal means tables</strong> to see the six means as numbers.</li>
+</ol>
+<p><img src="images/shots/10.3-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.3-2: The within- and between-subjects tables and the marginal means plot.</p>
+</div>
+<ol start="4" type="1">
+<li>For the rank-based alternative: <strong>ANOVA → Repeated Measures ANOVA (Friedman)</strong> with the three quarters.</li>
+</ol>
+<p><img src="images/shots/10.3-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.3-3: The Friedman test result.</p>
+</div>
+<!-- expected:jamovi ch10_10.3 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/10.3-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.3-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-10-3">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/10.3.jpg" aria-label="Guided video for Section 10.3">
+<source src="videos/10.3.mp4" type="video/mp4">
+<a href="videos/10.3.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 10.3 (2 min 02 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<!-- code:r ch10_10.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">reshape</span>(p[, <span class="fu">c</span>(<span class="st">"employee_id"</span>, <span class="st">"remote_status"</span>, <span class="st">"sat_q1"</span>, <span class="st">"sat_q2"</span>, <span class="st">"sat_q3"</span>)],</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>             <span class="at">direction =</span> <span class="st">"long"</span>, <span class="at">varying =</span> <span class="fu">c</span>(<span class="st">"sat_q1"</span>, <span class="st">"sat_q2"</span>, <span class="st">"sat_q3"</span>),</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>             <span class="at">v.names =</span> <span class="st">"sat"</span>, <span class="at">timevar =</span> <span class="st">"quarter"</span>, <span class="at">idvar =</span> <span class="st">"employee_id"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>L<span class="sc">$</span>quarter <span class="ot">&lt;-</span> <span class="fu">factor</span>(L<span class="sc">$</span>quarter, <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"Q1"</span>, <span class="st">"Q2"</span>, <span class="st">"Q3"</span>))</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>L<span class="sc">$</span>employee_id <span class="ot">&lt;-</span> <span class="fu">factor</span>(L<span class="sc">$</span>employee_id)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(<span class="fu">aov</span>(sat <span class="sc">~</span> remote_status <span class="sc">*</span> quarter <span class="sc">+</span> <span class="fu">Error</span>(employee_id <span class="sc">/</span> quarter), L))</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">with</span>(L, <span class="fu">tapply</span>(sat, <span class="fu">list</span>(remote_status, quarter), mean)), <span class="dv">2</span>)</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">with</span>(L, <span class="fu">interaction.plot</span>(quarter, remote_status, sat))</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="fu">friedman.test</span>(<span class="fu">as.matrix</span>(p[, <span class="fu">c</span>(<span class="st">"sat_q1"</span>, <span class="st">"sat_q2"</span>, <span class="st">"sat_q3"</span>)]))</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Sphericity test and Greenhouse-Geisser: afex::aov_ez(...) reports both</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple effects: did satisfaction change within each group?</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (g <span class="cf">in</span> <span class="fu">c</span>(<span class="st">"Hybrid"</span>, <span class="st">"On-site"</span>)) {</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">aov</span>(sat <span class="sc">~</span> quarter <span class="sc">+</span> <span class="fu">Error</span>(employee_id <span class="sc">/</span> quarter), <span class="fu">droplevels</span>(<span class="fu">subset</span>(L, remote_status <span class="sc">==</span> g)))</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(g, <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>); <span class="fu">print</span>(<span class="fu">summary</span>(m)[[<span class="dv">2</span>]]) }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+Error: employee_id
+               Df Sum Sq Mean Sq F value Pr(&gt;F)
+remote_status   1   0.37  0.3675   0.359   0.55
+Residuals     198 202.88  1.0246               
+
+Error: employee_id:quarter
+                       Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+quarter                 2   1.87  0.9329   8.024 0.000384 ***
+remote_status:quarter   2   2.16  1.0802   9.291 0.000114 ***
+Residuals             396  46.04  0.1163                     
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+          Q1   Q2   Q3
+Hybrid  3.21 3.44 3.46
+On-site 3.32 3.28 3.35
+
+    Friedman rank sum test
+
+data:  as.matrix(p[, c("sat_q1", "sat_q2", "sat_q3")])
+Friedman chi-squared = 11.443, df = 2, p-value = 0.003275
+Hybrid 
+           Df Sum Sq Mean Sq F value   Pr(&gt;F)    
+quarter     2  3.694  1.8468   17.06 1.55e-07 ***
+Residuals 188 20.346  0.1082                     
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+On-site 
+           Df Sum Sq Mean Sq F value Pr(&gt;F)
+quarter     2  0.333  0.1663   1.346  0.262
+Residuals 208 25.694  0.1235</code></pre>
+<p><img src="images/output/r/ch10_10.3-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
+<!-- code:py ch10_10.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, pingouin <span class="im">as</span> pg</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>p <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Practice_Set.csv"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>L <span class="op">=</span> p.melt(id_vars<span class="op">=</span>[<span class="st">"employee_id"</span>, <span class="st">"remote_status"</span>], value_vars<span class="op">=</span>[<span class="st">"sat_q1"</span>, <span class="st">"sat_q2"</span>, <span class="st">"sat_q3"</span>],</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>           var_name<span class="op">=</span><span class="st">"quarter"</span>, value_name<span class="op">=</span><span class="st">"sat"</span>)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.mixed_anova(L, dv<span class="op">=</span><span class="st">"sat"</span>, within<span class="op">=</span><span class="st">"quarter"</span>, between<span class="op">=</span><span class="st">"remote_status"</span>,</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>                     subject<span class="op">=</span><span class="st">"employee_id"</span>, correction<span class="op">=</span><span class="va">True</span>))   <span class="co"># includes sphericity correction</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(L.pivot_table(index<span class="op">=</span><span class="st">"remote_status"</span>, columns<span class="op">=</span><span class="st">"quarter"</span>, values<span class="op">=</span><span class="st">"sat"</span>).<span class="bu">round</span>(<span class="dv">2</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.friedman(L, dv<span class="op">=</span><span class="st">"sat"</span>, within<span class="op">=</span><span class="st">"quarter"</span>, subject<span class="op">=</span><span class="st">"employee_id"</span>))</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Simple effects: did satisfaction change within each group?</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.anova <span class="im">import</span> AnovaRM</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, g <span class="kw">in</span> L.groupby(<span class="st">"remote_status"</span>):</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(name)<span class="op">;</span> <span class="bu">print</span>(AnovaRM(g, <span class="st">"sat"</span>, <span class="st">"employee_id"</span>, within<span class="op">=</span>[<span class="st">"quarter"</span>]).fit().anova_table.<span class="bu">round</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>          Source        SS  DF1  DF2  ...       eps  sphericity   W_spher   p_spher
+0  remote_status  0.367467    1  198  ...       NaN         NaN       NaN       NaN
+1        quarter  1.865700    2  396  ...  0.996932        True  0.996923  0.738185
+2    Interaction  2.160479    2  396  ...  0.996932        True  0.996923  0.738185
+
+[3 rows x 13 columns]
+quarter        sat_q1  sat_q2  sat_q3
+remote_status                        
+Hybrid           3.21    3.44    3.46
+On-site          3.32    3.28    3.35
+           Source         W  ddof1          Q     p_unc
+Friedman  quarter  0.028607      2  11.442667  0.003275
+Hybrid
+         F Value  Num DF  Den DF  Pr &gt; F
+quarter  17.0641     2.0   188.0     0.0
+On-site
+         F Value  Num DF  Den DF  Pr &gt; F
+quarter   1.3464     2.0   208.0  0.2624</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-2" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-2">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Means by quarter</td>
+<td>Hybrid 3.21 → 3.44 → 3.46; On-site 3.32 → 3.28 → 3.35</td>
+<td>Hybrid workers’ averages rose; on-site averages barely moved</td>
+</tr>
+<tr class="even">
+<td>Quarter (within)</td>
+<td>F(2, 396) = 8.75, p &lt; .001, partial η² = .04</td>
+<td>Satisfaction changed over time overall</td>
+</tr>
+<tr class="odd">
+<td>Quarter × remote status</td>
+<td>F(2, 396) = 9.29, p &lt; .001, partial η² = .04</td>
+<td>The change differed: the rise is concentrated among hybrid workers</td>
+</tr>
+<tr class="even">
+<td>Simple effects of quarter</td>
+<td>Hybrid F(2, 188) = 17.06, p &lt; .001; On-site F(2, 208) = 1.35, p = .26</td>
+<td>The follow-up a significant interaction calls for: clear change for hybrid workers, no evidence of change for on-site workers</td>
+</tr>
+<tr class="odd">
+<td>Remote status (between)</td>
+<td>F(1, 198) = 0.36, p = .55</td>
+<td>Averaged over the quarters, the groups don’t differ</td>
+</tr>
+<tr class="even">
+<td>Sphericity</td>
+<td>Mauchly’s W = .997, p = .74</td>
+<td>Sphericity holds, so report the uncorrected rows (<strong>None</strong>); if this test were significant, you would report the Greenhouse-Geisser rows</td>
+</tr>
+<tr class="odd">
+<td>Friedman</td>
+<td>χ²(2) = 11.44, p = .003</td>
+<td>The rank-based test agrees that satisfaction changed</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note on the quarter effect.</em> The R and Python code shows F = 8.02 for quarter. The two groups differ in size (95 hybrid, 105 on-site), and jamovi’s Type 3 sums of squares give both groups equal weight, while the R and Python code gives every person equal weight. The interaction, which answers the CHRO’s question, is the same in all three.</p>
+<p><em>Note on the simple effects.</em> To get them in jamovi, filter to one group (<code>remote_status == "Hybrid"</code>, then <code>"On-site"</code>), remove <em>remote_status</em> from <strong>Between Subject Factors</strong> and rerun the analysis for each group.</p>
+<p><em>Note on Chapter 4.</em> There, satisfaction rose equally for hybrid and on-site employees (+0.20 and +0.19). That was a different survey, comparing before with after the policy. This one starts in the first quarter <em>after</em> the policy and follows what happened next, so don’t combine the two sets of scores.</p>
+<p><strong>APA:</strong> “Satisfaction changed across quarters, F(2, 396) = 8.75, p &lt; .001, partial η² = .04, and the change depended on work arrangement, F(2, 396) = 9.29, p &lt; .001, partial η² = .04: satisfaction rose among hybrid employees (3.21 to 3.46), F(2, 188) = 17.06, p &lt; .001, but did not change significantly among on-site employees (3.28 to 3.35), F(2, 208) = 1.35, p = .26.”</p>
+<p><strong>For executives:</strong> “After the policy, hybrid workers’ satisfaction climbed by about a quarter of a point over two quarters; on-site workers’ showed no clear change.”</p>
+<!-- E 10.3 -->
+</section>
+<section id="e.-other-possible-results-2" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-2">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Mauchly’s test significant</td>
+<td>Sphericity is violated; report the Greenhouse-Geisser row.</td>
+</tr>
+<tr class="even">
+<td>Time effect but no interaction</td>
+<td>Everyone changed by about the same amount.</td>
+</tr>
+<tr class="odd">
+<td>Interaction but no time effect</td>
+<td>Groups changed in opposite directions, cancelling out overall.</td>
+</tr>
+<tr class="even">
+<td>Friedman disagrees with the ANOVA</td>
+<td>Outliers or skew; investigate and prefer the robust result.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="when-anovas-assumptions-fail-kruskal-wallis" class="level2">
+<h2 class="anchored" data-anchor-id="when-anovas-assumptions-fail-kruskal-wallis">10.4 When ANOVA’s assumptions fail: Kruskal-Wallis</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
+<p>When the outcome is ordinal or badly skewed and groups are small, use the <strong>Kruskal-Wallis test</strong>, the rank-based version of one-way ANOVA. It ranks all cases together and compares the average rank of each group. Its effect size is <strong>ε²</strong> (about .01 small, .08 medium, .26 large). If it is significant, follow up with pairwise rank tests: <strong>Dunn’s test</strong> (common in published papers) or <strong>DSCF</strong> (jamovi’s option), both adjusted for multiple comparisons.</p>
+<p><strong>Why it matters.</strong> Many business variables are skewed (spend, wait time, training hours) or ordinal (ratings). A rank-based test protects you from a few extreme cases driving the conclusion.</p>
+</section>
+<section id="b.-examples-3" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-3">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Question</th>
+<th>Outcome</th>
+<th>Groups</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Does training (skewed) differ across departments?</td>
+<td><code>training_hours</code></td>
+<td><code>department</code></td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Do performance ratings (1–5) differ across work arrangements?</td>
+<td><code>performance_rating</code></td>
+<td><code>remote_status</code></td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Does order value (skewed) differ across three channels?</td>
+<td>order value</td>
+<td>channel</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Do resolution times differ across four support teams?</td>
+<td>hours to resolve</td>
+<td>team</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Do 1–5 store audit scores differ across regions?</td>
+<td>audit score</td>
+<td>region</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-3" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-3">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<ol type="1">
+<li><strong>ANOVA → One-Way ANOVA (Kruskal-Wallis)</strong>, using the cleaned survey without the salary filter. <em>training_hours</em> in <strong>Dependent Variables</strong>, <em>department</em> in <strong>Grouping Variable</strong>. Tick <strong>Effect size</strong> and <strong>DSCF pairwise comparisons</strong>. For the medians, run <strong>Exploration → Descriptives</strong> with <em>training_hours</em> in <strong>Variables</strong> and <em>department</em> in <strong>Split by</strong>.</li>
+</ol>
+<p><img src="images/shots/10.4-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.4-1: The Kruskal-Wallis dialog and results.</p>
+</div>
+<!-- expected:jamovi ch10_10.4 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/10.4-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 10.4-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-10-4">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/10.4.jpg" aria-label="Guided video for Section 10.4">
+<source src="videos/10.4.mp4" type="video/mp4">
+<a href="videos/10.4.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 10.4 (1 min 08 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<!-- code:r ch10_10.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>, <span class="at">na.strings =</span> <span class="fu">c</span>(<span class="st">""</span>, <span class="st">"NA"</span>))</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(d<span class="sc">$</span>training_hours, d<span class="sc">$</span>department, median, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>kw <span class="ot">&lt;-</span> <span class="fu">kruskal.test</span>(training_hours <span class="sc">~</span> department, d); kw</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.na</span>(d<span class="sc">$</span>training_hours))</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="fu">unname</span>(kw<span class="sc">$</span>statistic <span class="sc">/</span> ((n<span class="sc">^</span><span class="dv">2</span> <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">/</span> (n <span class="sc">+</span> <span class="dv">1</span>)))          <span class="co"># epsilon squared</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pairwise.wilcox.test</span>(d<span class="sc">$</span>training_hours, d<span class="sc">$</span>department, <span class="at">p.adjust.method =</span> <span class="st">"holm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>   Finance         HR  Marketing Operations      Sales 
+      16.0       14.5       13.0       11.0       13.0 
+
+    Kruskal-Wallis rank sum test
+
+data:  training_hours by department
+Kruskal-Wallis chi-squared = 3.2753, df = 4, p-value = 0.5129
+
+[1] 0.008291854
+
+    Pairwise comparisons using Wilcoxon rank sum test with continuity correction 
+
+data:  d$training_hours and d$department 
+
+           Finance HR   Marketing Operations
+HR         1.00    -    -         -         
+Marketing  1.00    1.00 -         -         
+Operations 0.74    1.00 1.00      -         
+Sales      1.00    1.00 1.00      1.00      
+
+P value adjustment method: holm</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
+<!-- code:py ch10_10.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd, pingouin <span class="im">as</span> pg</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> pd.read_csv(<span class="st">"DBA710_Employee_Survey_clean.csv"</span>)</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.groupby(<span class="st">"department"</span>)[<span class="st">"training_hours"</span>].median())</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>kw <span class="op">=</span> pg.kruskal(d, dv<span class="op">=</span><span class="st">"training_hours"</span>, between<span class="op">=</span><span class="st">"department"</span>)<span class="op">;</span> <span class="bu">print</span>(kw)</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> d[<span class="st">"training_hours"</span>].notna().<span class="bu">sum</span>()</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"epsilon2"</span>, kw[<span class="st">"H"</span>].iloc[<span class="dv">0</span>] <span class="op">/</span> ((n<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> (n <span class="op">+</span> <span class="dv">1</span>)))</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.pairwise_tests(d, dv<span class="op">=</span><span class="st">"training_hours"</span>, between<span class="op">=</span><span class="st">"department"</span>, parametric<span class="op">=</span><span class="va">False</span>, padjust<span class="op">=</span><span class="st">"holm"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>department
+Finance       16.0
+HR            14.5
+Marketing     13.0
+Operations    11.0
+Sales         13.0
+Name: training_hours, dtype: float64
+             Source  ddof1         H     p_unc
+Kruskal  department      4  3.275282  0.512858
+epsilon2 0.008291854256856449
+     Contrast           A           B  ...    p_corr  p_adjust    hedges
+0  department     Finance          HR  ...  1.000000      holm  0.159897
+1  department     Finance   Marketing  ...  1.000000      holm  0.108924
+2  department     Finance  Operations  ...  0.744143      holm  0.277605
+3  department     Finance       Sales  ...  1.000000      holm  0.112175
+4  department          HR   Marketing  ...  1.000000      holm -0.024800
+5  department          HR  Operations  ...  1.000000      holm  0.117116
+6  department          HR       Sales  ...  1.000000      holm -0.027784
+7  department   Marketing  Operations  ...  1.000000      holm  0.130438
+8  department   Marketing       Sales  ...  1.000000      holm -0.001583
+9  department  Operations       Sales  ...  1.000000      holm -0.132849
+
+[10 rows x 11 columns]</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-3" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-3">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jamovi shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Median training by department</td>
+<td>Finance 16, HR 14.5, Marketing 13, Sales 13, Operations 11 hours</td>
+<td>Small differences in the middle values</td>
+</tr>
+<tr class="even">
+<td>Kruskal-Wallis</td>
+<td>χ²(4) = 3.28, p = .51, ε² = .008</td>
+<td>No evidence that training differs by department; skip the pairwise tests</td>
+</tr>
+</tbody>
+</table>
+<p><strong>APA:</strong> “Training hours did not differ across departments, Kruskal-Wallis χ²(4) = 3.28, p = .51, ε² = .01.”</p>
+<p><strong>For executives:</strong> “Every department gets roughly the same amount of training, a typical 11 to 16 hours a year.”</p>
+<!-- E 10.4 -->
+</section>
+<section id="e.-other-possible-results-3" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-3">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Kruskal-Wallis significant</td>
+<td>At least one group tends to have higher values; follow with pairwise tests.</td>
+</tr>
+<tr class="even">
+<td>ANOVA significant but Kruskal-Wallis not</td>
+<td>The ANOVA result may be driven by a few extreme values.</td>
+</tr>
+<tr class="odd">
+<td>ε² large (&gt; .26)</td>
+<td>Strong differences in ranks between groups.</td>
+</tr>
+<tr class="even">
+<td>Medians equal but test significant</td>
+<td>The groups differ in spread or shape, not the middle.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="coding-categories-and-manova-concepts" class="level2">
+<h2 class="anchored" data-anchor-id="coding-categories-and-manova-concepts">10.5 Coding categories and MANOVA (concepts)</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-4" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-4">A. Theory: what it is and why it matters</h3>
+<p><strong>Coding schemes.</strong> A categorical predictor with k groups enters a model as k − 1 coded variables, and the coding decides what each coefficient means:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Coding</th>
+<th>Each coefficient compares</th>
+<th>Use when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dummy</strong> (treatment)</td>
+<td>A group with the <strong>reference group</strong></td>
+<td>One group is a natural baseline (on-site, the control condition)</td>
+</tr>
+<tr class="even">
+<td><strong>Effect</strong> (deviation)</td>
+<td>A group with the <strong>grand mean</strong></td>
+<td>No natural baseline; “how does each region differ from the average?”</td>
+</tr>
+<tr class="odd">
+<td><strong>Helmert</strong></td>
+<td>A group with the <strong>mean of the later groups</strong></td>
+<td>Ordered steps (each education level vs all higher ones)</td>
+</tr>
+<tr class="even">
+<td><strong>Polynomial</strong></td>
+<td>Linear, quadratic … <strong>trends</strong> across ordered groups</td>
+<td>Ordered levels: does pay rise steadily with education?</td>
+</tr>
+</tbody>
+</table>
+<p>The overall F test is the same under any coding; only the individual coefficients change. Always report which coding and which reference group you used.</p>
+<p><strong>MANOVA</strong> compares groups on <strong>several related outcomes at once</strong> (satisfaction, engagement and commitment by department). It controls family-wise error across outcomes and can detect a difference in the <em>pattern</em> of outcomes. Read <strong>Pillai’s trace</strong> (the most robust statistic); if it is significant, follow up with separate ANOVAs or discriminant analysis (Chapter 11). MANOVA assumes similar covariance matrices across groups (Box’s M test) and needs reasonable group sizes.</p>
+<p><strong>Why it matters.</strong> Coding choices change what a regression table says, and published papers often use effect or Helmert coding without saying so. MANOVA appears in many management papers you will present; you need to read it even if you rarely run it.</p>
+</section>
+<section id="b.-examples-4" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-4">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Situation</th>
+<th>Choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Compare each department’s pay with Sales, the largest department</td>
+<td>Dummy coding, Sales as reference</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Show how each region differs from the company average</td>
+<td>Effect coding</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Test whether satisfaction rises steadily across education levels</td>
+<td>Polynomial (linear trend) contrast</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Compare departments on satisfaction, engagement and commitment together</td>
+<td>MANOVA (Pillai’s trace), then follow-up ANOVAs</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>A paper reports “Pillai’s V = .08, F(12, 1185) = 2.71, p &lt; .01”</td>
+<td>Groups differ on the set of outcomes; look for the follow-ups</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="d.-reading-the-output-in-published-papers" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-in-published-papers">D. Reading the output (in published papers)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What a paper reports</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>“Region (effect-coded): North b = 4.2”</td>
+<td>North is 4.2 units above the average of all regions</td>
+</tr>
+<tr class="even">
+<td>“Linear contrast for education, t = 5.1”</td>
+<td>The outcome rises steadily across ordered education levels</td>
+</tr>
+<tr class="odd">
+<td>“Pillai’s trace = .08, p &lt; .01”</td>
+<td>Groups differ on the combination of outcomes</td>
+</tr>
+<tr class="even">
+<td>“Box’s M p &lt; .001”</td>
+<td>Covariance matrices differ; Pillai’s trace is the safest statistic to report</td>
+</tr>
+</tbody>
+</table>
+<p>These topics are covered in the lecture and the quiz; there is no jamovi step for them in the assignment.</p>
+<!-- E 10.5 -->
+</section>
+<section id="e.-other-possible-results-4" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-4">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Effect-coded coefficients near 0</td>
+<td>Each group is close to the average of all groups.</td>
+</tr>
+<tr class="even">
+<td>Significant linear but not quadratic trend</td>
+<td>The outcome rises steadily across the ordered levels.</td>
+</tr>
+<tr class="odd">
+<td>MANOVA significant but no single ANOVA</td>
+<td>Groups differ on a combination of outcomes; use discriminant analysis.</td>
+</tr>
+<tr class="even">
+<td>Box’s M significant</td>
+<td>Report Pillai’s trace, the most robust statistic.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="chapter-wrap-up" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-wrap-up">10.6 Chapter wrap-up</h2>
+<section id="common-mistakes" class="level3">
+<h3 class="anchored" data-anchor-id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Running many t-tests instead of one ANOVA.</li>
+<li>Stopping at a significant F without post hoc tests.</li>
+<li>Interpreting main effects as if a significant interaction weren’t there.</li>
+<li>Analyzing repeated measures as independent groups.</li>
+<li>Ignoring sphericity in repeated-measures ANOVA.</li>
+<li>Reporting coefficients without saying which group is the reference.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level3">
+<h3 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h3>
+<ol type="1">
+<li>With 6 groups compared by separate t-tests at α = .05, how many tests are needed, and why is that a problem?</li>
+<li>F(3, 196) = 1.04. What does that suggest?</li>
+<li>In a plot of means, the promotion line rises steeply for large stores and stays flat for small ones. What does that indicate?</li>
+<li>Why is a repeated-measures design more powerful than comparing different people at each time point?</li>
+<li>A regression uses dummy coding with “On-site” as reference. What does the coefficient for “Remote” mean?</li>
+</ol>
+<div class="answers-lock" data-iter="600000" data-salt="pW8NxTRe6XhmMLNmKEshUQ==" data-iv="/2jt4B/AZUNW6GM7" data-answers="DcpEt4Kf4Yq0yKzzRaUeMoXFcvy15hRDMVktXkulpxJvyBSYd1X6KNUbaw5L5EDVZ/yN3TOFNlke7vuuMITrPZ0G7ZgUyz31oHdr3P6xfPkd9cc9QVrmGrZzu1I07mzY5cSepE4a0C5sQdSy6a9A4JC6Yt4iWeWOjHdsOA1c4Q6Vn3O9viWhRxik9hZ2MUJtfA5u2c3RgscucrzKyX4GSCT2CES12gm9NJ86Lis+//ig7AVucY3UToo0tTHmpri9DFdQxxHZRLlU4dBSrJvddPIIMcq9xfYlcl5TD6wTIPacSGQpgadPa/ttVpIVIaxo2I9ut2+Kzg3hvikgx1MrrjCuAZAE6HdN3R6i0XIbv7rNi4sqeV9K3tMg8XyZyxUBrcYt3MYH5yjScSPohq/jWBKz5w0sRhKQ2mGMfX3sfbG3mz2tCbvFTp4at5YDWNeSDETLPfl8sBPI00d6SILO+ZLwfBRuNmwmRgC7TGkOTkRGW4KgH1+l6McFAKxaxy0IIxyiYVHUJdBcAUsMoRlUUDJ2L+2lUWUOAWwjwWF1dlAW7bXyLSqTFk2STCL8fUPW3ZzvebLGtWbjgQGSHFc+yATC9Bo9eHzAJpR5ktvZOgCDaML/NzRXPyO+5cRvCtYdPUwuiMwxTRUJuwhvRYXWOzsT7Qrse3kDjzMZ4Hux+3/9hcTWoZv3l8nvOEZk"><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+</section>
+<section id="key-terms" class="level3">
+<h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
+<p>Family-wise error, one-way ANOVA, F ratio, between- and within-group variance, η², ω², partial η², Welch’s ANOVA, post hoc test, Tukey HSD, Games-Howell, factorial ANOVA, main effect, interaction, simple effect, repeated-measures ANOVA, mixed design, sphericity, Mauchly’s test, Greenhouse-Geisser correction, Friedman test, Kruskal-Wallis test, ε², Dunn’s test, DSCF, dummy coding, effect coding, Helmert coding, polynomial contrast, MANOVA, Pillai’s trace, Box’s M.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-09.html" class="pagination-link" aria-label="Chapter 9: Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chapter 9: Regression</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-11.html" class="pagination-link" aria-label="Chapter 11: Categorical and Count Outcomes">
+        <span class="nav-page-text"><span class="chapter-title">Chapter 11: Categorical and Count Outcomes</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Muhammad Usama Islam. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>, except where noted.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="assets/guided-videos.js"></script>
+<script src="assets/glossary-search.js"></script>
+<script src="assets/answers-lock.js"></script>
+
+
+
+
+</body></html>

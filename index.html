@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Muhammad Usama Islam, Ph.D.">
+<meta name="dcterms.date" content="2027-01-01">
+
+<title>Applied Statistics for Business Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-00.html" rel="next">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-efec5b6dd8872c6e5757b6f62dc9f8b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/glossary.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Welcome</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Applied Statistics for Business Research</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/usamaislamresearch/dba710-textbook" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Preparing and describing data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-00.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 0: Data Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Variables, Measurement, and Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Center, Spread, and Uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Clean Data and the Normal Curve</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Testing and measuring</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Association and Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Reliability and Validity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Building Measures and Reducing Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: One Model, Many Tests: the General Linear Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: Categorical and Count Outcomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Latent Variables and Segments</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Judging and reporting</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Cause, Robustness and Bayesian Thinking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Telling the Story: Graphics, Tables and Presentations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Statistics in Practice</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./jamovi-modules.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Adding jamovi modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guided-videos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Guided jamovi videos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-chart.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-python.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Python code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./coverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic coverage map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./further-reading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Further reading by chapter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#welcome" id="toc-welcome" class="nav-link active" data-scroll-target="#welcome">Welcome</a>
+  <ul class="collapse">
+  <li><a href="#about-dba-710" id="toc-about-dba-710" class="nav-link" data-scroll-target="#about-dba-710">About DBA 710</a></li>
+  <li><a href="#about-the-author" id="toc-about-the-author" class="nav-link" data-scroll-target="#about-the-author">About the Author</a>
+  <ul class="collapse">
+  <li><a href="#found-an-error" id="toc-found-an-error" class="nav-link" data-scroll-target="#found-an-error">Found an error?</a></li>
+  <li><a href="#copyright-and-use" id="toc-copyright-and-use" class="nav-link" data-scroll-target="#copyright-and-use">Copyright and use</a></li>
+  </ul></li>
+  <li><a href="#getting-started-jamovi-r-or-python" id="toc-getting-started-jamovi-r-or-python" class="nav-link" data-scroll-target="#getting-started-jamovi-r-or-python">Getting started: jamovi, R or Python</a></li>
+  <li><a href="#how-every-chapter-works" id="toc-how-every-chapter-works" class="nav-link" data-scroll-target="#how-every-chapter-works">How every chapter works</a></li>
+  <li><a href="#the-running-case-prairie-ridge-outfitters" id="toc-the-running-case-prairie-ridge-outfitters" class="nav-link" data-scroll-target="#the-running-case-prairie-ridge-outfitters">The running case: Prairie Ridge Outfitters</a></li>
+  <li><a href="#course-data-files" id="toc-course-data-files" class="nav-link" data-scroll-target="#course-data-files">Course data files</a></li>
+  <li><a href="#when-you-get-stuck" id="toc-when-you-get-stuck" class="nav-link" data-scroll-target="#when-you-get-stuck">When you get stuck</a></li>
+  <li><a href="#further-reading" id="toc-further-reading" class="nav-link" data-scroll-target="#further-reading">Further reading</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Applied Statistics for Business Research</h1>
+<p class="subtitle lead">The textbook for DBA 710: Applied Business Statistics and Analytics</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Muhammad Usama Islam, Ph.D. </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">January 1, 2027</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="welcome" class="level1 unnumbered">
+<h1 class="unnumbered">Welcome</h1>
+<p>This is the textbook for <strong>DBA 710: Applied Business Statistics and Analytics</strong> at Metropolitan State University. It is written for working professionals in a Doctor of Business Administration program who need to design, run and judge applied research. Every analysis can be done in jamovi, a free point-and-click statistics program, so no programming is required. If you prefer code, every step is also given in R and in Python.</p>
+<section id="about-dba-710" class="level2">
+<h2 class="anchored" data-anchor-id="about-dba-710">About DBA 710</h2>
+<p><strong>DBA 710: Applied Business Statistics and Analytics</strong> is a 4-credit graduate course at Metropolitan State University. Students apply the statistical and analytical techniques used in doctoral-level applied research. The emphasis is on graphical, bivariate and multivariate data analysis, and on good research and reporting practices.</p>
+<p>By the end of the course, you should be able to:</p>
+<ul>
+<li>explain and use descriptive statistics;</li>
+<li>understand inferential statistics;</li>
+<li>perform calculations and critically analyze data, populations, samples and the associations between variables;</li>
+<li>recognize different statistical models and processes, such as hypothesis testing and regression;</li>
+<li>apply these techniques correctly, both on your own and in a group.</li>
+</ul>
+<p>The official description is on the <a href="https://www.metrostate.edu/academics/courses/dba-710">DBA 710 course page</a>.</p>
+</section>
+<section id="about-the-author" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-author">About the Author</h2>
+<p><strong>Dr.&nbsp;Muhammad Usama Islam</strong> is an Assistant Professor of Management Information Systems at Metropolitan State University in Minneapolis, Minnesota, where he teaches DBA 710. He holds a PhD and an MS in Computer Science from the University of Louisiana at Lafayette, and a BSc in Computer Science and Engineering from the Islamic University of Technology in Bangladesh.</p>
+<p>His research covers information systems, healthcare informatics, cybersecurity, human-computer interaction and explainable artificial intelligence. It focuses on the ethical design, usability and adoption of new technologies, especially in healthcare and for aging populations. He has written more than 25 peer-reviewed publications, in journals such as <em>IEEE Access</em>, <em>PLOS One</em> and <em>Sensors</em>.</p>
+<p>Read more on his <a href="https://www.metrostate.edu/about/directory/muhammad-usama-islam">Metro State profile</a>, or see his publications on <a href="https://scholar.google.com/citations?user=tUcTOg0AAAAJ&amp;hl=en">Google Scholar</a>.</p>
+<section id="found-an-error" class="level3">
+<h3 class="anchored" data-anchor-id="found-an-error">Found an error?</h3>
+<p>To err is human. If you find an error in this book, please email me at <a href="mailto:muhammadusama.islam@metrostate.edu">muhammadusama.islam@metrostate.edu</a> and I will correct it. It helps to include the chapter, the section number and what looks wrong.</p>
+</section>
+<section id="copyright-and-use" class="level3">
+<h3 class="anchored" data-anchor-id="copyright-and-use">Copyright and use</h3>
+<p>© 2026 Muhammad Usama Islam. Except where noted below, this book is licensed under the <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License (CC BY-NC-ND 4.0)</a>.</p>
+<ul>
+<li><strong>You may</strong> read, share and teach with the book, as long as you give credit, link to the license and keep the book unchanged.</li>
+<li><strong>You may not</strong> use it for commercial purposes, such as selling copies, or share changed versions of it.</li>
+<li><strong>Code and datasets:</strong> these are not under that license. You may use and adapt the R and Python code and the datasets, with credit.</li>
+<li><strong>Other people’s work:</strong> jamovi and other software, and material credited to others, stay under their own terms.</li>
+</ul>
+<p><strong>Please cite it as:</strong> Islam, M. U. (2026). <em>Applied statistics for business research</em>. <a href="https://usamaislamresearch.github.io/dba710-textbook/" class="uri">https://usamaislamresearch.github.io/dba710-textbook/</a></p>
+</section>
+</section>
+<section id="getting-started-jamovi-r-or-python" class="level2">
+<h2 class="anchored" data-anchor-id="getting-started-jamovi-r-or-python">Getting started: jamovi, R or Python</h2>
+<p>You can do every analysis in this book with any of three tools. Choose the one that suits you:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>What it is</th>
+<th>Who it suits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>jamovi</strong></td>
+<td>Free point-and-click statistics program; no code</td>
+<td>Everyone; the course’s main tool and the one the lectures and guided videos use</td>
+</tr>
+<tr class="even">
+<td><strong>R</strong></td>
+<td>Free statistical programming language, used in RStudio</td>
+<td>Learners who want reproducible scripts or already know some R</td>
+</tr>
+<tr class="odd">
+<td><strong>Python</strong></td>
+<td>General programming language with statistics packages, used in Jupyter or Google Colab</td>
+<td>Learners who code in Python or want to connect analysis to other systems</td>
+</tr>
+</tbody>
+</table>
+<p>The statistics, examples and interpretation are the same whichever tool you pick; only section <strong>C. How to do it</strong> changes.</p>
+<p>Pick the tool you will work in below. Your choice is remembered: every <strong>C. How to do it</strong> section in the book opens on the same tab, and you can switch at any time.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p><strong>Point and click, no code. This is the course’s main tool.</strong></p>
+<p><strong>Install jamovi</strong></p>
+<ol type="1">
+<li><strong>Find jamovi.</strong> Search Google for <em>jamovi</em> and open the result from <a href="https://www.jamovi.org">jamovi.org</a>.</li>
+</ol>
+<p><img src="images/shots/S.1-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-1: The Google results for <em>jamovi</em>. The one to open has the address www.jamovi.org.</p>
+</div>
+<ol start="2" type="1">
+<li><strong>Go to the downloads.</strong> Click <strong>Download</strong> at the top of the site.</li>
+</ol>
+<p><img src="images/shots/S.1-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-2: The jamovi website, with Download in the top menu.</p>
+</div>
+<ol start="3" type="1">
+<li><strong>Download the installer.</strong> On Windows, click <strong>Download for Windows</strong>, then the small <strong>.exe</strong> link in the Windows box. On a Mac, choose <strong>Apple Silicon</strong> or <strong>Intel</strong> instead. <em>Hint: your version number may be newer than the one shown here.</em></li>
+</ol>
+<p><img src="images/shots/S.1-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-3: The Download page, with the Download for Windows button.</p>
+</div>
+<p><img src="images/shots/S.1-4.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-4: The Windows box with the small .exe link, and the two Mac buttons beside it.</p>
+</div>
+<ol start="4" type="1">
+<li><strong>Install jamovi.</strong> Open the downloaded file. If Windows asks for permission, click <strong>Yes</strong>. Click <strong>Next</strong>, read the license and click <strong>I Agree</strong>, wait a minute or two, then click <strong>Finish</strong>. <em>Hint: these pictures show Windows; on a Mac, follow the steps on your screen.</em></li>
+</ol>
+<p><img src="images/shots/S.1-5.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-5: The first page of the installer. Click Next.</p>
+</div>
+<p><img src="images/shots/S.1-6.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-6: The license page. Click I Agree.</p>
+</div>
+<p><img src="images/shots/S.1-7.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-7: jamovi is installed. Click Finish.</p>
+</div>
+<ol start="5" type="1">
+<li><strong>Open the module library.</strong> Open jamovi, click <strong>Modules (+)</strong> at the top right, then <strong>jamovi library</strong>.</li>
+</ol>
+<p><img src="images/shots/S.1-8.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-8: The Modules (+) button and the jamovi library entry in its menu.</p>
+</div>
+<ol start="6" type="1">
+<li><strong>Install the book’s modules.</strong> Type a module name in the search box and click <strong>Install</strong>; it is ready when the button says <strong>Installed</strong>. Do this for <strong>jpower</strong>, <strong>PAMLj</strong>, <strong>GAMLj</strong> (listed as <em>GAMLj3</em>), <strong>medmod</strong>, <strong>SEMLj</strong>, <strong>snowCluster</strong>, <strong>Walrus</strong> and <strong>jsq</strong>. (<strong>scatr</strong> already comes with jamovi.)</li>
+</ol>
+<p><img src="images/shots/S.1-9.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-9: The jamovi library: search for a module, then click Install.</p>
+</div>
+<ol start="7" type="1">
+<li><strong>Check the list.</strong> Click <strong>Modules (+)</strong> again. Every module you installed should be listed. More help is in <a href="./jamovi-modules.html">Adding jamovi modules</a>.</li>
+</ol>
+<p><img src="images/shots/S.1-10.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.1-10: The Modules (+) menu after installing the book’s modules.</p>
+</div>
+<p><strong>Take a first look: open, explore, save and export</strong></p>
+<ol type="1">
+<li><strong>Open jamovi.</strong> It starts empty, with <em>Untitled</em> at the top of the window.</li>
+</ol>
+<p><img src="images/shots/S.2-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-1: jamovi just after opening: an empty data sheet and <em>Untitled</em> in the title.</p>
+</div>
+<ol start="2" type="1">
+<li><strong>Load a dataset.</strong> Download <em>DBA710_Employee_Survey_clean.csv</em> from <a href="./datasets.html">Datasets</a>. In jamovi, click <strong>☰ → Open</strong>, go to the folder where you saved it (click <strong>Browse</strong> if you do not see it) and click the file. The title changes from <em>Untitled</em> to the dataset name.</li>
+</ol>
+<p><img src="images/shots/S.2-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-2: The Open panel, with the employee survey ready to click.</p>
+</div>
+<p><img src="images/shots/S.2-3.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-3: The data are loaded, and the title shows the dataset name.</p>
+</div>
+<ol start="3" type="1">
+<li><strong>Look at the Variables tab.</strong> It lists all 44 variables. The icon beside each name shows its type: circles are nominal and a ruler is continuous.</li>
+</ol>
+<p><img src="images/shots/S.2-4.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-4: The Variables tab. The highlighted icons show the type of each variable.</p>
+</div>
+<ol start="4" type="1">
+<li><strong>Look at the Data tab.</strong> Each row is one employee and each column is one variable. The row count, 400, is at the bottom. Double-click a column name to set its type, levels or description, then click the arrow to close the setup.</li>
+</ol>
+<p><img src="images/shots/S.2-5.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-5: The Data tab, with the row count at the bottom.</p>
+</div>
+<p><img src="images/shots/S.2-6.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-6: The setup of the <em>department</em> column. The arrow at the right closes it.</p>
+</div>
+<ol start="5" type="1">
+<li><strong>Run an analysis.</strong> On the <strong>Analyses</strong> tab, click <strong>Exploration → Descriptives</strong>. Move <em>salary</em> to <strong>Variables</strong> and <em>department</em> to <strong>Split by</strong>, then open <strong>Plots</strong> and tick <strong>Box plot</strong>. The options are on the left, and the results fill in by themselves on the right. <em>Check: the mean salary is 70,102 in Finance and 51,781 in Operations.</em></li>
+</ol>
+<p><img src="images/shots/S.2-7.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-7: Descriptives for salary by department, with Box plot ticked.</p>
+</div>
+<ol start="6" type="1">
+<li><strong>Close and reopen the options.</strong> The arrow at the top right of the options closes them. Click the results to open them again.</li>
+</ol>
+<p><img src="images/shots/S.2-8.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-8: The box plot in the results. The highlighted arrow closes the options.</p>
+</div>
+<ol start="7" type="1">
+<li><strong>Save your work.</strong> Click <strong>☰ → Save As</strong>, keep the type as <strong>jamovi file (.omv)</strong> and click <strong>Save</strong>. The .omv file keeps your data, options and results together, so you can open it later and carry on where you stopped.</li>
+</ol>
+<p><img src="images/shots/S.2-9.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-9: Save As, with the jamovi file type (.omv) chosen.</p>
+</div>
+<ol start="8" type="1">
+<li><strong>Export a report.</strong> Click <strong>☰ → Export</strong>, choose <strong>PDF Document (.pdf)</strong> and click <strong>Export</strong>. PDF or web page saves the results; Excel or CSV saves the data.</li>
+</ol>
+<p><img src="images/shots/S.2-10.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-10: Export, with the PDF type chosen in the list.</p>
+</div>
+<ol start="9" type="1">
+<li><strong>Copy or export one table or plot.</strong> Right-click it in the results, point to <strong>Table</strong> or <strong>Image</strong>, and choose <strong>Copy</strong> or <strong>Export</strong>.</li>
+</ol>
+<p><img src="images/shots/S.2-11.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure S.2-11: The right-click menu of the plot, with its Copy and Export choices.</p>
+</div>
+<p>Assignments are submitted as a PDF exported from jamovi (step 8) with your annotations.</p>
+<p><em>Note: Except for the install and first-look steps above, the guided videos and screenshots were made with an older version of jamovi (2.6.44), so your screen may look slightly different.</em></p>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<!-- video -->
+<p><strong>Install jamovi and its modules</strong></p>
+<div class="guided-video-box" id="video-s-1">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/S.1.jpg" aria-label="Guided video: Install jamovi and its modules">
+<source src="videos/S.1.mp4" type="video/mp4">
+<a href="videos/S.1.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video: Install jamovi and its modules (4 min 11 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<p><strong>Take a first look: open, explore, save and export</strong></p>
+<div class="guided-video-box" id="video-s-2">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/S.2.jpg" aria-label="Guided video: Take a first look: open, explore, save and export">
+<source src="videos/S.2.mp4" type="video/mp4">
+<a href="videos/S.2.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video: Take a first look: open, explore, save and export (3 min 58 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<p><strong>For learners who want to code in R.</strong></p>
+<ol type="1">
+<li>Install R from <a href="https://cran.r-project.org">cran.r-project.org</a> and RStudio Desktop from <a href="https://posit.co/download/rstudio-desktop/">posit.co</a>.</li>
+<li>Install the packages once, in the RStudio console:</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"psych"</span>, <span class="st">"car"</span>, <span class="st">"effectsize"</span>, <span class="st">"emmeans"</span>, <span class="st">"pwr"</span>, <span class="st">"lavaan"</span>,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"lme4"</span>, <span class="st">"MASS"</span>, <span class="st">"nnet"</span>, <span class="st">"boot"</span>, <span class="st">"pROC"</span>, <span class="st">"cluster"</span>, <span class="st">"sandwich"</span>, <span class="st">"lmtest"</span>, <span class="st">"BayesFactor"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>Put the course data files in your project folder (<strong>File → New Project</strong>), so <code>read.csv("DBA710_...csv")</code> finds them.</li>
+<li>Each chapter’s <strong>R</strong> tab has the code for that step; <a href="./appendix-r.html">R code for the assignments</a> collects all of it by module.</li>
+</ol>
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<p><strong>For learners who want to code in Python.</strong></p>
+<ol type="1">
+<li>Use Python 3.10 or later on your computer (for example with <a href="https://www.anaconda.com/download">Anaconda</a> and Jupyter), or work in <a href="https://colab.research.google.com">Google Colab</a> with nothing to install.</li>
+<li>Install the packages once (in Colab, start the line with <code>!</code>):</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install pandas numpy scipy matplotlib seaborn statsmodels pingouin semopy scikit-learn</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ol start="3" type="1">
+<li>Put the course data files in your working folder, or upload them to Colab’s <strong>Files</strong> panel.</li>
+<li>Each chapter’s <strong>Python</strong> tab has the code for that step; <a href="./appendix-python.html">Python code for the assignments</a> collects all of it by module.</li>
+</ol>
+</div>
+</div>
+</div>
+<p>The <strong>D. Reading the output</strong> sections show jamovi’s results. R and Python give the same numbers, laid out differently; where a result can differ slightly (bootstrap intervals, and Python’s CFA and SEM, which drop incomplete rows), the code says so.</p>
+</section>
+<section id="how-every-chapter-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-every-chapter-works">How every chapter works</h2>
+<p>Each method in a chapter is taught in the same four parts:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Part</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>A. Theory</strong></td>
+<td>What the method is, why it matters for business decisions, and when to use it</td>
+</tr>
+<tr class="even">
+<td><strong>B. Examples</strong></td>
+<td>At least five business questions that call for the method, with the variables involved</td>
+</tr>
+<tr class="odd">
+<td><strong>C. How to do it</strong></td>
+<td>The steps in the tool you chose: jamovi menu clicks with a screenshot of each step, a short guided jamovi video, or the equivalent R or Python code. The written steps and the code end with the <strong>expected result</strong> so you can check your work</td>
+</tr>
+<tr class="even">
+<td><strong>D. Reading the output</strong></td>
+<td>What each number in the output means, our actual result, an APA sentence and a sentence for executives</td>
+</tr>
+<tr class="odd">
+<td><strong>E. Other possible results</strong></td>
+<td>What it would mean if your result came out differently: other values, other scenarios and what to conclude from each</td>
+</tr>
+</tbody>
+</table>
+<p>Every chapter ends with common mistakes, questions to check your understanding and key terms. The answers to those questions are password-protected: instructors can email <a href="mailto:muhammadusama.islam@metrostate.edu">muhammadusama.islam@metrostate.edu</a> for the password and use it as they please, such as sharing it with students or using the questions as a test. Chapter 0 belongs to Start Here; chapter N goes with Module N in D2L, where each module also has a theory lecture video, the lecture slides and a guided jamovi video.</p>
+</section>
+<section id="the-running-case-prairie-ridge-outfitters" class="level2">
+<h2 class="anchored" data-anchor-id="the-running-case-prairie-ridge-outfitters">The running case: Prairie Ridge Outfitters</h2>
+<p>Every chapter uses the same fictional company, so readers learn one dataset deeply instead of a new toy example each week.</p>
+<p>Prairie Ridge Outfitters is a mid-sized outdoor-gear retailer based in the Upper Midwest. It has 60 stores in 8 states and a growing online channel. The leadership team faces familiar problems: rising employee turnover, uneven store performance, a new hybrid-work policy, and an online funnel that loses most visitors before checkout. You join as an internal research consultant, and each chapter brings a new question from an executive.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Unit and size</th>
+<th>What it holds</th>
+<th>Main chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Online Orders</td>
+<td>300 orders (308 raw rows)</td>
+<td>A messy export of 2026 orders by state, channel and category, with a clean answer key</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>Employee Survey</td>
+<td>400 employees</td>
+<td>Department, work arrangement, tenure, salary, training hours, promotion, turnover, performance and manager ratings; job satisfaction (5 items), engagement (6 items) and commitment (4 items) scales; a 10-item skills test. Includes realistic missing values and outliers.</td>
+<td>1–15</td>
+</tr>
+<tr class="odd">
+<td>Store Sales</td>
+<td>60 stores × 24 months</td>
+<td>State, region, store size, month, sales, ad spend, promotion, foot traffic, returns per week, customer satisfaction; a matched-pair layout pilot (20 pairs) from month 13</td>
+<td>11, 15</td>
+</tr>
+<tr class="even">
+<td>Practice Set</td>
+<td>200 employees</td>
+<td>Satisfaction and “would recommend” before and after the hybrid-work policy, three quarterly satisfaction scores, training hours, self-efficacy, performance score, tenure</td>
+<td>4, 9, 10, 13, 15</td>
+</tr>
+</tbody>
+</table>
+<p>The executives who bring the questions recur throughout: the <strong>CHRO</strong> (people and retention), the <strong>VP of Retail</strong> (store performance), the <strong>CMO</strong> (marketing and the online funnel) and the <strong>CFO</strong> (budgets and ROI).</p>
+</section>
+<section id="course-data-files" class="level2">
+<h2 class="anchored" data-anchor-id="course-data-files">Course data files</h2>
+<p>All datasets, with download links, the story behind each one and a description of every variable, are in the <a href="./datasets.html">Datasets</a> appendix. Start with Chapter 0, which cleans a messy order export before any analysis.</p>
+</section>
+<section id="when-you-get-stuck" class="level2">
+<h2 class="anchored" data-anchor-id="when-you-get-stuck">When you get stuck</h2>
+<p>Look a term up in the searchable <a href="./glossary.html">Glossary</a>.</p>
+</section>
+<section id="further-reading" class="level2">
+<h2 class="anchored" data-anchor-id="further-reading">Further reading</h2>
+<p>The chapters stand on their own. For a second explanation of most topics, the free online book <em>Statistics by Us for You</em> by McKnight, McKnight, Stuewig and Kashdan is linked chapter by chapter in <a href="./further-reading.html">Further reading by chapter</a>.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-00.html" class="pagination-link" aria-label="Chapter 0: Data Cleaning">
+        <span class="nav-page-text"><span class="chapter-title">Chapter 0: Data Cleaning</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Muhammad Usama Islam. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>, except where noted.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="assets/guided-videos.js"></script>
+<script src="assets/glossary-search.js"></script>
+<script src="assets/answers-lock.js"></script>
+
+
+
+
+</body></html>

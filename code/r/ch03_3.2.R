@@ -1,0 +1,5 @@
+d <- read.csv("DBA710_Employee_Survey_clean.csv", na.strings = c("", "NA"))
+vars <- c("salary", "training_hours", "JS2", "EN4", "tenure_years", "engagement_mean")
+data.frame(N = colSums(!is.na(d[vars])), missing = colSums(is.na(d[vars])))
+# Median fill (only when very few values are missing)
+d$salary_filled <- ifelse(is.na(d$salary), median(d$salary, na.rm = TRUE), d$salary)

@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Chapter 5: Power and Sample Size – Applied Statistics for Business Research</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapter-06.html" rel="next">
+<link href="./chapter-04.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-efec5b6dd8872c6e5757b6f62dc9f8b2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="assets/glossary.css">
+</head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Testing and measuring</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Applied Statistics for Business Research</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/usamaislamresearch/dba710-textbook" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Welcome</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Preparing and describing data</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-00.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 0: Data Cleaning</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-01.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 1: Variables, Measurement, and Distributions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-02.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 2: Center, Spread, and Uncertainty</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-03.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 3: Clean Data and the Normal Curve</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Testing and measuring</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-04.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 4: Association and Hypothesis Testing</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-05.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-06.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 6: Reliability and Validity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-07.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 7: Building Measures and Reducing Data</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Modeling</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-08.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 8: One Model, Many Tests: the General Linear Model</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-09.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 9: Regression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-10.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 10: Comparing Groups and Coding Categories</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-11.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 11: Categorical and Count Outcomes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-12.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 12: Latent Variables and Segments</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Judging and reporting</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-13.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 13: Cause, Robustness and Bayesian Thinking</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-14.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 14: Telling the Story: Graphics, Tables and Presentations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter-15.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Chapter 15: Statistics in Practice</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./datasets.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datasets</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./jamovi-modules.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Adding jamovi modules</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./guided-videos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Guided jamovi videos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-analysis.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right analysis</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./choosing-chart.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Choosing the right chart</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-r.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">R code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendix-python.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Python code for the assignments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./coverage.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Topic coverage map</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./further-reading.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Further reading by chapter</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./glossary.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Glossary</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#two-ways-to-be-wrong" id="toc-two-ways-to-be-wrong" class="nav-link active" data-scroll-target="#two-ways-to-be-wrong">5.1 Two ways to be wrong</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters" id="toc-a.-theory-what-it-is-and-why-it-matters" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples" id="toc-b.-examples" class="nav-link" data-scroll-target="#b.-examples">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it" id="toc-c.-how-to-do-it" class="nav-link" data-scroll-target="#c.-how-to-do-it">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output" id="toc-d.-reading-the-output" class="nav-link" data-scroll-target="#d.-reading-the-output">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results" id="toc-e.-other-possible-results" class="nav-link" data-scroll-target="#e.-other-possible-results">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#the-four-levers-of-power" id="toc-the-four-levers-of-power" class="nav-link" data-scroll-target="#the-four-levers-of-power">5.2 The four levers of power</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-1" id="toc-a.-theory-what-it-is-and-why-it-matters-1" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-sample-needed-for-80-power-at-α-.05" id="toc-b.-examples-sample-needed-for-80-power-at-α-.05" class="nav-link" data-scroll-target="#b.-examples-sample-needed-for-80-power-at-α-.05">B. Examples: sample needed for 80% power at α = .05</a></li>
+  <li><a href="#c.-how-to-do-it-1" id="toc-c.-how-to-do-it-1" class="nav-link" data-scroll-target="#c.-how-to-do-it-1">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-1" id="toc-d.-reading-the-output-1" class="nav-link" data-scroll-target="#d.-reading-the-output-1">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-1" id="toc-e.-other-possible-results-1" class="nav-link" data-scroll-target="#e.-other-possible-results-1">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#planning-the-sample-size" id="toc-planning-the-sample-size" class="nav-link" data-scroll-target="#planning-the-sample-size">5.3 Planning the sample size</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-2" id="toc-a.-theory-what-it-is-and-why-it-matters-2" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-1" id="toc-b.-examples-1" class="nav-link" data-scroll-target="#b.-examples-1">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-2" id="toc-c.-how-to-do-it-2" class="nav-link" data-scroll-target="#c.-how-to-do-it-2">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-2" id="toc-d.-reading-the-output-2" class="nav-link" data-scroll-target="#d.-reading-the-output-2">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-2" id="toc-e.-other-possible-results-2" class="nav-link" data-scroll-target="#e.-other-possible-results-2">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#sensitivity-analysis-and-why-not-observed-power" id="toc-sensitivity-analysis-and-why-not-observed-power" class="nav-link" data-scroll-target="#sensitivity-analysis-and-why-not-observed-power">5.4 Sensitivity analysis, and why not “observed power”</a>
+  <ul class="collapse">
+  <li><a href="#a.-theory-what-it-is-and-why-it-matters-3" id="toc-a.-theory-what-it-is-and-why-it-matters-3" class="nav-link" data-scroll-target="#a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</a></li>
+  <li><a href="#b.-examples-2" id="toc-b.-examples-2" class="nav-link" data-scroll-target="#b.-examples-2">B. Examples</a></li>
+  <li><a href="#c.-how-to-do-it-3" id="toc-c.-how-to-do-it-3" class="nav-link" data-scroll-target="#c.-how-to-do-it-3">C. How to do it</a></li>
+  <li><a href="#d.-reading-the-output-3" id="toc-d.-reading-the-output-3" class="nav-link" data-scroll-target="#d.-reading-the-output-3">D. Reading the output</a></li>
+  <li><a href="#e.-other-possible-results-3" id="toc-e.-other-possible-results-3" class="nav-link" data-scroll-target="#e.-other-possible-results-3">E. Other possible results</a></li>
+  </ul></li>
+  <li><a href="#chapter-wrap-up" id="toc-chapter-wrap-up" class="nav-link" data-scroll-target="#chapter-wrap-up">5.5 Chapter wrap-up</a>
+  <ul class="collapse">
+  <li><a href="#common-mistakes" id="toc-common-mistakes" class="nav-link" data-scroll-target="#common-mistakes">Common mistakes</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  <li><a href="#key-terms" id="toc-key-terms" class="nav-link" data-scroll-target="#key-terms">Key terms</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter-04.html">Testing and measuring</a></li><li class="breadcrumb-item"><a href="./chapter-05.html"><span class="chapter-title">Chapter 5: Power and Sample Size</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Chapter 5: Power and Sample Size</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><strong>Pathway position:</strong> All four purposes. Every study can fail in two ways: finding an effect that isn’t there, or missing one that is. Power analysis is how you plan a study, a survey or an A/B test so it can find the effects that matter, before you spend the money.</p>
+<p><strong>After this chapter you will be able to:</strong></p>
+<ol type="1">
+<li>Explain Type I and Type II errors, α, β and statistical power.</li>
+<li>Describe the four levers that set power and how a manager can pull each one.</li>
+<li>Choose a smallest effect size worth detecting from business reasoning.</li>
+<li>Compute the sample size needed for t-tests, correlations, proportions, ANOVA and regression in jamovi.</li>
+<li>Run a sensitivity analysis on an existing study, and explain why “observed power” should never be reported.</li>
+</ol>
+<!-- guided-header -->
+<section id="guided-exercise" class="level4 guided">
+<h4 class="anchored" data-anchor-id="guided-exercise">Guided exercise</h4>
+<p><strong>Objective.</strong> Plan sample sizes and judge what a study can detect with power analysis.</p>
+<p><strong>Data required.</strong> (see <a href="./datasets.html">Datasets</a>)</p>
+<p><strong>Software prerequisites.</strong> jamovi with the jpower, PAMLj modules (<a href="./jamovi-modules.html">Adding jamovi modules</a>); or R or Python with the packages in <a href="./index.html">Getting started</a></p>
+<p><strong>Deliverable.</strong> Module 5 assignment: the analyses in this chapter, exported as a PDF with your annotations (jamovi: <strong>☰ → Export → PDF</strong>; R or Python: a rendered script or notebook)</p>
+</section>
+<p><strong>The business question.</strong> Chapter 4 found no evidence that promoted employees are more engaged (p = .31). The CHRO asks: “Does that mean promotion doesn’t matter, or was the study too small to tell?” She also wants to run a mentoring pilot next quarter: “How many employees do we need?”</p>
+<!-- videos-link -->
+<p><strong>Prefer to watch?</strong> Every section with jamovi steps has a short guided video: open its <strong>jamovi video</strong> tab, or pick one from <a href="./guided-videos.html">Guided jamovi videos</a>.</p>
+<section id="two-ways-to-be-wrong" class="level2">
+<h2 class="anchored" data-anchor-id="two-ways-to-be-wrong">5.1 Two ways to be wrong</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters">A. Theory: what it is and why it matters</h3>
+<p>A test ends in a decision, and the decision can be wrong in two ways:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th><strong>No real effect</strong></th>
+<th><strong>A real effect exists</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>You find an effect</strong></td>
+<td><strong>Type I error</strong> (false alarm). Probability α, usually .05</td>
+<td>Correct. Probability = <strong>power</strong> (1 − β)</td>
+</tr>
+<tr class="even">
+<td><strong>You find nothing</strong></td>
+<td>Correct</td>
+<td><strong>Type II error</strong> (a miss). Probability β</td>
+</tr>
+</tbody>
+</table>
+<p>α is fixed by you before the study. β depends on how big the real effect is, how noisy the data are and how many cases you have. <strong>Power</strong> is the chance that the study detects an effect of a given size if it is really there; the convention is to plan for at least <strong>80%</strong>.</p>
+<p><strong>Why it matters.</strong> Both errors cost money. A false alarm launches a program that doesn’t work. A miss abandons one that does, and an underpowered study is the most common cause: “no significant difference” from 30 employees means almost nothing.</p>
+</section>
+<section id="b.-examples" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Decision</th>
+<th>Type I error (false alarm)</th>
+<th>Type II error (miss)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Launch the mentoring program company-wide?</td>
+<td>Roll out a program that doesn’t help</td>
+<td>Drop a program that would have cut turnover</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Switch to the new store layout?</td>
+<td>Pay for a remodel that doesn’t lift sales</td>
+<td>Keep an inferior layout</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Approve a new supplier after a quality test?</td>
+<td>Accept a supplier no better than the old one</td>
+<td>Reject a better supplier</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Change the website checkout after an A/B test?</td>
+<td>Ship a change with no real effect</td>
+<td>Miss a real conversion gain</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Conclude promotion is unrelated to engagement?</td>
+<td>—</td>
+<td>The Chapter 4 result may be a miss (section 5.4)</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Flag a store for fraud from unusual refunds?</td>
+<td>Investigate an honest store</td>
+<td>Miss real fraud</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<p>There is no menu for the concepts themselves; the jpower module (installed in Start Here) shows them graphically.</p>
+<ol type="1">
+<li><strong>Analyses → Power → Independent Samples T-Test</strong> (under <em>jpower</em>). Leave the defaults and tick <strong>Power demonstration</strong> under <strong>Plots</strong>.</li>
+</ol>
+<p><img src="images/shots/5.1-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.1-1: jpower’s power demonstration plot showing the null and alternative distributions, α and power.</p>
+</div>
+<!-- expected:jamovi ch05_5.1 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/5.1-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.1-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-5-1">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/5.1.jpg" aria-label="Guided video for Section 5.1">
+<source src="videos/5.1.mp4" type="video/mp4">
+<a href="videos/5.1.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 5.1 (42 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
+<!-- code:r ch05_5.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Power of a two-group t-test for a medium effect with 64 per group</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.5</span>, <span class="at">n =</span> <span class="dv">64</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Power demonstration: power rises with the effect size</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(<span class="fu">pwr.t.test</span>(<span class="at">d =</span> x, <span class="at">n =</span> <span class="dv">64</span>)<span class="sc">$</span>power, <span class="fl">0.05</span>, <span class="dv">1</span>, <span class="at">xlab =</span> <span class="st">"Effect size d"</span>, <span class="at">ylab =</span> <span class="st">"Power"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+     Two-sample t test power calculation 
+
+              n = 64
+              d = 0.5
+      sig.level = 0.05
+          power = 0.8014596
+    alternative = two.sided
+
+NOTE: n is number in *each* group</code></pre>
+<p><img src="images/output/r/ch05_5.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
+<!-- code:py ch05_5.1 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.power <span class="im">import</span> TTestIndPower</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>pw <span class="op">=</span> TTestIndPower()</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pw.power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span><span class="dv">64</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>ds <span class="op">=</span> np.linspace(<span class="fl">0.05</span>, <span class="dv">1</span>, <span class="dv">50</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.plot(ds, pw.power(effect_size<span class="op">=</span>ds, nobs1<span class="op">=</span><span class="dv">64</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Effect size d"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"Power"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>0.8014595579222542</code></pre>
+<p><img src="images/output/py/ch05_5.1-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What the plot shows</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Two overlapping curves</td>
+<td>The distribution of the test statistic if there is no effect, and if there is the effect you specified</td>
+</tr>
+<tr class="even">
+<td>The shaded area beyond the cut-off under the “no effect” curve</td>
+<td>α, the false-alarm rate</td>
+</tr>
+<tr class="odd">
+<td>The area beyond the cut-off under the “effect” curve</td>
+<td>Power, the chance of detecting the effect</td>
+</tr>
+<tr class="even">
+<td>Curves moving apart as n grows</td>
+<td>Larger samples separate signal from noise, raising power</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note.</em> jpower’s default power is 0.9, so its output asks for 86 people per group. The R tab uses 64 per group, which gives 80% power for the same effect (d = 0.5).</p>
+<p><strong>For executives:</strong> “A study can be too small to see an effect that is really there. Before we run the pilot, we size it so that it has a good chance of seeing a difference worth acting on.”</p>
+<!-- E 5.1 -->
+</section>
+<section id="e.-other-possible-results" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Power below .50</td>
+<td>The study is more likely to miss a real effect than to find it.</td>
+</tr>
+<tr class="even">
+<td>Power .80</td>
+<td>The usual target: one chance in five of missing the effect.</td>
+</tr>
+<tr class="odd">
+<td>Power .99 for a trivial effect</td>
+<td>The sample is so large that even unimportant effects will be significant; focus on effect sizes.</td>
+</tr>
+<tr class="even">
+<td>α set at .01</td>
+<td>Fewer false alarms, but lower power for the same sample.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="the-four-levers-of-power" class="level2">
+<h2 class="anchored" data-anchor-id="the-four-levers-of-power">5.2 The four levers of power</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-1" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-1">A. Theory: what it is and why it matters</h3>
+<p>Power rises when any of these move:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Lever</th>
+<th>Effect on power</th>
+<th>How a manager can pull it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Effect size</strong></td>
+<td>Bigger effects are easier to detect</td>
+<td>Test stronger interventions; target the groups most likely to respond</td>
+</tr>
+<tr class="even">
+<td><strong>Sample size</strong></td>
+<td>More cases, more power (with diminishing returns: halving the effect size needs about four times the sample)</td>
+<td>Survey more people; run the test longer</td>
+</tr>
+<tr class="odd">
+<td><strong>Noise</strong></td>
+<td>Less variability, more power</td>
+<td>Use reliable multi-item scales (Chapter 6); control for known factors; use paired designs</td>
+</tr>
+<tr class="even">
+<td><strong>α</strong></td>
+<td>A looser α (.10) raises power but also false alarms</td>
+<td>Rarely the right lever; set α by the cost of a false alarm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Design</strong> is often the cheapest lever. Measuring the same people before and after (a paired design) removes stable differences between people, so a paired study can need a fraction of the cases. A <strong>one-tailed test</strong>, if the direction was decided in advance, also helps.</p>
+<p><strong>Effect sizes</strong> are the language of power. Rough benchmarks:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Small</th>
+<th>Medium</th>
+<th>Large</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cohen’s d (two means)</td>
+<td>0.2</td>
+<td>0.5</td>
+<td>0.8</td>
+</tr>
+<tr class="even">
+<td>Correlation r</td>
+<td>.10</td>
+<td>.30</td>
+<td>.50</td>
+</tr>
+<tr class="odd">
+<td>Cohen’s f (ANOVA)</td>
+<td>.10</td>
+<td>.25</td>
+<td>.40</td>
+</tr>
+<tr class="even">
+<td>Cohen’s f² (regression)</td>
+<td>.02</td>
+<td>.15</td>
+<td>.35</td>
+</tr>
+<tr class="odd">
+<td>Cohen’s w (χ²)</td>
+<td>.10</td>
+<td>.30</td>
+<td>.50</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it matters.</strong> The question is never “how many do statisticians want?” but “which lever is cheapest for us?” Often a better measure or a paired design beats doubling the sample.</p>
+</section>
+<section id="b.-examples-sample-needed-for-80-power-at-α-.05" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-sample-needed-for-80-power-at-α-.05">B. Examples: sample needed for 80% power at α = .05</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Study</th>
+<th>Effect to detect</th>
+<th>Cases needed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Compare two groups’ engagement</td>
+<td>d = 0.5 (medium)</td>
+<td>64 per group</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Same, but a small effect</td>
+<td>d = 0.2</td>
+<td>394 per group</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Same people before and after</td>
+<td>d = 0.3 (paired)</td>
+<td>90 people in total</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Does training correlate with performance?</td>
+<td>r = .20</td>
+<td>194</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Turnover 20% vs 15% in two groups</td>
+<td>h = 0.13</td>
+<td>903 per group</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Engagement across 5 departments</td>
+<td>f = .25</td>
+<td>40 per department</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Regression with 3 predictors</td>
+<td>f² = .15</td>
+<td>77 in total</td>
+</tr>
+</tbody>
+</table>
+<p>Notice example 5: small differences in rates need very large samples, which is why A/B tests on websites run to thousands of visitors.</p>
+</section>
+<section id="c.-how-to-do-it-1" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-1">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" role="tab" aria-controls="tabset-2-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" role="tab" aria-controls="tabset-2-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-3" role="tab" aria-controls="tabset-2-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-2-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-4" role="tab" aria-controls="tabset-2-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
+<ol type="1">
+<li><strong>Analyses → Power → Independent Samples T-Test</strong> (under <em>jpower</em>). Set <strong>Calculate</strong> to <strong>N per group</strong>, <strong>Minimally-interesting effect size (δ)</strong> to 0.5, <strong>Minimum desired power</strong> to 0.8, <strong>α</strong> to 0.05.</li>
+</ol>
+<p><img src="images/shots/5.2-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.2-1: jpower Independent Samples dialog set to calculate N per group.</p>
+</div>
+<ol start="2" type="1">
+<li>Run the same analysis again with <strong>Calculate</strong> set to <strong>Power</strong> and <strong>N for group 1</strong> set to 64. Under <strong>Plots</strong>, check that <strong>Power curve by effect size</strong> is ticked (it usually is already). (jamovi greys this plot out while <strong>Calculate</strong> is set to <strong>N per group</strong>.)</li>
+</ol>
+<p><img src="images/shots/5.2-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.2-2: The jpower results table (64 per group) and the power curve.</p>
+</div>
+<ol start="3" type="1">
+<li>Repeat with <strong>Analyses → Power → Paired Samples T-Test</strong> (under <em>jpower</em>), with <strong>Calculate</strong> set to <strong>N</strong>, δ = 0.3 and power 0.8, to see the paired advantage.</li>
+</ol>
+<!-- expected:jamovi ch05_5.2 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/5.2-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.2-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-5-2">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/5.2.jpg" aria-label="Guided video for Section 5.2">
+<source src="videos/5.2.mp4" type="video/mp4">
+<a href="videos/5.2.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 5.2 (1 min 23 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-2-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-3-tab">
+<!-- code:r ch05_5.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.5</span>, <span class="at">power =</span> <span class="fl">0.8</span>, <span class="at">sig.level =</span> <span class="fl">0.05</span>)          <span class="co"># N per group</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.3</span>, <span class="at">power =</span> <span class="fl">0.8</span>, <span class="at">type =</span> <span class="st">"paired"</span>)          <span class="co"># the paired advantage</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>ns <span class="ot">&lt;-</span> <span class="dv">10</span><span class="sc">:</span><span class="dv">200</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(ns, <span class="fu">sapply</span>(ns, <span class="cf">function</span>(n) <span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.5</span>, <span class="at">n =</span> n)<span class="sc">$</span>power), <span class="at">type =</span> <span class="st">"l"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"N per group"</span>, <span class="at">ylab =</span> <span class="st">"Power"</span>); <span class="fu">abline</span>(<span class="at">h =</span> .<span class="dv">8</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+     Two-sample t test power calculation 
+
+              n = 63.76561
+              d = 0.5
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided
+
+NOTE: n is number in *each* group
+
+
+     Paired t test power calculation 
+
+              n = 89.14938
+              d = 0.3
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided
+
+NOTE: n is number of *pairs*</code></pre>
+<p><img src="images/output/r/ch05_5.2-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-2-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-4-tab">
+<!-- code:py ch05_5.2 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.power <span class="im">import</span> TTestIndPower, TTestPower</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(TTestIndPower().solve_power(effect_size<span class="op">=</span><span class="fl">0.5</span>, power<span class="op">=</span><span class="fl">0.8</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))   <span class="co"># N per group</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(TTestPower().solve_power(effect_size<span class="op">=</span><span class="fl">0.3</span>, power<span class="op">=</span><span class="fl">0.8</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))      <span class="co"># paired</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>ns <span class="op">=</span> np.arange(<span class="dv">10</span>, <span class="dv">201</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>plt.plot(ns, TTestIndPower().power(effect_size<span class="op">=</span><span class="fl">0.5</span>, nobs1<span class="op">=</span>ns, alpha<span class="op">=</span><span class="fl">0.05</span>))</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>plt.axhline(<span class="fl">0.8</span>, ls<span class="op">=</span><span class="st">"--"</span>)<span class="op">;</span> plt.xlabel(<span class="st">"N per group"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"Power"</span>)<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>63.76561058891169
+89.14936472045834</code></pre>
+<p><img src="images/output/py/ch05_5.2-1.png" class="expected-plot img-fluid"></p>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-1" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-1">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jpower shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>N per group for d = 0.5</td>
+<td>64</td>
+<td>128 employees in total detect a medium difference 80% of the time</td>
+</tr>
+<tr class="even">
+<td>Power curve</td>
+<td>Power climbs steeply from d = 0.2 to 0.6</td>
+<td>Small effects need far more cases</td>
+</tr>
+<tr class="odd">
+<td>Paired, d = 0.3</td>
+<td>90 people</td>
+<td>A small effect is affordable with a before-and-after design. This d is measured against the spread of the <em>changes</em>, so it is not the same 0.3 as in a two-group study; the two match only when the before and after scores correlate at .50</td>
+</tr>
+<tr class="even">
+<td>“Power by effect size” table</td>
+<td>d = 0.5 is detected with 80% power; d = 0.3 with about 39%</td>
+<td>The same study easily misses smaller effects</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note.</em> jamovi’s “Power by Effect Size” table gives ranges, not exact values: with 64 per group, an effect of 0.3 falls in the “≤50%, likely miss” row. The 39% is the exact power for d = 0.3.</p>
+<p><strong>For executives:</strong> “To compare two groups and reliably see a medium-sized difference we need about 64 people per group. Measuring the same people before and after is far cheaper.”</p>
+<!-- E 5.2 -->
+</section>
+<section id="e.-other-possible-results-1" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-1">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Required N rises steeply as d falls</td>
+<td>Small effects need large samples: halving d roughly quadruples N.</td>
+</tr>
+<tr class="even">
+<td>Paired design needs far fewer cases</td>
+<td>Correlated measurements remove between-person noise.</td>
+</tr>
+<tr class="odd">
+<td>Unequal group sizes</td>
+<td>Power depends mostly on the smaller group.</td>
+</tr>
+<tr class="even">
+<td>One-tailed test needs fewer cases</td>
+<td>Only justified when the opposite direction is truly irrelevant.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="planning-the-sample-size" class="level2">
+<h2 class="anchored" data-anchor-id="planning-the-sample-size">5.3 Planning the sample size</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-2" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-2">A. Theory: what it is and why it matters</h3>
+<p>Plan in four steps:</p>
+<ol type="1">
+<li><strong>Name the test</strong> you will run (from the pathway: t-test, correlation, χ², ANOVA, regression).</li>
+<li><strong>Choose the smallest effect worth detecting</strong> from business reasoning, not convention: “a mentoring program costs $400 per person; it pays off if it lifts engagement by about 0.4 SD.”</li>
+<li><strong>Set α and power</strong> (usually .05 and .80; .90 when missing an effect is costly).</li>
+<li><strong>Compute n</strong>, then add a margin for non-response and drop-out (if 70% of invited employees respond, invite n ÷ 0.7).</li>
+</ol>
+<p>Write it in the proposal: “To detect d = 0.4 with 80% power at α = .05 (two-tailed) requires 100 employees per group; allowing for a 70% response rate, we will invite 143 per group.”</p>
+<p><strong>Why it matters.</strong> A power analysis turns a budget conversation into a decision: what it costs to detect an effect of the size that matters. Grant reviewers, IRBs and dissertation committees expect one.</p>
+</section>
+<section id="b.-examples-1" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-1">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Study</th>
+<th>Smallest effect worth detecting</th>
+<th>Plan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Mentoring pilot vs comparison group</td>
+<td>d = 0.4</td>
+<td>100 per group (80% power); 133 per group for 90%</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Same, one-tailed (only improvement matters, decided in advance)</td>
+<td>d = 0.4</td>
+<td>78 per group</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Link between training and performance</td>
+<td>r = .20</td>
+<td>194 employees</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Engagement across 5 departments</td>
+<td>f = .10 (small)</td>
+<td>240 per department: probably unaffordable; settle for f = .25 (40 per department)</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Regression with 3 predictors, small effect</td>
+<td>f² = .02</td>
+<td>550 employees</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Work-arrangement mix and turnover (3 × 2 table)</td>
+<td>w = .10</td>
+<td>964 employees</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-2" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-2">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" role="tab" aria-controls="tabset-3-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" role="tab" aria-controls="tabset-3-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-3" role="tab" aria-controls="tabset-3-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-3-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-4" role="tab" aria-controls="tabset-3-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-3-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-3-1-tab">
+<ol type="1">
+<li><strong>Analyses → Power → Independent Samples T-Test</strong> (under <em>jpower</em>), Calculate <strong>N per group</strong>, δ = 0.4, power 0.8. Then run it two more times: once with power 0.9 (two-tailed), and once with power 0.8 and <strong>Tails</strong> set to one-tailed. Note each result.</li>
+</ol>
+<p><img src="images/shots/5.3-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.3-1: jpower set up for the mentoring pilot (δ = 0.4).</p>
+</div>
+<ol start="2" type="1">
+<li>For a correlation or regression, use the <strong>PAMLj</strong> module, which is also under <strong>Analyses → Power</strong>: <strong>Correlation</strong> (r = .20, power .80), and <strong>General Linear Model</strong> for regression and ANOVA designs.</li>
+</ol>
+<p><img src="images/shots/5.3-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.3-2: PAMLj Correlation dialog and result for r = .20.</p>
+</div>
+<ol start="3" type="1">
+<li>Type the plan as an annotation, in the proposal wording above.</li>
+</ol>
+<!-- expected:jamovi ch05_5.3 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/5.3-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.3-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-3-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-5-3">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/5.3.jpg" aria-label="Guided video for Section 5.3">
+<source src="videos/5.3.mp4" type="video/mp4">
+<a href="videos/5.3.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 5.3 (1 min 55 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-3-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-3-tab">
+<!-- code:r ch05_5.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.4</span>, <span class="at">power =</span> <span class="fl">0.8</span>)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.4</span>, <span class="at">power =</span> <span class="fl">0.9</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t.test</span>(<span class="at">d =</span> <span class="fl">0.4</span>, <span class="at">power =</span> <span class="fl">0.8</span>, <span class="at">alternative =</span> <span class="st">"greater"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.r.test</span>(<span class="at">r =</span> <span class="fl">0.20</span>, <span class="at">power =</span> <span class="fl">0.80</span>)                         <span class="co"># correlation</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.f2.test</span>(<span class="at">u =</span> <span class="dv">4</span>, <span class="at">f2 =</span> <span class="fl">0.15</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fl">0.15</span>), <span class="at">power =</span> <span class="fl">0.8</span>)    <span class="co"># regression, 4 predictors: n = v + 5</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+     Two-sample t test power calculation 
+
+              n = 99.08032
+              d = 0.4
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided
+
+NOTE: n is number in *each* group
+
+
+     Two-sample t test power calculation 
+
+              n = 132.3105
+              d = 0.4
+      sig.level = 0.05
+          power = 0.9
+    alternative = two.sided
+
+NOTE: n is number in *each* group
+
+
+     Two-sample t test power calculation 
+
+              n = 77.96728
+              d = 0.4
+      sig.level = 0.05
+          power = 0.8
+    alternative = greater
+
+NOTE: n is number in *each* group
+
+
+     approximate correlation power calculation (arctangh transformation) 
+
+              n = 193.0867
+              r = 0.2
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided
+
+
+     Multiple regression power calculation 
+
+... (5 more lines)</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-3-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-3-4-tab">
+<!-- code:py ch05_5.3 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, pingouin <span class="im">as</span> pg</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> statsmodels.stats.power <span class="im">import</span> TTestIndPower</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>pw <span class="op">=</span> TTestIndPower()</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pw.solve_power(effect_size<span class="op">=</span><span class="fl">0.4</span>, power<span class="op">=</span><span class="fl">0.8</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pw.solve_power(effect_size<span class="op">=</span><span class="fl">0.4</span>, power<span class="op">=</span><span class="fl">0.9</span>, alpha<span class="op">=</span><span class="fl">0.05</span>))</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pw.solve_power(effect_size<span class="op">=</span><span class="fl">0.4</span>, power<span class="op">=</span><span class="fl">0.8</span>, alpha<span class="op">=</span><span class="fl">0.05</span>, alternative<span class="op">=</span><span class="st">"larger"</span>))</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.power_corr(r<span class="op">=</span><span class="fl">0.20</span>, power<span class="op">=</span><span class="fl">0.80</span>))                    <span class="co"># correlation</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> n_regression(f2, k, power<span class="op">=</span><span class="fl">0.8</span>, alpha<span class="op">=</span><span class="fl">0.05</span>):              <span class="co"># regression with k predictors</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> n <span class="kw">in</span> <span class="bu">range</span>(k <span class="op">+</span> <span class="dv">3</span>, <span class="dv">5000</span>):</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>        crit <span class="op">=</span> stats.f.ppf(<span class="dv">1</span> <span class="op">-</span> alpha, k, n <span class="op">-</span> k <span class="op">-</span> <span class="dv">1</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="dv">1</span> <span class="op">-</span> stats.ncf.cdf(crit, k, n <span class="op">-</span> k <span class="op">-</span> <span class="dv">1</span>, f2 <span class="op">*</span> n) <span class="op">&gt;=</span> power: <span class="cf">return</span> n</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(n_regression(<span class="fl">0.15</span> <span class="op">/</span> <span class="fl">0.85</span>, k<span class="op">=</span><span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>99.08032514676718
+132.31051396442993
+77.96725955426109
+193.08674714451072
+73</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-2" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-2">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pilot, d = 0.4, 80% power</td>
+<td>100 per group</td>
+<td>200 employees in total</td>
+</tr>
+<tr class="even">
+<td>Pilot, 90% power</td>
+<td>133 per group</td>
+<td>33% more cases for 10 more points of power</td>
+</tr>
+<tr class="odd">
+<td>Pilot, one-tailed</td>
+<td>78 per group</td>
+<td>Only if the direction is fixed in advance</td>
+</tr>
+<tr class="even">
+<td>Correlation r = .20</td>
+<td>194</td>
+<td>The current survey (400) is more than large enough</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note.</em> PAMLj reports 193 for the correlation. R gives 193.09, which the table rounds up to 194 so that power is at least 80%.</p>
+<p><strong>APA (method section):</strong> “An a priori power analysis (jpower) indicated that 100 employees per group were needed to detect a difference of d = 0.40 with 80% power at α = .05 (two-tailed).”</p>
+<p><strong>For executives:</strong> “For the mentoring pilot we need about 100 employees in the program and 100 in a comparison group to be confident of spotting a worthwhile improvement.”</p>
+<!-- E 5.3 -->
+</section>
+<section id="e.-other-possible-results-2" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-2">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The required N exceeds what you can collect</td>
+<td>Use a design with more power (paired, blocked, better measures) or target a larger effect honestly.</td>
+</tr>
+<tr class="even">
+<td>Attrition expected</td>
+<td>Inflate N: with 20% expected loss, recruit N ÷ 0.8.</td>
+</tr>
+<tr class="odd">
+<td>Regression with many predictors</td>
+<td>N grows with the number of predictors; drop predictors without a theoretical reason.</td>
+</tr>
+<tr class="even">
+<td>Pilot effect sizes used for planning</td>
+<td>Pilot estimates are noisy and often too large; plan for a smaller effect.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="sensitivity-analysis-and-why-not-observed-power" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-analysis-and-why-not-observed-power">5.4 Sensitivity analysis, and why not “observed power”</h2>
+<section id="a.-theory-what-it-is-and-why-it-matters-3" class="level3">
+<h3 class="anchored" data-anchor-id="a.-theory-what-it-is-and-why-it-matters-3">A. Theory: what it is and why it matters</h3>
+<p>After a study, ask a <strong>sensitivity</strong> question: given the sample we had, what is the <strong>smallest effect</strong> we could have detected with 80% power? If that minimum detectable effect is larger than effects that would matter, a non-significant result says little.</p>
+<p>Never report <strong>post hoc (“observed”) power</strong>, computed from the effect you happened to observe. It is just a restatement of the p-value (a non-significant result always has low observed power) and adds no information. Report the confidence interval and the sensitivity analysis instead.</p>
+<p><strong>Why it matters.</strong> Managers often read “not significant” as “no effect.” A sensitivity analysis shows when a study simply could not have answered the question, and stops a good program from being dropped for the wrong reason.</p>
+</section>
+<section id="b.-examples-2" class="level3">
+<h3 class="anchored" data-anchor-id="b.-examples-2">B. Examples</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finished study</th>
+<th>Sensitivity question</th>
+<th>Conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Promoted (66) vs others (334) on engagement, p = .31</td>
+<td>Minimum detectable d at 80% power?</td>
+<td>d = 0.38: effects smaller than that could easily be missed</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Same study</td>
+<td>Power for the observed d = 0.13?</td>
+<td>Only 16%: the study could not have detected an effect that small (report the CI, not this number)</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Training vs 20-hour policy, 396 employees</td>
+<td>Power for d = 0.33?</td>
+<td>Essentially 100%: the shortfall finding is solid</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>A 25-store layout test, no significant lift</td>
+<td>Minimum detectable lift?</td>
+<td>If it exceeds the lift that would pay for the remodel, run a larger test</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>A 40-person training survey, r = .15, p = .36</td>
+<td>Minimum detectable r?</td>
+<td>About .43: the study was too small</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="c.-how-to-do-it-3" class="level3">
+<h3 class="anchored" data-anchor-id="c.-how-to-do-it-3">C. How to do it</h3>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="tool">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" role="tab" aria-controls="tabset-4-1" aria-selected="true" href="">jamovi steps</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" role="tab" aria-controls="tabset-4-2" aria-selected="false" href="">jamovi video</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-3" role="tab" aria-controls="tabset-4-3" aria-selected="false" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-4-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-4" role="tab" aria-controls="tabset-4-4" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="tool">
+<div id="tabset-4-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-4-1-tab">
+<ol type="1">
+<li><strong>Analyses → Power → Independent Samples T-Test</strong> (under <em>jpower</em>), set <strong>Calculate</strong> to <strong>Effect size</strong>, N for group 1 = 334, <strong>Relative size of group 2 to group 1</strong> = 66 ÷ 334 ≈ 0.2, power 0.8.</li>
+</ol>
+<p><img src="images/shots/5.4-1.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.4-1: jpower set to calculate the minimum detectable effect size for the promotion comparison.</p>
+</div>
+<p><img src="images/shots/5.4-2.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.4-2: The result: minimum detectable δ ≈ 0.38.</p>
+</div>
+<!-- expected:jamovi ch05_5.4 -->
+<p><strong>Save</strong> your work (<strong>☰ → Save As</strong>). Your results should look like the figure below; check that your numbers match the table in <strong>D. Reading the output</strong>.</p>
+<p><img src="images/shots/5.4-E.png" class="shot img-fluid"></p>
+<div class="figcap">
+<p>Figure 5.4-E: Expected result: the complete jamovi output for this section.</p>
+</div>
+</div>
+<div id="tabset-4-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-2-tab">
+<!-- video -->
+<div class="guided-video-box" id="video-5-4">
+<video class="guided-video" controls="" preload="none" playsinline="" poster="images/video-previews/5.4.jpg" aria-label="Guided video for Section 5.4">
+<source src="videos/5.4.mp4" type="video/mp4">
+<a href="videos/5.4.mp4">Open the video</a>
+</video>
+</div>
+<div class="figcap">
+<p>Guided video for Section 5.4 (42 s). There is no narration: follow the captions under the picture. See also <a href="./guided-videos.html">all guided videos</a>.</p>
+</div>
+<!-- /video -->
+</div>
+<div id="tabset-4-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-3-tab">
+<!-- code:r ch05_5.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pwr)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Smallest effect detectable with 334 and 66 per group at 80% power</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pwr.t2n.test</span>(<span class="at">n1 =</span> <span class="dv">334</span>, <span class="at">n2 =</span> <span class="dv">66</span>, <span class="at">power =</span> <span class="fl">0.8</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>
+     t test power calculation 
+
+             n1 = 334
+             n2 = 66
+              d = 0.3783055
+      sig.level = 0.05
+          power = 0.8
+    alternative = two.sided</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+<div id="tabset-4-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-4-4-tab">
+<!-- code:py ch05_5.4 -->
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pingouin <span class="im">as</span> pg</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Smallest effect detectable with 334 and 66 per group at 80% power</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(pg.power_ttest2n(nx<span class="op">=</span><span class="dv">334</span>, ny<span class="op">=</span><span class="dv">66</span>, power<span class="op">=</span><span class="fl">0.8</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Expected output (check your result against this)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<pre class="text expected"><code>0.37830167959963573</code></pre>
+</div>
+</div>
+</div>
+<!-- /code -->
+</div>
+</div>
+</div>
+</section>
+<section id="d.-reading-the-output-3" class="level3">
+<h3 class="anchored" data-anchor-id="d.-reading-the-output-3">D. Reading the output</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What jpower shows</th>
+<th>Our result</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Minimum detectable δ</td>
+<td>0.38</td>
+<td>With only 66 promoted employees, the study could reliably detect only differences of about 0.4 standard deviations or more (small to medium, by the usual benchmarks)</td>
+</tr>
+<tr class="even">
+<td>Chapter 4’s observed d and its CI</td>
+<td>d = 0.13, mean difference (promoted − not promoted) 95% CI [−0.14, 0.43]</td>
+<td>The data are consistent with no difference or a small one; they cannot rule out a small positive effect</td>
+</tr>
+</tbody>
+</table>
+<p><em>Note.</em> jamovi shows 0.376 with a second group of 67, because the ratio 66 ÷ 334 is rounded to 0.2. R uses the exact group sizes (334 and 66) and gives 0.378. Both round to 0.38.</p>
+<p><strong>APA:</strong> “A sensitivity analysis showed that the comparison (n = 334 and 66) had 80% power to detect only d ≥ 0.38; smaller differences in engagement cannot be ruled out.”</p>
+<p><strong>For executives:</strong> “We can’t conclude that promotion has no link with engagement: with only 66 promoted employees, the survey could only reliably have spotted a gap of about 0.4 points or more on the 7-point scale. A smaller one could easily have been missed.”</p>
+<!-- E 5.4 -->
+</section>
+<section id="e.-other-possible-results-3" class="level3">
+<h3 class="anchored" data-anchor-id="e.-other-possible-results-3">E. Other possible results</h3>
+<p>Your data could have told a different story. Here is what other results would mean:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>If you see …</th>
+<th>It would mean …</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>The detectable effect is small (d = .2)</td>
+<td>A non-significant result is informative: any effect is probably small.</td>
+</tr>
+<tr class="even">
+<td>The detectable effect is large (d = .8)</td>
+<td>A non-significant result says little: moderate effects could be missed.</td>
+</tr>
+<tr class="odd">
+<td>Someone reports ‘observed power’ after a null result</td>
+<td>It adds nothing beyond the p-value; ask for a sensitivity analysis instead.</td>
+</tr>
+<tr class="even">
+<td>Groups very unequal (334 vs 66)</td>
+<td>The small group limits what can be detected.</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="chapter-wrap-up" class="level2">
+<h2 class="anchored" data-anchor-id="chapter-wrap-up">5.5 Chapter wrap-up</h2>
+<section id="common-mistakes" class="level3">
+<h3 class="anchored" data-anchor-id="common-mistakes">Common mistakes</h3>
+<ul>
+<li>Running a study first and asking about sample size afterwards.</li>
+<li>Choosing the effect size by convention (“medium”) instead of by what would matter to the business.</li>
+<li>Reading a non-significant result from a small study as proof of no effect.</li>
+<li>Reporting observed (post hoc) power.</li>
+<li>Forgetting to inflate the sample for non-response.</li>
+<li>Pulling the α lever to “find” significance.</li>
+</ul>
+</section>
+<section id="check-your-understanding" class="level3">
+<h3 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h3>
+<ol type="1">
+<li>Define power in one sentence a manager would understand.</li>
+<li>A team wants to detect d = 0.2 between two stores’ customers. Why is that expensive, and which lever could they pull instead?</li>
+<li>A pilot with 15 people per group finds p = .40. What can you conclude?</li>
+<li>Why does a paired design need fewer people?</li>
+<li>You need 194 completed surveys and expect a 60% response rate. How many people do you invite?</li>
+</ol>
+<div class="answers-lock" data-iter="600000" data-salt="9FOjghJ87Qz93T1tf/fn6w==" data-iv="VyyiJ5ObqrCgay44" data-answers="Aijx98iw4an+J4SGcbFxZaZpfCj228Z8k7dHhDOVarnTQsyEMmq2mSty6FwLJvtHT41fw5bofOBEOiYVfQ8y1vcdm/j++ut2uF1hC00I6ItidGPmSI1l5EKiKoea8w2PIHokRTFQk0GNHbNpiwlLwyPLKwLHEpGDGylib9UNq3W5feqkAm62b25c/z4xUY9WcUZb2kMx+p0N+PpO+45gKAHmdcPhQpCYgyyu+wUCcEdu4gplqbgYiRGDFEyXQ/KGtJ/RTBqnnbavNcb1ipxLizsWItYorZ7tnpV4k2skWfi8364OZUl5j0FHhVswewSwGCM4ofLfO7xkG7T3slhgKMhQUfCozWQ3I7bKcB9CM6KxkeZ0G6i5n5yhr2TNFlYLcOYQnDr0ZKQBbMQVlronj4QfZowi0fz6/7MTDPse4yw7Tr55pY1ojDkN3fVRfZITabVnH/fMDSEKkbIHdB5t8BUfEZ1g0hxTGp8843ZtVUpsjG6flAFBcp/fCQuEWsltdELhnus4/R3NUkef64kDCtMBBupWLchkSD4nEPImXqHNOeP3X3ZvquC+cXn16RkBgn/efHHVLEDVu2VW3nnaaiaGyyRdjciw0RrT1WLlV9wlG6bfr3WVCwK/aeZy8AOugHqmyF52IgNuceT8o9hq8ohA0duBLdTMNW4bY13nl3qxWD5lDUmaqNG5JyzblzzU9u8ZE5AvPReQIYI/RSXpVDGinRerxc5Tcbf0GXHeQ+gDYU58+2gnHzTFlWVzlxz4hWfm9qI03ThZow=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+</section>
+<section id="key-terms" class="level3">
+<h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>
+<p>Type I error, Type II error, α, β, power, effect size, Cohen’s d, f, f², w, h, minimum detectable effect, a priori power analysis, sensitivity analysis, post hoc (observed) power, one-tailed test, paired design, response-rate inflation.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./chapter-04.html" class="pagination-link" aria-label="Chapter 4: Association and Hypothesis Testing">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Chapter 4: Association and Hypothesis Testing</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapter-06.html" class="pagination-link" aria-label="Chapter 6: Reliability and Validity">
+        <span class="nav-page-text"><span class="chapter-title">Chapter 6: Reliability and Validity</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Muhammad Usama Islam. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>, except where noted.</p>
+<div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/usamaislamresearch/dba710-textbook/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+<script src="assets/guided-videos.js"></script>
+<script src="assets/glossary-search.js"></script>
+<script src="assets/answers-lock.js"></script>
+
+
+
+
+</body></html>

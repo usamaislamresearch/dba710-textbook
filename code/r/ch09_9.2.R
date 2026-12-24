@@ -1,0 +1,8 @@
+p <- read.csv("DBA710_Practice_Set.csv")
+p$remote_status <- relevel(factor(p$remote_status), ref = "On-site")
+m <- lm(performance_score ~ tenure_years + remote_status + training_hours + self_efficacy, p)
+summary(m); confint(m)
+# Standardized coefficients (beta)
+num <- c("performance_score", "tenure_years", "training_hours", "self_efficacy")
+ps <- p; ps[num] <- scale(ps[num])
+coef(lm(performance_score ~ tenure_years + remote_status + training_hours + self_efficacy, ps))
