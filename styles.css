@@ -59,3 +59,7 @@ video.guided-video { display: block; box-sizing: border-box; width: 100%; height
 /* the chapter list on the four module pages */
 .module-chapters dt { font-size: 1.1rem; }
 .module-chapters dd { margin: .15rem 0 1.1rem; }
+
+/* Previous and Next at the top of the page, like the ones at the bottom */
+.page-navigation.top-navigation { padding: 0 0 .6rem; margin-bottom: 1rem; border-bottom: 1px solid #dee2e6; }
+@media print { .top-navigation { display: none; } }
