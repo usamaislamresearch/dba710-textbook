@@ -120,6 +120,26 @@
     ]
   },
   {
+    "objectID": "module-preparing.html",
+    "href": "module-preparing.html",
+    "title": "Preparing and describing data",
+    "section": "",
+    "text": "Chapters in this module\nEvery analysis is only as good as the data behind it. In this module you clean a messy file, learn what kind of information each variable holds, and describe what is typical, how much the values vary and how sure you can be of a number that came from a sample. By the end, you can hand someone a trustworthy file and an honest summary of it.",
+    "crumbs": [
+      "Preparing and describing data"
+    ]
+  },
+  {
+    "objectID": "module-preparing.html#chapters-in-this-module",
+    "href": "module-preparing.html#chapters-in-this-module",
+    "title": "Preparing and describing data",
+    "section": "",
+    "text": "Chapter 0: Data Cleaning\n\nFind and fix duplicates, inconsistent names, text that should be numbers and impossible values, and keep a log of what you changed.\n\nChapter 1: Variables, Measurement, and Distributions\n\nDecide what each variable measures and on which scale, then look at its shape with tables, bar charts and histograms.\n\nChapter 2: Center, Spread, and Uncertainty\n\nSay what is typical and how much it varies, and put a confidence interval around a number that came from a sample.\n\nChapter 3: Clean Data and the Normal Curve\n\nScreen for errors, handle missing values and outliers with care, and meet the normal curve behind most tests.",
+    "crumbs": [
+      "Preparing and describing data"
+    ]
+  },
+  {
     "objectID": "chapter-00.html",
     "href": "chapter-00.html",
     "title": "Chapter 0: Data Cleaning",
@@ -417,6 +437,26 @@
     ]
   },
   {
+    "objectID": "module-testing.html",
+    "href": "module-testing.html",
+    "title": "Testing and measuring",
+    "section": "",
+    "text": "Chapters in this module\nIs that pattern real, or just noise? And does your survey measure what you think it does? In this module you test whether two things are related and whether groups differ, plan a study large enough to find the effects that matter, and check that a set of questions gives a score you can trust.",
+    "crumbs": [
+      "Testing and measuring"
+    ]
+  },
+  {
+    "objectID": "module-testing.html#chapters-in-this-module",
+    "href": "module-testing.html#chapters-in-this-module",
+    "title": "Testing and measuring",
+    "section": "",
+    "text": "Chapter 4: Association and Hypothesis Testing\n\nLearn the logic of p-values and effect sizes, then use it for correlations, percentages and the difference between two averages.\n\nChapter 5: Power and Sample Size\n\nWork out how many people or cases a study needs before you spend the money.\n\nChapter 6: Reliability and Validity\n\nCheck that a measure is consistent, and that it measures the right thing.\n\nChapter 7: Building Measures and Reducing Data\n\nFind the few ideas behind many survey questions, and turn them into scores you can use.",
+    "crumbs": [
+      "Testing and measuring"
+    ]
+  },
+  {
     "objectID": "chapter-04.html",
     "href": "chapter-04.html",
     "title": "Chapter 4: Association and Hypothesis Testing",
@@ -678,6 +718,26 @@
     "crumbs": [
       "Testing and measuring",
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Chapter 7: Building Measures and Reducing Data</span>"
+    ]
+  },
+  {
+    "objectID": "module-modeling.html",
+    "href": "module-modeling.html",
+    "title": "Modeling",
+    "section": "",
+    "text": "Chapters in this module\nBusiness outcomes rarely have just one cause. In this module you build models that look at several factors at once: to compare groups fairly, to predict sales, turnover or complaints, and to find hidden traits and customer segments. It starts with one idea that ties the methods together, the general linear model.",
+    "crumbs": [
+      "Modeling"
+    ]
+  },
+  {
+    "objectID": "module-modeling.html#chapters-in-this-module",
+    "href": "module-modeling.html#chapters-in-this-module",
+    "title": "Modeling",
+    "section": "",
+    "text": "Chapter 8: One Model, Many Tests: the General Linear Model\n\nSee that the t-test, correlation, ANOVA and regression are one model, and use it to compare groups fairly.\n\nChapter 9: Regression\n\nPredict an outcome from several factors at once, check the assumptions and compare models.\n\nChapter 10: Comparing Groups and Coding Categories\n\nCompare three or more groups, two factors together, or the same people measured several times.\n\nChapter 11: Categorical and Count Outcomes\n\nModel yes/no answers, ratings, choices and counts, and judge how good the predictions are.\n\nChapter 12: Latent Variables and Segments\n\nConfirm what a survey measures, test a chain of relationships and sort people into segments.",
+    "crumbs": [
+      "Modeling"
     ]
   },
   {
@@ -1030,6 +1090,26 @@
     "crumbs": [
       "Modeling",
       "<span class='chapter-number'>13</span>  <span class='chapter-title'>Chapter 12: Latent Variables and Segments</span>"
+    ]
+  },
+  {
+    "objectID": "module-judging.html",
+    "href": "module-judging.html",
+    "title": "Judging and reporting",
+    "section": "",
+    "text": "Chapters in this module\nA result is not yet a decision. In this module you ask whether a link is really a cause, whether the finding would survive a closer look, and how to explain it to people who have two minutes. You also learn to design a stronger study and to judge the statistics in published research.",
+    "crumbs": [
+      "Judging and reporting"
+    ]
+  },
+  {
+    "objectID": "module-judging.html#chapters-in-this-module",
+    "href": "module-judging.html#chapters-in-this-module",
+    "title": "Judging and reporting",
+    "section": "",
+    "text": "Chapter 13: Cause, Robustness and Bayesian Thinking\n\nTell a cause from a coincidence, find hidden third factors, and test whether a result holds up.\n\nChapter 14: Telling the Story: Graphics, Tables and Presentations\n\nChoose honest charts, build clear tables and present the answer to executives.\n\nChapter 15: Statistics in Practice\n\nChoose a design that can support your claim, ask how, when and for whom an effect works, and judge published research.",
+    "crumbs": [
+      "Judging and reporting"
     ]
   },
   {

@@ -28,7 +28,7 @@
     if (docs.chunks) return docs.chunks;
     const out = [], df = new Map();
     for (const d of docs) {
-      if (/^(professor-usama|glossary|appendix-|coverage|further-reading)/.test(d.href)) continue;
+      if (/^(professor-usama|module-|glossary|appendix-|coverage|further-reading)/.test(d.href)) continue;
       const text = d.text.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n");
       for (let i = 0; i < text.length; i += 900) {
         const part = text.slice(i, i + 1100), tf = new Map();

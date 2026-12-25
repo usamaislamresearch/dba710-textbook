@@ -55,3 +55,7 @@ video.guided-video { display: block; box-sizing: border-box; width: 100%; height
 .story-title { display: block; font-size: 1.12rem; font-weight: 700; color: #7a3e06; }
 .story-point { display: block; font-weight: 600; color: #7a3e06; }
 @media print { .story { break-inside: avoid; } }
+
+/* the chapter list on the four module pages */
+.module-chapters dt { font-size: 1.1rem; }
+.module-chapters dd { margin: .15rem 0 1.1rem; }
