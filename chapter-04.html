@@ -474,8 +474,8 @@ window.Quarto = {
 <!-- story -->
 <div class="story">
 <p><span class="story-title">Is that student cheating?</span></p>
-<p>You’re watching over an exam. One student keeps glancing at the next desk. Cheating? You can be wrong in two ways: accuse an innocent student (a <strong>Type I error</strong>), or let a cheater go (a <strong>Type II error</strong>).</p>
-<p>So you start like a judge: innocent until the evidence says otherwise. That’s the <strong>null hypothesis</strong>. Then you ask, “If this student were innocent, how often would I see this much looking around?” If the answer is 3 times in 100 (<strong>p = .03</strong>), that’s suspicious. If it’s 25 in 100 (<strong>p = .25</strong>), well, the fan is broken and everyone is looking around.</p>
+<p>You’re proctoring an exam. One student keeps glancing at the next desk. Cheating? You can be wrong in two ways: accuse an innocent student (a <strong>Type I error</strong>), or let a cheater go (a <strong>Type II error</strong>).</p>
+<p>So you start like a judge: innocent until the evidence says otherwise. That’s the <strong>null hypothesis</strong>. Then you ask, “If this student were innocent, how often would I see this much looking around?” If the answer is 3 times in 100 (<strong>p = .03</strong>), that’s suspicious. If it’s 25 in 100 (<strong>p = .25</strong>), well, there’s a squirrel at the window and everyone is looking around.</p>
 <p>Even p = .03 doesn’t mean a 97% chance of cheating. It means “surprising, if innocent”. Before anyone is punished, you’d want real evidence.</p>
 <p><span class="story-point">A p-value measures how strange the data would be in an innocent world. It never tells you who’s guilty.</span></p>
 </div>
@@ -722,7 +722,7 @@ TtestResult(statistic=np.float64(-2.9655813413849743), pvalue=np.float64(0.00169
 <div class="story">
 <p><span class="story-title">How many meetings are too many?</span></p>
 <p>A team with no meetings is chaos: two people fix the same bug and nobody fixes the other one. A team with thirty meetings a week is chaos too, only better documented. The best teams sit somewhere in the middle.</p>
-<p>Rafi computes the correlation between meeting hours and performance and gets nearly zero. “Meetings don’t matter!” Then he draws the scatter plot and sees a perfect hill. Pearson’s r looks for a straight line, and there wasn’t one.</p>
+<p>Ryan computes the correlation between meeting hours and performance and gets nearly zero. “Meetings don’t matter!” Then he draws the scatter plot and sees a perfect hill. Pearson’s r looks for a straight line, and there wasn’t one.</p>
 <p><span class="story-point">Draw the picture before you trust the number. A zero can hide a mountain.</span></p>
 </div>
 <!-- /story -->
@@ -1116,7 +1116,7 @@ manager_rating                0.09                0.60  ...    0.08            1
 <!-- story -->
 <div class="story">
 <p><span class="story-title">Do people who pay later send more back?</span></p>
-<p>An online shop looks at 3,000 orders. Of the customers who paid by card, 8% returned something. Of those who chose <em>buy now, pay later</em>, 15% did. Is that a pattern, or just the luck of the month?</p>
+<p>An online store looks at 3,000 orders. Of the customers who paid by card, 8% returned something. Of those who chose <em>buy now, pay later</em>, 15% did. Is that a pattern, or just the luck of the month?</p>
 <p>The <strong>chi-square test</strong> imagines a world in which payment and returns have nothing to do with each other, works out how many returns each group <em>should</em> have had, and compares that with what really happened. The bigger the mismatch, the harder it is to blame luck.</p>
 <p><span class="story-point">Compare what you got with what you’d expect if nothing were going on.</span></p>
 </div>
@@ -1431,9 +1431,9 @@ Remote         10.9    45.1
 <h2 class="anchored" data-anchor-id="tests-for-proportions-one-rate-expected-shares-and-two-rates">4.4 Tests for proportions: one rate, expected shares and two rates</h2>
 <!-- story -->
 <div class="story">
-<p><span class="story-title">“Cuts lost parcels by 50%!”</span></p>
-<p>A salesperson presents a tracking system that <em>cuts lost parcels in half</em>. Impressive! Then the operations manager asks a small question: “From what to what?” From 2 in 10,000 to 1 in 10,000.</p>
-<p>For this company, that’s one parcel a month. The system costs $4,000 a month. It’s a very well-guarded parcel.</p>
+<p><span class="story-title">“Cuts lost packages by 50%!”</span></p>
+<p>A salesperson presents a tracking system that <em>cuts lost packages in half</em>. Impressive! Then the operations manager asks a small question: “From what to what?” From 2 in 10,000 to 1 in 10,000.</p>
+<p>For this company, that’s one package a month. The system costs $4,000 a month. It’s a very well-guarded package.</p>
 <p><span class="story-point">Whenever you hear a percentage, ask: “Percent of what?”</span></p>
 </div>
 <!-- /story -->
@@ -1801,7 +1801,7 @@ relative risk 1.012121212121212</code></pre>
 <!-- story -->
 <div class="story">
 <p><span class="story-title">Two checkouts, one important question</span></p>
-<p>A web shop tests two checkout pages. <em>Version one:</em> 50 customers use the old page and 50 <em>different</em> customers use the new one. <em>Version two:</em> the <em>same</em> 50 customers try both.</p>
+<p>An online store tests two checkout pages. <em>Version one:</em> 50 customers use the old page and 50 <em>different</em> customers use the new one. <em>Version two:</em> the <em>same</em> 50 customers try both.</p>
 <p>The numbers in the file can look alike, but these are two different studies. In the first, one group might simply have faster typists. In the second, every slow typist is slow on both pages, so typing speed cancels out. First case: independent samples. Second case: paired.</p>
 <p><span class="story-point">Before you ask “which test?”, ask “are these the same people?”</span></p>
 </div>
@@ -2584,7 +2584,7 @@ statistic   12.755102040816327</code></pre>
 <p>A company tests the same training in two branches. In the first, p = .02. In the second, p = .22. The regional manager concludes, “It works in the first branch and doesn’t work in the second.” Do you agree?</p>
 </div>
 <!-- /story -->
-<div class="answers-lock" data-iter="600000" data-salt="ixtbICn40DGDJf7kI6f87g==" data-iv="XOOBowdZ14XkzhbG" data-answers="hk0XRryFxovfERWjWnGc7Xp8Pp4XqzXtdm+8b6BsIt8yKC5l3dqW7yfcjWYnQBF0VYxAqpBpqrroKUyagdu0U6IUw8Zn5xpe2Ib1WzhZnpAJjQmOmqNIAWozEqjENb68PWGJfrUCxuK/hzIGJS0XsnrHIkZa8ejr1eFuPjab/2e65a/EVqUMrLikWv1IuMs/hXfKY+N/cUq0Yk0+dJkqP/7UdXQzn1bNFe1bVIcHhZfk9OXMn2pCLUgzKCyIHnrGsUi/1ADDbMdmvvFCYOzPqPf5lsalGxCDyCdmpDY7RqiR2chFJSJeHv7cKeJXx5h3xQEwMrHuUDhYYqGwcA+DEMj1MI2XoxJBSRabpRYUGjzUhCw5wKuTKUa6xyvRWaTDqNYhanoeCbYGNsr1FXYH9dpLhvU1rkdIRsF1woDZcCyX44qHavGEFdeSuV4ZcY7iIA7XtTsA2SMd4AyVUNh78ip2adsKB7cZ/ql3pK3jj1lhTUMMFBm/tDcfzrwNslNQsyOjfO9aFxNbS5HJSQMS3lTb3X0RWi4AhE97wqicIMJ+R79shebeeVvpJR6cWttR05BbqRDS4dOkm84ncfV+wv/RY/Om/qhrVyyJKACFyK07WSqzzDlWsNNcR8EdhtGPwIL89Iv1tj/rWddZsMCdB759gtxil2unYBfdOIZ59srCIbxmUAhMCpBo2XyzRdMk5QfOZz5AT6U4OOPZdhGInYAB8mxHNilrnUSdrJtTTyuKF8cxxiLrJL0UCQLpqASYd3TzrmVtp8zpdaN+ACVDGAgzfKK1ue2VfahyFSERVhkewtdr7t+V3SRw6FcuhoDxsBjVbPQ6seyZiAgkjVbjvpaDrSFUYHakUhILD2iEPPQLl0YIpbps+UtOKeVpgJ4BMopMLUDFZgW7q2BLPZcm0zS9Kl0pT7N4yXbGbGZqsnBDOySrg0WaTkUio1/abLKiE6FMhLDQfgR2p+r/WAVZNkR/AQZ0yuRNqHDQ9TlJQsrQ9G0MQQ9jnxxjLuj2rSbzzIm3qVtG/qbZswPWHoc/jgPZ3l4yjUt9S0BHmhlf4mGr65WDPajLGqwStSzMMnroKNmfuZg5V9XvbYcisFx55h1/mi+zbOShFbFOFbohMw8mfZuHegzfxAB+2LJKuwM7UC8yLNi0G5pPFEoxKdOIJU+yrjCas6ggugKUps7IJe94ARh55my9bTb7/JEwybjVnQVUyntJiHCV/fuvtnf5CWT0/xziovGq5zeoIPdChbfiMqZkc5qg2sfHrHd4187cIpcQz8GjCvBVGAkdv+wenczbxeHuY+iTqaR9bZNVdEpaSiZZSgBbvypeLrbFwTELyOPH0dVOE0tCLqADYbPQx+XLiZA9gejc3DkPJRnpYUtI++MevWJyC1Fb2McMoAHIIbKubA/OHXKql9UWuWT3eHkIpl7mFb1PEKI7dJJ29oFkHVq+Ba0OWjxkcihs3SzwSjtPI4VKh/Z0BU5Q8DhAzbtlZPd1HSB8Yqyuk5qPIWVSEBWD7o8pFqqbTabZqpwvGFSU+Aczrq5RXaQ6Ez2EmaKIgmU5k7kyN+OGBALSl1wcj+fOp5M6rqPxO9PICpBjy/itysu31qkGQXJz0jZhFY1jArnNOj0PXbDpni4Xqw5YwTWxeuFb8Vb8l4/BeFWpUNnPQXS9Tn7y/9iXwKOK7gpYMFvz6G23b3w9rArshsUd0N6iXLKHLIBhIjZKmU6vlQx+GFZE4P5G9GtzbZbOshXjunpOhHhXitqlTJs2xuyyVc4KQzcT7EHBnL55GhQmxaLp5MYbte/t9zZlauLSYKFxiSwRxeItSQkdeOKyS+68uT1H+EBnWMVa6ahTPjIcWgyN6g=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
+<div class="answers-lock" data-iter="600000" data-salt="CM60NWFa/QU5xajJmyGjJg==" data-iv="+/1HMlaDTb0bqw1v" data-answers="qc/VNBxJS9UPBh/tNwzLXTHe7wnI/lkVKbTd4V3Ub50b8FuESyHoWMWQXygMjlRrMTQYJAH2QISeD5qVzZeamqptclzFXcK3dIwfw385z5c1FpxDd19Wzf54/YYLTf1dSqpdBEcTr6nopjcwLyiZPErBOEeU1+eXQgShgpO/l+4OC+OgBbgfoDUZQ9FCLc0PsQXtQbZRgNkadRUcXeCLsxFgR28pLDSGM4NXaOyeAv7TljphFQQtPu5aAaWWuB580n+i4EfGLGWYnxZWXOFFLBGCesGTN0jG12f7hBFgg107O3ql/HO6kp16W8yMEAnWhrIfNEswNfAJnOVXMpztPpGYXryLdHAGancxStEUJNuGABZg8OLdUfv1aFn1d3MOWz/9R9/xmQ5vrufpooLYK5+FddDTnFBFNLpZ//wtQciyWCLWxWkxRAcHqpz23Ge/qFbV/H1xfE5wRKcReLxgop40DojmHLkL9nEr6+VeoGZbHpn8ikVqXNm3DeQUV3WlM+dmcZYqGhEqiXTnEEk+Gpu0l6EEnby7bDGnaDpyGs+SUlHVrXMB6LZQu1eXuagEh93XRVw2PJjajyLQ2ywxy7JYaJjUZBHe+evBthVGQFmPafVQ0bjnOx1ILf0ExQXTX6PI6Vdd9HedORMLgJKnuYQKXVOLtYhcIDtGQcvmyhA9rJ3z6Qz5baP4+DKTOwj4bCZGWzbzmKivXsdBEw5yJP9PC7lUiKydnPb/CvAI5SJ7Rp3ONo0HHkdom5D0hUehY565j0zSss7H1Ox4xIZgt6stfiStUshEc9apzSkJbW8BO/bn1etqBCHXfVhkKR5/bzbtKT8HWWjcaQvp/ROKKMDa/T0UxsvmvA2skOx22uPMMuZXQVzDUMa0mWNoDFfew+VWtU5rQIenIHCcwBgBnBQkgPRWBE5AlSwcwBbsyM90/FsfqyzJZvlFJXQLQ5HzoJSNo5q9engC82tC+Rej+FAcq9CLR6IcItXSQxfrYjAjxjGD90QmujrsD7SZL43kYiVURZpaQGIj/ZdIgYCJjByw9eHP6H4IYWNpZbItjfUp3SuO88sawokP9Vr31xFYrwXVHNOGMVXu9Fg+obkaKGMu7S5PYez6RWBRRWC4bnaB1skumF39fnnI5mCx9PCUTGmStP2JVBKKbyfAUyflDMnA0glOCNFBbKP8ShZUaD2+I5/Wv6g7zwxZIaRSt583o3IHajYydB53YFA5GihXLz/Sou1on1G0t2nG/Oi6em3dYPgwNyUeae1K9q3ZRLKDIzLqwKv7a3tdhLsu3mf7LDp7YcadXISxEOyHhpQcRQCFJQFbJkz3nBWw/21l8B5JchpivzIPDIbh1qeoqKL7lQboR08DgsESVhliV+DUKUUCUJ7+jklJBa4AY1Zvb6Je0QJwnPC8/PsxGRhYVSMzIdreJSFgTg9+TD+gsW4OziqKwXq1IC9nyAeXWvIAjY7lLlNXK33Ayda+N1fp0KaSO7/SY38tACK6HJhjDZJxJB92TsDNcSpsZ1UfGUkTesg61B8TxPiTsQQeFeWjyaIwfdjZmyESXOVj8kFQ+rJweFDzrlQw+yem53AdoBNqlq7wLWHk0BSf22ZAWxqBInLIgd4J5dYAGzXZNT8k3+YBiNJ3iCPFFmUGZcsHJbMgImzxchtb7FAPRRuGfcZYbF05cCecwIEwrnshE6ICKkYK11i+T59/pUwakaTX7sA+lvs3ifQdAgRLHFj4GQeentInC1hFWKWzW1UnJmZx7uSmPWaIK1pbmKmAySBY74Y8ITK9uPpzjUdSpodqsfkxVIw4yeFvDG9ARLWpSaz+onxC+//Du1ahqN43k2bkdKiND/dNF+HD6w=="><p><strong>Answers</strong> (password-protected)</p><noscript><p>Turn on JavaScript to open the answers.</p></noscript></div>
 </section>
 <section id="key-terms" class="level3">
 <h3 class="anchored" data-anchor-id="key-terms">Key terms</h3>

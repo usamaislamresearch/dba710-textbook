@@ -33,8 +33,8 @@
     { name: "Stories and puzzles", items: [
       { q: "What are the orange boxes?", has: "\\borange\\b|\\bstory box(?:es)?\\b|\\bwhy (?:are there|so many|does (?:the|this) book (?:have|use|tell)) (?:\\w+ )?stories\\b",
         a: "They're short everyday stories that open each section. The idea comes first as something you'd meet in a coffee shop or an airport line, and only then as statistics. The last line, in bold, is the one to remember.\n\nIf you forget a formula, that line will usually bring the idea back." },
-      { q: "Who is Rafi?", has: "\\brafi\\b",
-        a: "Rafi is a student who jumps to conclusions, deletes outliers and once lost a bet about coffee. He makes the mistakes so you don't have to. His supervisor is very patient. Both are invented." },
+      { q: "Who is Ryan?", has: "\\bryan\\b",
+        a: "Ryan is a student who jumps to conclusions, deletes outliers and once lost a bet about coffee. He makes the mistakes so you don't have to. His advisor is very patient. Both are invented." },
       { q: "Are the stories true?", has: "\\b(?:are|is|did) (?:the|these|this|your|those) stor(?:y|ies)\\b.*\\b(?:true|real|happen(?:ed)?|made[- ]up|invented)\\b",
         a: "**No.** The people and the numbers are invented to make one idea clear. The *statistics* in them are meant to be right: if a story says the average is 26,400, you can check it. Just don't quote a story as evidence." },
       { q: "Where do the stories come from?", has: "\\bstor(?:y|ies)\\b.*\\b(?:come from|source|credit|wrote|written|author)\\b|\\bwho wrote\\b.*\\bstor",
